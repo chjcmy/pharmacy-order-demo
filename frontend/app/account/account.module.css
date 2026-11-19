@@ -1,0 +1,184 @@
+.page {
+  min-height: 100vh;
+  min-height: 100dvh;
+  display: grid;
+  place-items: center;
+  padding: 24px 16px 40px;
+}
+
+.frame {
+  width: min(100%, 430px);
+}
+
+.back {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  color: var(--green-dark);
+  font-weight: 600;
+  margin-bottom: 8px;
+}
+
+.card {
+  padding: clamp(24px, 6vw, 36px);
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+  background: var(--surface);
+  box-shadow: 0 12px 32px rgb(29 48 43 / 6%);
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  color: var(--ink);
+  font-size: 18px;
+  margin-bottom: 20px;
+}
+
+.card h1 {
+  margin: 0 0 24px;
+  font-size: 26px;
+  line-height: 1.35;
+}
+
+.form {
+  display: grid;
+  gap: 16px;
+}
+
+.form label {
+  display: grid;
+  gap: 6px;
+  font-weight: 600;
+}
+
+.form input {
+  min-width: 0;
+  width: 100%;
+  min-height: 44px;
+  padding: 9px 12px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  color: var(--ink);
+  background: var(--surface);
+  font-size: 16px;
+}
+
+.form small {
+  color: #56655e;
+  font-weight: 400;
+}
+
+.form button {
+  min-height: 44px;
+  margin-top: 4px;
+}
+
+.pharmacy {
+  display: grid;
+  gap: 6px;
+}
+
+.business {
+  display: grid;
+  gap: 12px;
+  min-width: 0;
+  margin: 0;
+  padding: 12px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+}
+
+.business legend {
+  padding: 0 4px;
+  font-weight: 700;
+}
+
+.searchRow {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto;
+  gap: 8px;
+}
+
+.searchRow button,
+.matches button,
+.pharmacy .addressToggle {
+  margin: 0;
+}
+
+.matches {
+  list-style: none;
+  display: grid;
+  gap: 4px;
+  margin: 0;
+  padding: 4px;
+  max-height: 230px;
+  overflow-y: auto;
+}
+
+.matches button {
+  display: grid;
+  gap: 3px;
+  width: 100%;
+  padding: 8px 12px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  background: var(--surface);
+  color: var(--ink);
+  text-align: left;
+  overflow-wrap: anywhere;
+}
+
+.matches button:hover {
+  background: var(--green-light);
+}
+
+.addressToggle {
+  justify-self: start;
+  padding: 0 4px;
+  border: 0;
+  background: transparent;
+  color: var(--green-dark);
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.notice,
+.error {
+  margin: 0;
+  padding: 9px 12px;
+  border-radius: 8px;
+}
+
+.notice {
+  color: var(--green-dark);
+  background: var(--green-light);
+}
+
+.error {
+  color: #9f3029;
+  background: var(--red-bg);
+}
+
+.switch {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  margin-top: 14px;
+}
+
+.switch button {
+  min-height: 44px;
+  padding: 0 6px;
+  border: 0;
+  color: var(--green-dark);
+  background: transparent;
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}

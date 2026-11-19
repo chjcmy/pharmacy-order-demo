@@ -1,0 +1,39 @@
+{
+  "name": "pharmacy-backend",
+  "private": true,
+  "scripts": {
+    "dev": "tsc && concurrently -k \"tsc --watch --preserveWatchOutput\" \"node --env-file-if-exists=.env --watch dist/src/main.js\"",
+    "build": "tsc",
+    "test": "tsc && node --test dist/test/*.test.js",
+    "test:ocr": "tsc && node --test test/business-registration-ocr.test.mjs",
+    "typecheck": "tsc --noEmit",
+    "start": "node --env-file-if-exists=.env dist/src/main.js",
+    "db:import-sqlite": "tsc && node --env-file-if-exists=.env dist/src/scripts/import-sqlite.js",
+    "db:migrate": "tsc && node --env-file-if-exists=.env dist/src/scripts/migrate.js",
+    "db:import-drugs": "tsc && node --env-file-if-exists=.env dist/src/scripts/import-drug-products.js",
+    "db:create-company-member": "tsc && node --env-file-if-exists=.env dist/src/scripts/create-company-member.js"
+  },
+  "dependencies": {
+    "@aws-sdk/client-s3": "^3.1169.0",
+    "@nestjs/common": "12.5.0",
+    "@nestjs/core": "12.5.0",
+    "@nestjs/platform-express": "12.5.0",
+    "@tesseract.js-data/eng": "1.0.0",
+    "@tesseract.js-data/kor": "1.0.0",
+    "openai": "7.55.0",
+    "pg": "^8.23.1",
+    "reflect-metadata": "^0.2.2",
+    "rxjs": "^7.8.2",
+    "scribe.js-ocr": "0.18.3",
+    "zod": "^4.1.12"
+  },
+  "engines": {
+    "node": ">=24.0.0"
+  },
+  "devDependencies": {
+    "@types/node": "^24.10.0",
+    "@types/pg": "^8.23.1",
+    "concurrently": "^9.2.1",
+    "typescript": "^5.9.3"
+  }
+}

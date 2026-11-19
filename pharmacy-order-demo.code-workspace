@@ -1,0 +1,86 @@
+{
+  "folders": [
+    {
+      "name": "Next.js · 프론트엔드",
+      "path": "frontend"
+    },
+    {
+      "name": "NestJS · 백엔드",
+      "path": "backend"
+    }
+  ],
+  "launch": {
+    "version": "0.2.0",
+    "configurations": [
+      {
+        "name": "Next.js 디버그",
+        "type": "node",
+        "request": "launch",
+        "runtimeExecutable": "npm",
+        "runtimeArgs": ["run", "dev"],
+        "cwd": "${workspaceFolder:Next.js · 프론트엔드}",
+        "console": "integratedTerminal",
+        "autoAttachChildProcesses": true,
+        "skipFiles": ["<node_internals>/**"],
+        "presentation": { "order": 2 }
+      },
+      {
+        "name": "NestJS 디버그",
+        "type": "node",
+        "request": "launch",
+        "runtimeExecutable": "npm",
+        "runtimeArgs": ["run", "dev"],
+        "cwd": "${workspaceFolder:NestJS · 백엔드}",
+        "console": "integratedTerminal",
+        "autoAttachChildProcesses": true,
+        "outFiles": ["${workspaceFolder:NestJS · 백엔드}/dist/**/*.js"],
+        "skipFiles": ["<node_internals>/**"],
+        "presentation": { "order": 3 }
+      }
+    ],
+    "compounds": [
+      {
+        "name": "프론트엔드 + 백엔드 디버그",
+        "configurations": ["Next.js 디버그", "NestJS 디버그"],
+        "stopAll": true,
+        "presentation": { "order": 1 }
+      }
+    ]
+  },
+  "tasks": {
+    "version": "2.0.0",
+    "tasks": [
+      {
+        "label": "프론트엔드 + 백엔드 실행",
+        "dependsOn": ["Next.js 실행", "NestJS 실행"],
+        "dependsOrder": "parallel",
+        "group": { "kind": "build", "isDefault": true },
+        "problemMatcher": []
+      },
+      {
+        "label": "Next.js 실행",
+        "type": "shell",
+        "command": "npm run dev",
+        "options": {
+          "cwd": "${workspaceFolder:Next.js · 프론트엔드}"
+        },
+        "problemMatcher": [],
+        "presentation": {
+          "panel": "dedicated"
+        }
+      },
+      {
+        "label": "NestJS 실행",
+        "type": "shell",
+        "command": "npm run dev",
+        "options": {
+          "cwd": "${workspaceFolder:NestJS · 백엔드}"
+        },
+        "problemMatcher": [],
+        "presentation": {
+          "panel": "dedicated"
+        }
+      }
+    ]
+  }
+}

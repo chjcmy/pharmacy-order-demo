@@ -1,0 +1,13 @@
+node_modules/
+.next/
+dist/
+data/
+.env
+.env.*
+!.env.example
+*.tsbuildinfo
+.DS_Store
+*.dump
+*.sqlite
+*.sqlite3
+docs/velog/covers/velog-series-published.jpg

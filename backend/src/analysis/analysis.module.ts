@@ -1,0 +1,22 @@
+import { Module } from "@nestjs/common";
+import { InventoryModule } from "../inventory/inventory.module";
+import { INVENTORY_USE_CASES, type InventoryQueries } from "../inventory/application/inventory-use-cases";
+import { OrdersModule } from "../orders/orders.module";
+import { ORDERS_USE_CASES, type OrderQueries } from "../orders/application/orders.service";
+import { AnalysisService } from "./application/analysis.service";
+import { configuredAnalysisModel } from "./infrastructure/openai-analysis-model";
+import { AnalysisController } from "./presentation/analysis.controller";
+
+@Module({
+  imports: [OrdersModule, InventoryModule],
+  controllers: [AnalysisController],
+  providers: [{
+    provide: AnalysisService,
+    useFactory: (orders: OrderQueries, inventory: InventoryQueries) => new AnalysisService({
+      order: (id) => orders.order(id),
+      inventory: (id) => inventory.inventory(id),
+    }, configuredAnalysisModel()),
+    inject: [ORDERS_USE_CASES, INVENTORY_USE_CASES],
+  }],
+})
+export class AnalysisModule {}
