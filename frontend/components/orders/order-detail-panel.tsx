@@ -13,7 +13,9 @@ import {
 } from "lucide-react";
 import type { OrderDetail } from "../../types/api";
 import { formatTime } from "../format-time";
-import OrderStatusBadge from "./order-status-badge";
+import { formatWon } from "../format-won";
+import OrderCancellationForm from "./order-cancellation-form";
+import OrderStatusBadge, { cancellationLabels } from "./order-status-badge";
 
 type OrderDetailPanelProps = {
   order: OrderDetail | null;
@@ -21,10 +23,12 @@ type OrderDetailPanelProps = {
   loading: boolean;
   onRefreshOrderStatus: () => void;
   onReceive?: () => void;
+  onCancel?: (reason: string) => void;
   showReceiveHelp: boolean;
   orderWithoutOwner: boolean;
   receiving: boolean;
   receiveDisabled: boolean;
+  cancelling: boolean;
 };
 
 export default function OrderDetailPanel({
@@ -33,10 +37,12 @@ export default function OrderDetailPanel({
   loading,
   onRefreshOrderStatus,
   onReceive,
+  onCancel,
   showReceiveHelp,
   orderWithoutOwner,
   receiving,
   receiveDisabled,
+  cancelling,
 }: OrderDetailPanelProps) {
   if (loading) {
     return (
@@ -75,7 +81,8 @@ export default function OrderDetailPanel({
     );
   }
 
-  const awaitingReceipt = order.status === "ACCEPTED" && !!order.shippedAt && !order.receivedAt;
+  const cancellation = order.cancellation;
+  const awaitingReceipt = order.status === "ACCEPTED" && !!order.shippedAt && !order.receivedAt && !cancellation;
   const canReceive = awaitingReceipt && !!onReceive;
   const StatusIcon = order.status === "FAILED" ? XCircle : awaitingReceipt ? Truck : CheckCircle2;
 
@@ -88,10 +95,11 @@ export default function OrderDetailPanel({
             #{order.id.slice(0, 8)}
           </span>
         </div>
-        <OrderStatusBadge status={order.status} shippedAt={order.shippedAt} receivedAt={order.receivedAt} />
-        {order.status === "ACCEPTED" && !order.shippedAt && (
+        <OrderStatusBadge {...order} />
+        {order.status === "ACCEPTED" && !order.receivedAt &&
+          (!cancellation ? !order.shippedAt : cancellation.status === "RETURN_REQUESTED" || cancellation.status === "RETURNING") && (
           <button className="text-button" type="button" onClick={onRefreshOrderStatus}>
-            <RefreshCw size={13} /> 출고 상태 새로고침
+            <RefreshCw size={13} /> 주문 상태 새로고침
           </button>
         )}
       </div>
@@ -101,14 +109,21 @@ export default function OrderDetailPanel({
         <StatusIcon className="order-result-icon" size={21} aria-hidden="true" />
         <div className="order-result-copy" aria-live="polite">
           <strong>
-            {order.status === "FAILED"
+            {cancellation ? cancellationLabels[cancellation.status] : order.status === "FAILED"
               ? "재고가 부족해 발주하지 못했습니다."
               : order.receivedAt
                 ? `약국 재고에 ${order.quantity}개 입고했습니다.`
                 : awaitingReceipt ? "약국 도착 확인 대기" : "발주가 정상적으로 접수되었습니다."}
           </strong>
-          <p>{order.receivedAt ? `도착 시각 · ${formatTime(order.receivedAt, true)}`
-            : order.shippedAt ? `출고 시각 · ${formatTime(order.shippedAt, true)}` : order.reason}</p>
+          {cancellation ? (
+            <p className="return-reason">
+              {cancellation.requestedBy === "COMPANY" ? "제약사 취소 사유" : "취소 사유"} · {cancellation.reason}
+            </p>
+          ) : order.receivedAt ? (
+            <p>도착 시각 · {formatTime(order.receivedAt, true)}</p>
+          ) : order.shippedAt && (
+            <p>출고 시각 · {formatTime(order.shippedAt, true)}</p>
+          )}
           {canReceive && (
             <p id="receipt-action-help" className="receipt-action-help">
               상품을 받은 뒤 확인해 주세요. 약국 재고에 {order.quantity}개가 반영됩니다.
@@ -133,6 +148,10 @@ export default function OrderDetailPanel({
           </a>
         )}
       </div>
+      {onCancel && order.status === "ACCEPTED" && !order.receivedAt && !cancellation && (
+        <OrderCancellationForm key={order.id} shipped={!!order.shippedAt} pending={cancelling}
+          disabled={receiveDisabled} onCancel={onCancel} />
+      )}
       <div className="order-product">
         <span className="product-icon">
           <Package size={25} />
@@ -147,13 +166,6 @@ export default function OrderDetailPanel({
         </strong>
       </div>
       <dl className="facts">
-        <div>
-          <dt>판정 당시 재고</dt>
-          <dd>
-            {order.stockAtDecision}
-            <small>개</small>
-          </dd>
-        </div>
         <div>
           <dt>발주 요청 수량</dt>
           <dd>
@@ -174,6 +186,12 @@ export default function OrderDetailPanel({
           </dd>
         </div>
       </dl>
+      {order.unitPriceKrw != null && order.totalAmountKrw != null && (
+        <dl className="item-drug-details">
+          <div><dt>주문 당시 포장당 단가</dt><dd>{formatWon(order.unitPriceKrw)}</dd></div>
+          <div><dt>확정 발주 금액</dt><dd><strong>{formatWon(order.totalAmountKrw)}</strong></dd></div>
+        </dl>
+      )}
       {order.parentOrderId && (
         <p className="parent-link">
           원주문{" "}
@@ -190,8 +208,8 @@ export default function OrderDetailPanel({
         </span>
       </div>
       <ol className="timeline">
-        {order.events.map((ev, idx) => (
-          <li key={idx}>
+        {order.events.filter((ev) => ev.type !== "ACCEPTED").map((ev) => (
+          <li key={ev.type}>
             <span
               className={`timeline-dot ${ev.type === "FAILED" ? "red" : ""}`}
             >
@@ -203,13 +221,9 @@ export default function OrderDetailPanel({
             </span>
             <div>
               <strong>
-                {ev.type === "REQUESTED"
-                  ? "발주 요청 수신"
-                  : ev.type === "FAILED"
-                    ? "재고 부족으로 실패"
-                    : "발주 접수 완료"}
+                {ev.type === "FAILED" ? "재고 부족으로 실패" : "발주 요청 수신"}
               </strong>
-              <p>{ev.message}</p>
+              {ev.type === "REQUESTED" && <p>{ev.message}</p>}
             </div>
             <time dateTime={ev.at}>{formatTime(ev.at)}</time>
           </li>
@@ -217,8 +231,29 @@ export default function OrderDetailPanel({
         {order.shippedAt && (
           <li>
             <span className="timeline-dot"><Check size={14} /></span>
-            <div><strong>출고 완료</strong><p>{order.supplier}에서 출고 처리했습니다.</p></div>
+            <div><strong>출고 완료</strong><p>{order.supplier}에서 택배사 인계를 기록했습니다.</p></div>
             <time dateTime={order.shippedAt}>{formatTime(order.shippedAt, true)}</time>
+          </li>
+        )}
+        {cancellation && (
+          <li>
+            <span className="timeline-dot"><Check size={14} /></span>
+            <div><strong>{cancellation.status === "CANCELLED" ? "발주 취소" : "취소 신청 및 공급처 회송 요청"}</strong></div>
+            <time dateTime={cancellation.requestedAt}>{formatTime(cancellation.requestedAt, true)}</time>
+          </li>
+        )}
+        {cancellation?.returningAt && (
+          <li>
+            <span className="timeline-dot"><Check size={14} /></span>
+            <div><strong>택배사 회송 접수</strong></div>
+            <time dateTime={cancellation.returningAt}>{formatTime(cancellation.returningAt, true)}</time>
+          </li>
+        )}
+        {cancellation?.status === "REFUND_PENDING" && (
+          <li>
+            <span className="timeline-dot"><Check size={14} /></span>
+            <div><strong>공급처 회송 도착 확인</strong></div>
+            <time dateTime={cancellation.updatedAt}>{formatTime(cancellation.updatedAt, true)}</time>
           </li>
         )}
         {order.receivedAt && (

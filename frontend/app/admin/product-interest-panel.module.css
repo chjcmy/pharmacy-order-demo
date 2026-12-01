@@ -1,0 +1,57 @@
+.heading {
+  flex-wrap: wrap;
+}
+
+.period {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 12px;
+}
+
+.period select {
+  inline-size: auto;
+}
+
+.tableScroll {
+  max-block-size: 24rem;
+  overflow: auto;
+}
+
+.tableScroll:focus-visible {
+  outline: 2px solid var(--green-dark);
+  outline-offset: -2px;
+}
+
+.report {
+  border-collapse: separate;
+  border-spacing: 0;
+}
+
+.report caption {
+  padding-block-end: 8px;
+  text-align: start;
+}
+
+.report thead {
+  position: sticky;
+  inset-block-start: 0;
+  z-index: 2;
+}
+
+.report th[scope="row"] {
+  position: sticky;
+  inset-inline-start: 0;
+  max-inline-size: 13rem;
+  z-index: 1;
+  white-space: normal;
+  background: var(--surface);
+  color: var(--ink);
+  font-size: 12px;
+}
+
+.report th[scope="col"],
+.report td {
+  color: var(--ink);
+  font-size: 12px;
+}

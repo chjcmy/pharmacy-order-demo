@@ -19,16 +19,26 @@ import {
   Package,
   Plus,
   RefreshCw,
+  Search,
   ShieldCheck,
   Sparkles,
   XCircle,
 } from "lucide-react";
-import type { Analysis, DrugProduct, Inventory, Member, Order, OrderDetail, PharmacyInventory, PharmacyStock } from "../types/api";
+import type { Analysis, Inventory, Member, Order, OrderDetail, PharmacyInventory, PharmacyStock } from "../types/api";
+import DrugProductPicker from "./drug-product-picker";
+import { useDrugSearchDraft, useOrderProductDraft } from "./order-product-draft";
 import { formatTime } from "./format-time";
 import OrderDetailPanel from "./orders/order-detail-panel";
 import PharmacyInventoryPanel from "./orders/pharmacy-inventory-panel";
 import OrderForm from "./orders/order-form";
+import OrderReturnsPanel from "./orders/order-returns-panel";
 import OrderStatusBadge from "./orders/order-status-badge";
+
+class OfferPriceChanged extends Error {
+  constructor(readonly unitPriceKrw: number | null) {
+    super("판매가가 변경됐어요. 새 금액을 확인하고 다시 발주해 주세요.");
+  }
+}
 
 async function api<T>(path: string, init?: RequestInit): Promise<T> {
   const res = await fetch(`/api${path}`, {
@@ -37,7 +47,14 @@ async function api<T>(path: string, init?: RequestInit): Promise<T> {
     headers: { "Content-Type": "application/json", ...init?.headers },
   });
   if (!res.ok) {
+    if (res.status === 401 && path.startsWith("/members/") && !init?.signal?.aborted) {
+      window.location.replace("/account");
+    }
     const body = await res.json().catch(() => null);
+    if (res.status === 409 && body?.code === "OFFER_PRICE_CHANGED" &&
+        (body.unitPriceKrw === null || typeof body.unitPriceKrw === "number")) {
+      throw new OfferPriceChanged(body.unitPriceKrw);
+    }
     throw new Error(
       typeof body?.message === "string"
         ? body.message
@@ -47,12 +64,23 @@ async function api<T>(path: string, init?: RequestInit): Promise<T> {
   return res.json();
 }
 
+function pharmacyOrderPath(orderId?: string) {
+  const query = orderId ? `?${new URLSearchParams({ orderId })}` : "";
+  return `/members/pharmacy-orders${query}`;
+}
+
 function keepLatestOrder<T extends Order>(current: T | null, incoming: T): T {
-  if ((current?.receivedAt && !incoming.receivedAt) || (current?.shippedAt && !incoming.shippedAt)) return current;
+  if (current?.id === incoming.id && (
+    (current.receivedAt && !incoming.receivedAt) ||
+    (current.shippedAt && !incoming.shippedAt) ||
+    (current.cancellation && (!incoming.cancellation || current.cancellation.updatedAt > incoming.cancellation.updatedAt))
+  )) return current;
   return incoming;
 }
 
-export default function Workspace({ orderId }: { orderId?: string }) {
+export default function Workspace({ orderId, view = "orders" }: { orderId?: string; view?: "orders" | "pharmacy-inventory" }) {
+  const isPharmacyInventory = view === "pharmacy-inventory";
+  const pageTitle = isPharmacyInventory ? "약국 재고" : orderId ? "발주 상세" : "새 발주";
   const router = useRouter();
   const [member, setMember] = useState<Extract<Member, { accountType: "pharmacy" }> | null>(null);
   const [memberLoading, setMemberLoading] = useState(true);
@@ -66,23 +94,30 @@ export default function Workspace({ orderId }: { orderId?: string }) {
   }>();
   const [pharmacyInventoryError, setPharmacyInventoryError] = useState("");
   const [inventoryRevision, setInventoryRevision] = useState(0);
-  const [orders, setOrders] = useState<Order[]>([]);
-  const [order, setOrder] = useState<OrderDetail | null>(null);
+  const [orderHistory, setOrders] = useState<Order[]>([]);
+  const [selectedOrder, setOrder] = useState<OrderDetail | null>(null);
   const [analysis, setAnalysis] = useState<Analysis | null>(null);
   const [mode, setMode] = useState<"demo" | "ai">("demo");
   const [itemId, setItemId] = useState("");
-  const [drugProduct, setDrugProduct] = useState<DrugProduct | null>(null);
+  const [draftProduct, setDraftProduct] = useOrderProductDraft();
+  const [, setSearchSnapshot] = useDrugSearchDraft();
+  const drugProduct = orderId ? null : draftProduct;
   const [quantity, setQuantity] = useState("3");
   const [parent, setParent] = useState<string | undefined>();
   const [loading, setLoading] = useState(true);
   const [busy, setBusy] = useState("");
   const [error, setError] = useState("");
   const [notice, setNotice] = useState("");
+  const [priceChangedOfferId, setPriceChangedOfferId] = useState<string>();
+  const generation = useRef(0);
+  const request = useRef<{ fingerprint: string; key: string } | null>(null);
+
   useEffect(() => {
     const controller = new AbortController();
     fetch("/api/members/me", { cache: "no-store", signal: controller.signal })
       .then(async (response) => {
-        if (response.status === 401) return;
+        if (controller.signal.aborted) return;
+        if (response.status === 401) return router.replace("/account");
         if (!response.ok) throw new Error("회원 정보를 확인하지 못했습니다.");
         const account: Member = await response.json();
         if (controller.signal.aborted) return;
@@ -105,7 +140,18 @@ export default function Workspace({ orderId }: { orderId?: string }) {
     try {
       const response = await fetch("/api/members/logout", { method: "POST" });
       if (!response.ok) throw new Error("로그아웃 실패");
+      generation.current++;
+      request.current = null;
+      setOrders([]);
+      setOrder(null);
+      setAnalysis(null);
+      setParent(undefined);
+      setNotice("");
+      setPharmacyInventory(undefined);
       setMember(null);
+      setSearchSnapshot(null);
+      setDraftProduct(null);
+      router.replace("/account");
     } catch {
       setMemberError("로그아웃하지 못했습니다. 잠시 후 다시 시도해 주세요.");
     } finally {
@@ -114,11 +160,13 @@ export default function Workspace({ orderId }: { orderId?: string }) {
   }
 
   const memberId = member?.id;
+  const orders = member ? orderHistory : [];
+  const order = member ? selectedOrder : null;
   const ownInventory = pharmacyInventory?.memberId === memberId && pharmacyInventory?.orderId === orderId
     ? pharmacyInventory?.data : undefined;
 
   useEffect(() => {
-    if (!memberId) return;
+    if (!memberId || (!isPharmacyInventory && !orderId)) return;
     const controller = new AbortController();
     const query = orderId ? `?${new URLSearchParams({ orderId })}` : "";
     setPharmacyInventoryError("");
@@ -130,7 +178,7 @@ export default function Workspace({ orderId }: { orderId?: string }) {
         if (!controller.signal.aborted) setPharmacyInventoryError(failure.message);
       });
     return () => controller.abort();
-  }, [memberId, orderId, inventoryRevision]);
+  }, [isPharmacyInventory, memberId, orderId, inventoryRevision]);
 
   async function updatePharmacyStock(item: PharmacyStock, stock: number) {
     try {
@@ -151,30 +199,30 @@ export default function Workspace({ orderId }: { orderId?: string }) {
     }
   }
 
-  const generation = useRef(0);
-  const request = useRef<{ fingerprint: string; key: string } | null>(null);
-  const orderOffers = drugProduct && !parent
-    ? inventory.filter((offer) => drugProduct.offerIds.includes(offer.id))
-    : inventory;
+  const orderOffers = parent ? inventory
+    : drugProduct ? inventory.filter((offer) => drugProduct.offerIds.includes(offer.id))
+    : [];
   const item = orderOffers.find((i) => i.id === itemId) ?? (parent ? undefined : orderOffers[0]);
   const itemDrug = item?.drugProduct ?? (parent ? null : drugProduct);
   const live = inventory.find((i) => i.id === order?.itemId);
-  const refresh = useCallback(async () => {
+  const refresh = useCallback(async (signal?: AbortSignal) => {
+    const token = generation.current;
     const [items, history, health] = await Promise.all([
-      api<Inventory[]>("/inventory"),
-      api<Order[]>("/orders"),
-      api<{ analysisMode: "demo" | "ai" }>("/health"),
+      api<Inventory[]>("/inventory", { signal }),
+      memberId ? api<Order[]>(pharmacyOrderPath(), { signal }) : Promise.resolve([]),
+      api<{ analysisMode: "demo" | "ai" }>("/health", { signal }),
     ]);
+    if (signal?.aborted || generation.current !== token) return;
     setInventory(items);
     setOrders(history);
     setMode(health.analysisMode);
-  }, []);
+  }, [memberId]);
 
   const refreshOrderStatus = useCallback(async (signal?: AbortSignal) => {
-    if (!orderId) return;
+    if (!memberId || !orderId) return;
     const token = generation.current;
     try {
-      const detail = await api<OrderDetail>(`/orders/${encodeURIComponent(orderId)}`, { signal });
+      const detail = await api<OrderDetail>(pharmacyOrderPath(orderId), { signal });
       if (signal?.aborted || generation.current !== token) return;
       setOrder((current) => keepLatestOrder(current, detail));
       setOrders((current) => current.map((entry) => entry.id === detail.id ? keepLatestOrder(entry, detail) : entry));
@@ -183,9 +231,12 @@ export default function Workspace({ orderId }: { orderId?: string }) {
         setError(failure instanceof Error ? failure.message : "주문 상태를 확인하지 못했습니다.");
       }
     }
-  }, [orderId]);
+  }, [memberId, orderId]);
 
-  const waitingForShipment = order?.id === orderId && order?.status === "ACCEPTED" && !order.shippedAt;
+  const cancellationStatus = order?.cancellation?.status;
+  const waitingForShipment = order?.id === orderId && order?.status === "ACCEPTED" && (
+    cancellationStatus === "RETURN_REQUESTED" || cancellationStatus === "RETURNING" || (!cancellationStatus && !order.shippedAt)
+  );
   useEffect(() => {
     if (!waitingForShipment) return;
     const controller = new AbortController();
@@ -201,6 +252,8 @@ export default function Workspace({ orderId }: { orderId?: string }) {
     };
   }, [refreshOrderStatus, waitingForShipment]);
   useEffect(() => {
+    if (isPharmacyInventory || memberLoading) return;
+    const controller = new AbortController();
     const token = ++generation.current;
     setLoading(true);
     setError("");
@@ -208,9 +261,9 @@ export default function Workspace({ orderId }: { orderId?: string }) {
     setOrder(null);
     setBusy("");
     Promise.all([
-      refresh(),
-      orderId
-        ? api<OrderDetail>(`/orders/${encodeURIComponent(orderId)}`)
+      refresh(controller.signal),
+      memberId && orderId
+        ? api<OrderDetail>(pharmacyOrderPath(orderId), { signal: controller.signal })
         : Promise.resolve(null),
     ])
       .then(([, detail]) => {
@@ -223,21 +276,15 @@ export default function Workspace({ orderId }: { orderId?: string }) {
         if (generation.current === token) setLoading(false);
       });
     return () => {
+      controller.abort();
       generation.current++;
     };
-  }, [orderId, refresh]);
-
-  function selectDrugProduct(product: DrugProduct | null) {
-    setDrugProduct(product);
-    const offer = product
-      ? inventory.find(({ id }) => product.offerIds.includes(id))
-      : inventory[0];
-    setItemId(offer?.id ?? "");
-  }
+  }, [isPharmacyInventory, memberId, memberLoading, orderId, refresh]);
 
   async function submit(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
-    if (busy || memberLoading || !item) return;
+    if (busy || !memberId || loggingOut || !item || item.salesPaused || item.stock === 0) return;
+    const token = generation.current;
     setBusy("order");
     setError("");
     setNotice("");
@@ -245,26 +292,66 @@ export default function Workspace({ orderId }: { orderId?: string }) {
       itemId: item.id,
       quantity: Number(quantity),
       ...(parent ? { parentOrderId: parent } : {}),
+      ...(item.unitPriceKrw != null ? { expectedUnitPriceKrw: item.unitPriceKrw } : {}),
     };
     const fingerprint = JSON.stringify([memberId, body]);
     if (request.current?.fingerprint !== fingerprint)
       request.current = { fingerprint, key: crypto.randomUUID() };
     try {
-      const created = await api<OrderDetail>(memberId ? "/members/pharmacy-orders" : "/orders", {
+      const created = await api<OrderDetail>(pharmacyOrderPath(), {
         method: "POST",
         headers: { "idempotency-key": request.current.key },
         body: JSON.stringify(body),
       });
+      if (generation.current !== token) return;
       request.current = null;
+      setPriceChangedOfferId(undefined);
       setParent(undefined);
       setAnalysis(null);
+      setDraftProduct(null);
       router.push(`/orders/${created.id}`);
     } catch (e) {
-      setError(e instanceof Error ? e.message : "발주 요청에 실패했습니다.");
+      if (generation.current !== token) return;
+      if (e instanceof OfferPriceChanged) {
+        request.current = null;
+        setInventory((items) => items.map((offer) => offer.id === item.id ? { ...offer, unitPriceKrw: e.unitPriceKrw } : offer));
+        setPriceChangedOfferId(item.id);
+      } else {
+        setError(e instanceof Error ? e.message : "발주 요청에 실패했습니다.");
+      }
     } finally {
-      setBusy("");
+      if (generation.current === token) setBusy("");
     }
   }
+  async function cancelOrder(reason: string) {
+    if (!order || busy || loggingOut || !ownInventory?.ownsOrder) return;
+    const token = generation.current;
+    setBusy("cancel");
+    setError("");
+    setNotice("");
+    try {
+      const updated = await api<OrderDetail>("/members/pharmacy-cancel-order", {
+        method: "POST",
+        body: JSON.stringify({ orderId: order.id, reason }),
+      });
+      if (generation.current !== token) return;
+      setOrder((current) => keepLatestOrder(current, updated));
+      setOrders((current) => current.map((entry) => entry.id === updated.id ? keepLatestOrder(entry, updated) : entry));
+      if (updated.cancellation?.status === "CANCELLED") {
+        void api<Inventory[]>("/inventory").then((items) => {
+          if (generation.current === token) setInventory(items);
+        }).catch(() => {});
+      }
+    } catch (failure) {
+      if (generation.current === token) {
+        setError(failure instanceof Error ? failure.message : "발주 취소를 신청하지 못했습니다.");
+        void refreshOrderStatus();
+      }
+    } finally {
+      if (generation.current === token) setBusy("");
+    }
+  }
+
   async function receiveOrder() {
     if (!order || busy || !ownInventory?.ownsOrder) return;
     const token = generation.current;
@@ -296,8 +383,9 @@ export default function Workspace({ orderId }: { orderId?: string }) {
     setBusy("analysis");
     setError("");
     try {
-      const result = await api<Analysis>(`/orders/${order.id}/analysis`, {
+      const result = await api<Analysis>("/members/pharmacy-order-analysis", {
         method: "POST",
+        body: JSON.stringify({ orderId: order.id }),
       });
       if (token === generation.current) {
         setAnalysis(result);
@@ -312,7 +400,7 @@ export default function Workspace({ orderId }: { orderId?: string }) {
   }
   function prepareRetry() {
     if (!order) return;
-    setDrugProduct(null);
+    setDraftProduct(null);
     setItemId(order.itemId);
     setQuantity(String(order.quantity));
     setParent(order.id);
@@ -345,22 +433,25 @@ export default function Workspace({ orderId }: { orderId?: string }) {
         </div>
         <p className="nav-label">WORKSPACE</p>
         <nav aria-label="주 메뉴">
-          <Link href="/" className="nav-link selected">
-            <ClipboardList size={18} />
-            발주 관리
-            <span className="nav-dot" />
+          <Link href="/" className="nav-link nav-primary" aria-current={!isPharmacyInventory && !orderId ? "page" : undefined}
+            aria-label="새 발주" title="새 발주">
+            <ClipboardList size={18} aria-hidden="true" />
+            새 발주
+            {!isPharmacyInventory && !orderId && <span className="nav-dot" aria-hidden="true" />}
           </Link>
-          <a className="nav-link" href="#history">
+          <a className="nav-link" href={isPharmacyInventory ? "/#history" : "#history"}>
             <History size={18} />
-            주문 이력
+            발주 내역
           </a>
           {member && (
-            <a className="nav-link" href="#pharmacy-inventory">
-              <Layers3 size={18} />
+            <Link href="/pharmacy-inventory" className="nav-link nav-primary"
+              aria-current={isPharmacyInventory ? "page" : undefined} aria-label="약국 재고" title="약국 재고">
+              <Layers3 size={18} aria-hidden="true" />
               약국 재고
-            </a>
+              {isPharmacyInventory && <span className="nav-dot" aria-hidden="true" />}
+            </Link>
           )}
-          <a className="nav-link" href="#inventory">
+          <a className="nav-link" href={isPharmacyInventory ? "/#inventory" : "#inventory"}>
             <Package size={18} />
             공급처 재고
           </a>
@@ -381,7 +472,7 @@ export default function Workspace({ orderId }: { orderId?: string }) {
         <header className="topbar">
           <div>
             워크스페이스 <ChevronRight size={14} />
-            <strong>발주 관리</strong>
+            <strong>{pageTitle}</strong>
           </div>
           <div className="account-tools">
             {memberLoading ? (
@@ -402,16 +493,23 @@ export default function Workspace({ orderId }: { orderId?: string }) {
           {memberError && <p className="account-error" role="alert">{memberError}</p>}
           <div className="page-heading">
             <div>
-              <p className="eyebrow">ORDER OPERATIONS</p>
-              <h1>발주 관리</h1>
-              <p className="subtitle">
-                발주부터 원인 확인까지, 모든 판단을 기록과 함께.
-              </p>
+              <h1>{pageTitle}</h1>
+              {!isPharmacyInventory && !orderId && <p className="subtitle">필요한 품목을 찾아 판매처와 가격을 확인하세요.</p>}
             </div>
-            <span className="today">
-              <Clock3 size={15} /> 모든 시각 KST
-            </span>
+            {!isPharmacyInventory && (
+              <span className="today"><Clock3 size={15} /> 모든 시각 KST</span>
+            )}
           </div>
+          {isPharmacyInventory ? (
+            member ? (
+              <PharmacyInventoryPanel
+                items={ownInventory?.items}
+                error={pharmacyInventoryError}
+                onRefresh={() => setInventoryRevision((revision) => revision + 1)}
+                onUpdate={updatePharmacyStock}
+              />
+            ) : memberLoading && <p role="status">약국 재고를 불러오고 있습니다.</p>
+          ) : <>
           {error && (
             <div className="message error" role="alert">
               <XCircle size={18} />
@@ -435,8 +533,29 @@ export default function Workspace({ orderId }: { orderId?: string }) {
               </button>
             </div>
           )}
+          {!memberLoading && !member && (
+            <p className="message info">
+              <span>발주와 주문 조회는 약국 계정으로 <Link href="/account">로그인</Link>한 뒤 이용할 수 있어요.</span>
+            </p>
+          )}
+          {!orderId && !drugProduct && !parent && (
+            <section className="panel drug-search-panel" id="order-search" aria-label="발주 품목 검색">
+              <DrugProductPicker
+                disabled={memberLoading || loading || loggingOut}
+                canOrder={!!member}
+                trackInterest={!!member}
+                inventory={inventory}
+                onOrder={(product, offerId) => {
+                  setPriceChangedOfferId(undefined);
+                  setItemId(offerId);
+                  setDraftProduct(product);
+                }}
+              />
+            </section>
+          )}
           <div className="work-grid">
             <div className="left-column">
+              {drugProduct || parent ? (
               <OrderForm
                 drugProduct={drugProduct}
                 orderOffers={orderOffers}
@@ -445,17 +564,30 @@ export default function Workspace({ orderId }: { orderId?: string }) {
                 quantity={quantity}
                 parent={parent}
                 loading={loading}
-                busy={!!busy || memberLoading || loggingOut}
+                busy={!!busy || !member || loggingOut}
                 submitting={busy === "order"}
-                onDrugProductChange={selectDrugProduct}
-                onItemChange={setItemId}
+                priceChanged={item?.id != null && item.id === priceChangedOfferId}
+                onItemChange={(id) => {
+                  setPriceChangedOfferId(undefined);
+                  setItemId(id);
+                }}
                 onQuantityChange={setQuantity}
                 onCancelRetry={() => setParent(undefined)}
+                onBackToSearch={() => setDraftProduct(null)}
                 onSubmit={submit}
               />
+              ) : orderId && (
+                <section className="panel order-form" id="order-form">
+                  <div className="section-title"><h2><Plus size={19} /> 새 발주</h2></div>
+                  <p className="muted">제품을 찾고 공급처를 선택해 새 발주를 시작하세요.</p>
+                  <Link href="/#order-search" className="button primary">
+                    <Search size={16} aria-hidden="true" /> 발주할 품목 찾기
+                  </Link>
+                </section>
+              )}
               <section className="panel history-panel" id="history">
                 <div className="section-title">
-                  <h2>주문 이력</h2>
+                  <h2>발주 내역</h2>
                   <span className="count">{orders.length}</span>
                 </div>
                 <p className="small muted history-help">최근 100건 · 최신순</p>
@@ -463,7 +595,7 @@ export default function Workspace({ orderId }: { orderId?: string }) {
                   {orders.length === 0 ? (
                     <div className="empty-history">
                       <History size={25} />
-                      <p>아직 발주한 주문이 없습니다.</p>
+                      <p>{memberLoading || loading ? "주문을 불러오는 중입니다." : member ? "아직 발주한 주문이 없습니다." : "로그인하면 약국의 주문을 볼 수 있어요."}</p>
                     </div>
                   ) : (
                     orders.map((o) => (
@@ -478,7 +610,7 @@ export default function Workspace({ orderId }: { orderId?: string }) {
                             {formatTime(o.processedAt, true)} · {o.quantity}개
                           </span>
                         </div>
-                        <OrderStatusBadge status={o.status} shippedAt={o.shippedAt} receivedAt={o.receivedAt} />
+                        <OrderStatusBadge {...o} />
                       </Link>
                     ))
                   )}
@@ -488,15 +620,20 @@ export default function Workspace({ orderId }: { orderId?: string }) {
             <div className="detail-column">
               <OrderDetailPanel
                 order={order}
-                orderId={orderId}
+                orderId={member ? orderId : undefined}
                 loading={loading}
                 onReceive={ownInventory?.ownsOrder ? receiveOrder : undefined}
+                onCancel={ownInventory?.ownsOrder ? (reason) => void cancelOrder(reason) : undefined}
                 showReceiveHelp={!memberLoading && (!member || ownInventory?.ownsOrder === false)}
                 orderWithoutOwner={ownInventory?.orderWithoutOwner ?? false}
                 receiving={busy === "receive"}
+                cancelling={busy === "cancel"}
                 receiveDisabled={!!busy || loggingOut}
                 onRefreshOrderStatus={() => void refreshOrderStatus()}
               />
+              {!loading && order?.receivedAt && (
+                <OrderReturnsPanel key={order.id} order={order} disabled={loggingOut} />
+              )}
               {!loading && order && (
                 <section
                   className="panel analysis-panel"
@@ -637,15 +774,6 @@ export default function Workspace({ orderId }: { orderId?: string }) {
               )}
             </div>
           </div>
-          {member && (
-            <PharmacyInventoryPanel
-              key={member.id}
-              items={ownInventory?.items}
-              error={pharmacyInventoryError}
-              onRefresh={() => setInventoryRevision((revision) => revision + 1)}
-              onUpdate={updatePharmacyStock}
-            />
-          )}
           <section className="panel inventory-panel" id="inventory">
             <div className="section-title">
               <h2>
@@ -687,10 +815,10 @@ export default function Workspace({ orderId }: { orderId?: string }) {
                       <td>{i.supplier}</td>
                       <td>
                         <span className={i.stock < 3 ? "low-stock" : ""}>
-                          {i.stock}개
+                          {i.salesPaused ? 0 : i.stock}개
                         </span>
-                        {i.stock < 3 && (
-                          <span className="stock-tag">재고 부족</span>
+                        {(i.salesPaused || i.stock < 3) && (
+                          <span className="stock-tag">{i.salesPaused ? "일시 품절" : i.stock === 0 ? "품절" : "재고 부족"}</span>
                         )}
                       </td>
                       <td>{formatTime(i.updatedAt, true)}</td>
@@ -707,6 +835,7 @@ export default function Workspace({ orderId }: { orderId?: string }) {
             </span>
             <span>가상 발주 데모 · 실제 주문은 전송되지 않습니다.</span>
           </footer>
+          </>}
         </main>
       </div>
     </div>
