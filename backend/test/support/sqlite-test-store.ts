@@ -9,10 +9,10 @@ import {
 } from "@nestjs/common";
 import type { Inventory, Order, OrderDetail } from "../../src/common/contracts";
 import { decideOrder } from "../../src/orders/domain/order-decision";
-import type { OrdersUseCases } from "../../src/orders/application/orders.service";
+import type { OrderPlacementUseCases } from "../../src/orders/application/orders.service";
 import type { InventoryUseCases } from "../../src/inventory/application/inventory-use-cases";
 
-export class SqliteTestStore implements OrdersUseCases, InventoryUseCases {
+export class SqliteTestStore implements OrderPlacementUseCases, InventoryUseCases {
   private readonly db: DatabaseSync;
   constructor(path = process.env.DATABASE_PATH || "./data/pharmacy.sqlite") {
     if (path !== ":memory:") mkdirSync(dirname(path), { recursive: true });
@@ -25,7 +25,7 @@ export class SqliteTestStore implements OrdersUseCases, InventoryUseCases {
         supplier TEXT NOT NULL, stock INTEGER NOT NULL CHECK(stock >= 0), updatedAt TEXT NOT NULL
       );
       CREATE TABLE IF NOT EXISTS orders (
-        id TEXT PRIMARY KEY, requestKey TEXT UNIQUE NOT NULL, fingerprint TEXT NOT NULL, document TEXT NOT NULL
+        id TEXT PRIMARY KEY, requestKey TEXT UNIQUE NOT NULL, fingerprint TEXT NOT NULL, document TEXT NOT NULL, member_id TEXT
       );
       CREATE TABLE IF NOT EXISTS inventory_changes (
         id TEXT PRIMARY KEY, itemId TEXT NOT NULL, beforeStock INTEGER NOT NULL,
@@ -74,21 +74,21 @@ export class SqliteTestStore implements OrdersUseCases, InventoryUseCases {
     if (!item) throw new NotFoundException("품목을 찾을 수 없습니다.");
     return item as unknown as Inventory;
   }
-  orders(): Order[] {
+  orders(memberId = "test-pharmacy"): Order[] {
     return this.db
-      .prepare("SELECT document FROM orders ORDER BY rowid DESC LIMIT 100")
-      .all()
+      .prepare("SELECT document FROM orders WHERE member_id IS ? ORDER BY rowid DESC LIMIT 100")
+      .all(memberId)
       .map((row) => JSON.parse(String(row.document)) as OrderDetail);
   }
-  order(id: string): OrderDetail {
+  order(id: string, memberId = "test-pharmacy"): OrderDetail {
     const row = this.db
-      .prepare("SELECT document FROM orders WHERE id=?")
-      .get(id);
+      .prepare("SELECT document FROM orders WHERE id=? AND member_id IS ?")
+      .get(id, memberId);
     if (!row) throw new NotFoundException("주문을 찾을 수 없습니다.");
     return JSON.parse(String(row.document));
   }
-  supplierOffers(id: string) {
-    const order = this.order(id);
+  supplierOffers(id: string, memberId = "test-pharmacy") {
+    const order = this.order(id, memberId);
     const original = this.inventory(order.itemId);
     return this.inventories()
       .filter((offer) => offer.name === original.name && offer.specification === original.specification)
@@ -101,6 +101,7 @@ export class SqliteTestStore implements OrdersUseCases, InventoryUseCases {
   createOrder(
     input: { itemId: string; quantity: number; parentOrderId?: string },
     requestKey: string,
+    memberId = "test-pharmacy",
   ): OrderDetail {
     if (
       !Number.isSafeInteger(input.quantity) ||
@@ -115,6 +116,7 @@ export class SqliteTestStore implements OrdersUseCases, InventoryUseCases {
       input.itemId,
       input.quantity,
       input.parentOrderId || null,
+      memberId,
     ]);
     return this.transaction(() => {
       const existing = this.db
@@ -129,7 +131,7 @@ export class SqliteTestStore implements OrdersUseCases, InventoryUseCases {
       }
       const item = this.inventory(input.itemId);
       if (input.parentOrderId) {
-        const parent = this.order(input.parentOrderId);
+        const parent = this.order(input.parentOrderId, memberId);
         if (parent.itemId !== input.itemId || parent.status !== "FAILED") {
           throw new BadRequestException(
             "같은 품목의 실패한 주문만 재발주할 수 있습니다.",
@@ -147,8 +149,8 @@ export class SqliteTestStore implements OrdersUseCases, InventoryUseCases {
           at,
         );
       this.db
-        .prepare("INSERT INTO orders VALUES (?, ?, ?, ?)")
-        .run(order.id, requestKey, fingerprint, JSON.stringify(order));
+        .prepare("INSERT INTO orders VALUES (?, ?, ?, ?, ?)")
+        .run(order.id, requestKey, fingerprint, JSON.stringify(order), memberId);
       return order;
     });
   }

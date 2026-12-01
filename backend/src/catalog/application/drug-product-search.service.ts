@@ -1,4 +1,5 @@
 import { Injectable } from "@nestjs/common";
+import type { DrugProductSearchCategory } from "../domain/drug-product-search-category";
 import { DrugProductsRepository } from "../infrastructure/drug-products.repository";
 import { MfdsProductClient } from "../infrastructure/mfds-product.client";
 
@@ -11,26 +12,22 @@ export class DrugProductSearchService {
     private readonly mfds: MfdsProductClient,
   ) {}
 
-  async search(query: string, forceMfds = false) {
-    if (!forceMfds) {
-      const saved = await this.drugProducts.search(query);
-      if (!query || saved.items.length) return { ...saved, source: "saved" as const };
-    }
+  async searchSaved(query: string, category: DrugProductSearchCategory) {
+    const saved = await this.drugProducts.search(query, category);
+    return { ...saved, source: "saved" as const };
+  }
 
+  async searchMfds(query: string, category: DrugProductSearchCategory) {
     const page = { pageNo: 1, numOfRows: resultLimit };
-    const results = /^\d{9}$/.test(query)
-      ? [await this.mfds.search({ ...page, itemCode: query })]
-      : await Promise.all([
-        this.mfds.search({ ...page, itemName: query }),
-        this.mfds.search({ ...page, mainIngredient: query }),
-      ]);
+    const criteria = category === "mainIngredient" ? { mainIngredient: query }
+      : /^\d{9}$/.test(query) ? { itemCode: query }
+      : { itemName: query };
+    const result = await this.mfds.search({ ...page, ...criteria });
 
-    const unique = new Map<string, (typeof results)[number]["items"][number] & { itemCode: string }>();
-    for (const result of results) {
-      for (const product of result.items) {
-        const code = product.itemCode?.trim();
-        if (code && !unique.has(code)) unique.set(code, { ...product, itemCode: code });
-      }
+    const unique = new Map<string, (typeof result.items)[number] & { itemCode: string }>();
+    for (const product of result.items) {
+      const code = product.itemCode?.trim();
+      if (code && !unique.has(code)) unique.set(code, { ...product, itemCode: code });
     }
 
     const fetched = [...unique.values()];
@@ -43,7 +40,7 @@ export class DrugProductSearchService {
         ...product,
         offerIds: offerIdsByCode.get(product.itemCode) ?? [],
       })),
-      hasMore: unique.size > resultLimit || results.some(({ totalCount, numOfRows }) => totalCount > numOfRows),
+      hasMore: unique.size > resultLimit || result.totalCount > result.numOfRows,
       source: "MFDS" as const,
     };
   }

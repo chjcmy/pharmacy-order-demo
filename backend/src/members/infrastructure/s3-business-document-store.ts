@@ -12,17 +12,23 @@ export class S3BusinessDocumentStore implements BusinessDocumentStore, OnModuleD
     const region = process.env.MEMBER_DOCUMENT_S3_REGION?.trim();
     const accessKeyId = process.env.MEMBER_DOCUMENT_S3_ACCESS_KEY_ID?.trim();
     const secretAccessKey = process.env.MEMBER_DOCUMENT_S3_SECRET_ACCESS_KEY?.trim();
-    if (!endpoint || !region || !accessKeyId || !secretAccessKey || !this.bucket) return undefined;
+    if (!region || !this.bucket) return undefined;
 
-    return new S3Client({
-      endpoint,
-      region,
-      credentials: { accessKeyId, secretAccessKey },
-      forcePathStyle: true,
-      maxAttempts: 2,
-      requestChecksumCalculation: "WHEN_REQUIRED",
-      responseChecksumValidation: "WHEN_REQUIRED",
-    });
+    if (endpoint) {
+      if (!accessKeyId || !secretAccessKey) return undefined;
+      return new S3Client({
+        endpoint,
+        region,
+        credentials: { accessKeyId, secretAccessKey },
+        forcePathStyle: true,
+        maxAttempts: 2,
+        requestChecksumCalculation: "WHEN_REQUIRED",
+        responseChecksumValidation: "WHEN_REQUIRED",
+      });
+    }
+
+    if (accessKeyId || secretAccessKey) return undefined;
+    return new S3Client({ region, maxAttempts: 2 });
   }
 
   async save(key: string, document: Buffer) {

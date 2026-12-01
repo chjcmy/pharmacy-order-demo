@@ -1,9 +1,8 @@
-import { Body, Controller, Get, Inject, Param, Post } from "@nestjs/common";
-import { z } from "zod";
+import { Body, Controller, Get, Inject, NotFoundException, Param, Post } from "@nestjs/common";
 import { parseInput } from "../../common/parse-input";
 import { INVENTORY_USE_CASES, type InventoryUseCases } from "../application/inventory-use-cases";
-
-const stockInput = z.object({ stock: z.number().int().min(0).max(10000) }).strict();
+import { demoStockInput } from "./dto/demo-stock-request.dto";
+import type { InventoryListResponseDto, InventoryResponseDto } from "./dto/inventory-response.dto";
 
 @Controller()
 export class InventoryController {
@@ -13,12 +12,13 @@ export class InventoryController {
   ) {}
 
   @Get("inventory")
-  inventory() {
+  inventory(): InventoryListResponseDto | Promise<InventoryListResponseDto> {
     return this.store.inventories();
   }
 
   @Post("demo/inventory/:id")
-  setStock(@Param("id") id: string, @Body() body: unknown) {
-    return this.store.setDemoStock(id, parseInput(stockInput, body).stock);
+  setStock(@Param("id") id: string, @Body() body: unknown): InventoryResponseDto | Promise<InventoryResponseDto> {
+    if (process.env.NODE_ENV === "production") throw new NotFoundException();
+    return this.store.setDemoStock(id, parseInput(demoStockInput, body).stock);
   }
 }

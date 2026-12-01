@@ -16,6 +16,7 @@ import { MembersRepository } from "../src/members/infrastructure/members.reposit
 import { PostgresInventoryRepository } from "../src/inventory/infrastructure/postgres-inventory.repository";
 import { PostgresOrderRepository } from "../src/orders/infrastructure/postgres-order.repository";
 import { ORDERS_USE_CASES } from "../src/orders/application/orders.service";
+import { ProductInterestRepository } from "../src/catalog/infrastructure/product-interest.repository";
 
 async function readCoordinates(response: Response) {
   return z.object({ pharmacyCoordinates: pharmacyCoordinates.nullable() }).parse(await response.json()).pharmacyCoordinates;
@@ -66,7 +67,8 @@ test("약국 가입: 검색 좌표·직접 입력·기존 요청·좌표 오류�
       { provide: PHARMACY_GEOCODER, useExisting: KakaoPharmacySearch },
       { provide: BUSINESS_DOCUMENT_STORE, useValue: { async save() {}, async remove() {} } },
       { provide: NtsBusinessRegistration, useValue: { async verify() {} } },
-      ...[BusinessRegistrationOcr, MembersRepository, PostgresInventoryRepository, PostgresOrderRepository, ORDERS_USE_CASES]
+      ...[BusinessRegistrationOcr, MembersRepository, PostgresInventoryRepository, PostgresOrderRepository, ORDERS_USE_CASES,
+        ProductInterestRepository]
         .map((provide) => ({ provide, useValue: {} })),
     ],
   }, { logger: false });

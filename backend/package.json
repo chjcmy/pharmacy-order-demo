@@ -10,6 +10,7 @@
     "start": "node --env-file-if-exists=.env dist/src/main.js",
     "db:import-sqlite": "tsc && node --env-file-if-exists=.env dist/src/scripts/import-sqlite.js",
     "db:migrate": "tsc && node --env-file-if-exists=.env dist/src/scripts/migrate.js",
+    "db:migrate-offer-photos": "tsc && node --env-file-if-exists=.env dist/src/scripts/migrate-offer-photos.js",
     "db:import-drugs": "tsc && node --env-file-if-exists=.env dist/src/scripts/import-drug-products.js",
     "db:create-company-member": "tsc && node --env-file-if-exists=.env dist/src/scripts/create-company-member.js"
   },
@@ -20,6 +21,8 @@
     "@nestjs/platform-express": "12.5.0",
     "@tesseract.js-data/eng": "1.0.0",
     "@tesseract.js-data/kor": "1.0.0",
+    "class-transformer": "^0.5.1",
+    "class-validator": "^0.15.1",
     "openai": "7.55.0",
     "pg": "^8.23.1",
     "reflect-metadata": "^0.2.2",

@@ -6,6 +6,8 @@ export const INVENTORY_USE_CASES = Symbol("INVENTORY_USE_CASES");
 
 type Result<T> = T | Promise<T>;
 
+export type CompanyProduct = { itemCode: string; itemName: string; packageUnits: string[] };
+
 export interface InventoryQueries {
   inventories(): Result<Inventory[]>;
   inventory(id: string): Result<Inventory>;

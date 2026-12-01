@@ -1,7 +1,7 @@
 import { randomUUID } from "node:crypto";
 import type { Inventory, OrderDetail } from "../../common/contracts";
 
-export type OrderInput = { itemId: string; quantity: number; parentOrderId?: string };
+export type OrderInput = { itemId: string; quantity: number; parentOrderId?: string; expectedUnitPriceKrw?: number };
 
 export function decideOrder(item: Inventory, input: OrderInput): OrderDetail {
   const at = new Date().toISOString();

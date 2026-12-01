@@ -1,34 +1,48 @@
-import { Body, Controller, Get, Headers, Inject, Param, Post } from "@nestjs/common";
-import { z } from "zod";
+import { Body, Controller, Get, Header, Headers, Inject, Param, Post } from "@nestjs/common";
 import { parseInput } from "../../common/parse-input";
-import { orderInput } from "./order-input";
-import { ORDERS_USE_CASES, type OrdersUseCases } from "../application/orders.service";
+import { MembersService } from "../../members/application/members.service";
+import { sessionToken } from "../../members/presentation/session-token";
+import { orderIdInput, orderIdempotencyKeyInput, orderInput } from "./dto/orders-request.dto";
+import type { OrderDetailResponseDto, OrderResponseDto, SupplierOfferComparisonResponseDto } from "./dto/orders-response.dto";
+import { ORDERS_USE_CASES, type OrderPlacementUseCases } from "../application/orders.service";
 
 @Controller("orders")
 export class OrdersController {
   constructor(
     @Inject(ORDERS_USE_CASES)
-    private readonly store: OrdersUseCases,
+    private readonly store: OrderPlacementUseCases,
+    @Inject(MembersService) private readonly members: MembersService,
   ) {}
 
   @Get()
-  orders() {
-    return this.store.orders();
+  @Header("Cache-Control", "no-store")
+  async orders(@Headers("authorization") authorization?: string): Promise<OrderResponseDto[]> {
+    const memberId = await this.members.pharmacyId(sessionToken(authorization));
+    return this.store.orders(memberId);
   }
 
   @Get(":id")
-  order(@Param("id") id: string) {
-    return this.store.order(id);
+  @Header("Cache-Control", "no-store")
+  async order(@Param("id") id: string, @Headers("authorization") authorization?: string): Promise<OrderDetailResponseDto> {
+    const memberId = await this.members.pharmacyId(sessionToken(authorization));
+    return this.store.order(parseInput(orderIdInput, id), memberId);
   }
 
   @Get(":id/supplier-offers")
-  supplierOffers(@Param("id") id: string) {
-    return this.store.supplierOffers(id);
+  @Header("Cache-Control", "no-store")
+  async supplierOffers(@Param("id") id: string, @Headers("authorization") authorization?: string): Promise<SupplierOfferComparisonResponseDto[]> {
+    const memberId = await this.members.pharmacyId(sessionToken(authorization));
+    return this.store.supplierOffers(parseInput(orderIdInput, id), memberId);
   }
 
   @Post()
-  create(@Body() body: unknown, @Headers("idempotency-key") key?: string) {
-    const requestKey = parseInput(z.uuid(), key);
-    return this.store.createOrder(parseInput(orderInput, body), requestKey);
+  async create(
+    @Body() body: unknown,
+    @Headers("authorization") authorization?: string,
+    @Headers("idempotency-key") key?: string,
+  ): Promise<OrderDetailResponseDto> {
+    const memberId = await this.members.pharmacyId(sessionToken(authorization));
+    const requestKey = parseInput(orderIdempotencyKeyInput, key);
+    return this.store.createOrder(parseInput(orderInput, body), requestKey, memberId);
   }
 }

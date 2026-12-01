@@ -17,9 +17,9 @@ export class AnalysisService {
     this.mode = model ? "ai" : "demo";
   }
 
-  async analyze(orderId: string): Promise<Analysis> {
+  async analyze(orderId: string, memberId: string): Promise<Analysis> {
     // Resolve identity before the model runs. Tools are scoped to this order and cannot mutate data.
-    const selected = await this.store.order(orderId);
+    const selected = await this.store.order(orderId, memberId);
     let order: OrderDetail | undefined;
     let inventory: Inventory | undefined;
     let inventoryReadAt = "";
@@ -27,7 +27,7 @@ export class AnalysisService {
     const execute = async (name: string) => {
       const at = new Date().toISOString();
       if (name === "get_order_history") {
-        order = await this.store.order(orderId);
+        order = await this.store.order(orderId, memberId);
         toolTrace.push({ name, at });
         return order;
       }

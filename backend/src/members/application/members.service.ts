@@ -1,6 +1,6 @@
 import type { PharmacyCoordinates } from "../domain/pharmacy-coordinates";
 import { PHARMACY_GEOCODER, type PharmacyGeocoder } from "./pharmacy-geocoder";
-import { ConflictException, Inject, Injectable, Logger, NotFoundException, ServiceUnavailableException, UnauthorizedException } from "@nestjs/common";
+import { ConflictException, ForbiddenException, Inject, Injectable, Logger, NotFoundException, ServiceUnavailableException, UnauthorizedException } from "@nestjs/common";
 import { randomBytes, randomUUID } from "node:crypto";
 import { SESSION_DURATION_MS, type AccountType } from "../domain/member";
 import { hashPassword, tokenHash, verifyPassword } from "../infrastructure/credentials";
@@ -71,7 +71,7 @@ export class MembersService {
     }
     const email = accountType === "company"
       ? process.env.DEMO_LOGIN_COMPANY_EMAIL?.trim() || "company-demo@example.test"
-      : "ocr-screen@example.test";
+      : process.env.DEMO_LOGIN_PHARMACY_EMAIL?.trim() || "ocr-screen@example.test";
     if (!email.endsWith("@example.test")) {
       throw new NotFoundException("테스트 계정을 찾을 수 없어요.");
     }
@@ -87,6 +87,23 @@ export class MembersService {
     const expiresAt = new Date(Date.now() + SESSION_DURATION_MS);
     await this.repository.createSession(memberId, tokenHash(token), expiresAt);
     return { token, expiresAt };
+  }
+
+  async pharmacyId(token: string) {
+    const member = await this.me(token);
+    if (member.accountType !== "pharmacy") throw new ForbiddenException("약국 계정으로 로그인해 주세요.");
+    return member.id;
+  }
+
+  async requireAdmin(token: string) {
+    const member = await this.me(token);
+    if (member.accountType !== "admin") throw new ForbiddenException("관리자 계정으로 로그인해 주세요.");
+  }
+
+  async companyId(token: string) {
+    const member = await this.me(token);
+    if (member.accountType !== "company") throw new ForbiddenException("제약사 계정으로 로그인해 주세요.");
+    return member.companyId;
   }
 
   async me(token: string) {

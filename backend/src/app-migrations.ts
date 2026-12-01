@@ -15,6 +15,15 @@ import { memberBusinessDocumentMigration } from "./members/infrastructure/migrat
 
 import { pharmacyInventoryMigration } from "./orders/infrastructure/migrations/014-pharmacy-inventory";
 
+import { orderReturnsMigration } from "./orders/infrastructure/migrations/016-order-returns";
+import { supplierOfferSalesPauseMigration } from "./inventory/infrastructure/migrations/017-supplier-offer-sales-pause";
+import { supplierOfferPhotosMigration } from "./inventory/infrastructure/migrations/018-supplier-offer-photos";
+import { supplierOfferPhotoObjectKeyMigration } from "./inventory/infrastructure/migrations/019-supplier-offer-photo-object-key";
+import { supplierOfferPriceMigration } from "./inventory/infrastructure/migrations/020-supplier-offer-price";
+import { orderPriceMigration } from "./orders/infrastructure/migrations/021-order-price";
+import { pharmacyProductInterestMigration } from "./catalog/infrastructure/migrations/022-pharmacy-product-interest";
+import { pharmacyProductRegistrationRequestsMigration } from "./catalog/infrastructure/migrations/023-pharmacy-product-registration-requests";
+
 export const appMigrations = [
   catalogMigration,
   inventoryMigration,
@@ -31,4 +40,12 @@ export const appMigrations = [
   memberBusinessDocumentMigration,
   pharmacyInventoryMigration,
   memberPharmacyCoordinatesMigration,
+  orderReturnsMigration,
+  supplierOfferSalesPauseMigration,
+  supplierOfferPhotosMigration,
+  supplierOfferPhotoObjectKeyMigration,
+  supplierOfferPriceMigration,
+  orderPriceMigration,
+  pharmacyProductInterestMigration,
+  pharmacyProductRegistrationRequestsMigration,
 ];

@@ -2,6 +2,7 @@ import { Inject, Injectable } from "@nestjs/common";
 import type { Pool } from "pg";
 import { POSTGRES_POOL } from "../../database/postgres-pool";
 import { inTransaction } from "../../database/transaction";
+import type { DrugProductSearchCategory } from "../domain/drug-product-search-category";
 import type { MfdsProductClient } from "./mfds-product.client";
 
 type DrugProduct = Awaited<ReturnType<MfdsProductClient["search"]>>["items"][number];
@@ -14,7 +15,7 @@ export class DrugProductsRepository {
     return saveDrugProducts(this.pool, products);
   }
 
-  async search(query: string) {
+  async search(query: string, category: DrugProductSearchCategory) {
     const { rows } = await this.pool.query<DrugProduct & { offerIds: string[] }>(`
       SELECT d.item_code AS "itemCode", d.item_name AS "itemName", d.company_name AS "companyName",
              d.drug_category AS "drugCategory", d.package_unit AS "packageUnit",
@@ -25,12 +26,15 @@ export class DrugProductsRepository {
                WHERE p.drug_item_code = d.item_code ORDER BY o.id
              ) AS "offerIds"
       FROM drug_products d
-      WHERE strpos(lower(d.item_name), lower($1)) > 0
-         OR strpos(d.item_code, $1) > 0
-         OR strpos(lower(d.main_ingredient), lower($1)) > 0
+      WHERE CASE
+        WHEN $1 = '' THEN TRUE
+        WHEN $2 = 'mainIngredient' THEN strpos(lower(d.main_ingredient), lower($1)) > 0
+        WHEN $1 ~ '^[0-9]{9}$' THEN d.item_code = $1
+        ELSE strpos(lower(d.item_name), lower($1)) > 0
+      END
       ORDER BY d.item_name, d.item_code
       LIMIT 51
-    `, [query]);
+    `, [query, category]);
     return { items: rows.slice(0, 50), hasMore: rows.length > 50 };
   }
 
