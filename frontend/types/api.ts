@@ -11,6 +11,12 @@ export type Inventory = {
   updatedAt: string;
   drugProduct?: Pick<DrugProduct, "itemCode" | "companyName" | "mainIngredient"> | null;
 };
+export type CompanyOfferPriceResponse = {
+  offerId: string;
+  newPrice: number;
+  changedAt: string | null;
+};
+
 export type DrugProduct = {
   itemCode: string;
   itemName: string;

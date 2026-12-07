@@ -4,7 +4,7 @@ import Link from "next/link";
 import { type FormEvent, useEffect, useRef, useState } from "react";
 import { ClipboardList, Menu, Package, Plus, Truck, X } from "lucide-react";
 import { useRouter } from "next/navigation";
-import type { Inventory, Member } from "../../types/api";
+import type { CompanyOfferPriceResponse, Inventory, Member } from "../../types/api";
 import OfferPhoto from "../../components/offer-photo";
 import { formatWon } from "../../components/format-won";
 import styles from "../account/account.module.css";
@@ -40,6 +40,7 @@ export default function CompanyPage() {
   const [itemCode, setItemCode] = useState("");
   const [specification, setSpecification] = useState("");
   const [stock, setStock] = useState("");
+  const [initialUnitPrice, setInitialUnitPrice] = useState("");
   const selected = company?.products.find((product) => product.itemCode === itemCode);
 
   useEffect(() => {
@@ -120,6 +121,11 @@ export default function CompanyPage() {
   async function registerOffer(event: FormEvent<HTMLFormElement>) {
     event.preventDefault();
     if (saving || loggingOut || !itemCode || !specification || stock === "") return;
+    const unitPriceKrw = Number(initialUnitPrice);
+    if (!Number.isInteger(unitPriceKrw) || unitPriceKrw < 1 || unitPriceKrw > 2_147_483_647) {
+      setError("포장당 단가는 1~2,147,483,647원 사이의 정수로 입력해 주세요.");
+      return;
+    }
     setSaving(true);
     setNotice("");
     setError("");
@@ -127,7 +133,7 @@ export default function CompanyPage() {
       const response = await fetch("/api/members/company-offers", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ itemCode, specification, stock: Number(stock) }),
+        body: JSON.stringify({ itemCode, specification, stock: Number(stock), unitPriceKrw }),
       });
       if (response.status === 401) return router.replace(companyLogin);
       const result = await response.json();
@@ -135,7 +141,10 @@ export default function CompanyPage() {
       const items: Inventory[] = result.items;
       setCompany((current) => current && { ...current, items });
       setNotice(result.created ? "판매 품목을 등록했습니다." : "이미 등록된 포장 단위입니다.");
-      if (result.created) setStock("");
+      if (result.created) {
+        setStock("");
+        setInitialUnitPrice("");
+      }
     } catch (failure) {
       setError(failure instanceof Error ? failure.message : "판매 품목을 등록하지 못했습니다.");
     } finally {
@@ -217,8 +226,14 @@ export default function CompanyPage() {
       if (response.status === 401) return router.replace(companyLogin);
       const result = await response.json();
       if (!response.ok) throw new Error(typeof result.message === "string" ? result.message : "판매가를 저장하지 못했어요.");
-      setCompany((current) => current && { ...current, items: result });
-      setNotice(`포장당 판매가를 ${formatWon(unitPriceKrw)}으로 저장했어요.`);
+      const priceUpdate: CompanyOfferPriceResponse = result;
+      setCompany((current) => current && {
+        ...current,
+        items: current.items.map((item) => item.id === priceUpdate.offerId
+          ? { ...item, unitPriceKrw: priceUpdate.newPrice }
+          : item),
+      });
+      setNotice(`포장당 판매가를 ${formatWon(priceUpdate.newPrice)}으로 저장했어요.`);
     } catch (failure) {
       setError(failure instanceof Error ? failure.message : "판매가를 저장하지 못했어요.");
     } finally {
@@ -325,12 +340,13 @@ export default function CompanyPage() {
             {section === "returns" && <CompanyReturnsPanel disabled={loggingOut} />}
             <section className={`panel ${ui.panel}`} aria-labelledby="register-offer-heading" hidden={section !== "register"}>
               <div className="section-title"><h2 id="register-offer-heading">판매 품목 등록</h2></div>
-              <form className={`${styles.form} ${ui.offerForm}`} onSubmit={registerOffer}>
+              <form className={`${styles.form} ${ui.offerForm}`} aria-labelledby="register-offer-heading" onSubmit={registerOffer}>
                 <label>허가 품목
                   <select required value={itemCode} disabled={saving || loggingOut || !company.products.length} onChange={(event) => {
                     setItemCode(event.target.value);
                     setSpecification("");
                     setStock("");
+                    setInitialUnitPrice("");
                   }}>
                     <option value="">{company.products.length ? "품목 선택" : "저장된 회사 허가 품목 없음"}</option>
                     {company.products.map((product) => <option key={product.itemCode} value={product.itemCode}>{product.itemName}</option>)}
@@ -340,6 +356,7 @@ export default function CompanyPage() {
                   <select required value={specification} disabled={saving || loggingOut || !selected?.packageUnits.length} onChange={(event) => {
                     setSpecification(event.target.value);
                     setStock("");
+                    setInitialUnitPrice("");
                   }}>
                     <option value="">{selected && !selected.packageUnits.length ? "식약처 포장 단위 미제공" : "포장 단위 선택"}</option>
                     {selected?.packageUnits.map((unit) => <option key={unit} value={unit}>{unit}</option>)}
@@ -348,6 +365,11 @@ export default function CompanyPage() {
                 <label>초기 재고 (선택한 포장 기준)
                   <input type="number" min={0} max={2147483647} step={1} required value={stock}
                     disabled={saving || loggingOut || !specification} onChange={(event) => setStock(event.target.value)} />
+                </label>
+                <label>포장당 단가 (원, 필수)
+                  <input name="unitPriceKrw" type="number" inputMode="numeric" min={1} max={2_147_483_647} step={1} required
+                    value={initialUnitPrice} disabled={saving || loggingOut || !specification}
+                    onChange={(event) => setInitialUnitPrice(event.target.value)} />
                 </label>
                 <p className={`${styles.notice} ${ui.offerNotice}`} role="status" aria-live="polite">{notice}</p>
                 <button className="button primary" type="submit" disabled={saving || loggingOut || !specification || stock === ""}>

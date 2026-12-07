@@ -38,7 +38,7 @@ export async function GET(request: NextRequest, context: RouteContext<"/api/memb
 export async function POST(request: NextRequest, context: RouteContext<"/api/members/[action]">) {
   const { action } = await context.params;
   const photoUpload = action === "company-offer-photo";
-  const authenticatedWrite = photoUpload || action === "company-offers" || action === "company-offer-availability" || action === "company-offer-stock" || action === "company-offer-price" ||
+  const authenticatedWrite = action === "payment-prepare" || action === "payment-confirm" || photoUpload || action === "company-offers" || action === "company-offer-availability" || action === "company-offer-stock" || action === "company-offer-price" ||
     action === "company-ship-order" || action === "company-cancel-order" ||
     action === "company-returns" || action === "company-return-pickup" || action === "pharmacy-returns" ||
     action === "pharmacy-orders" || action === "pharmacy-order-analysis" || action === "pharmacy-receive-order" || action === "pharmacy-stock" ||
@@ -113,7 +113,7 @@ export async function POST(request: NextRequest, context: RouteContext<"/api/mem
       if (!token) return message(401, "로그인이 필요합니다.");
       headers.Authorization = `Bearer ${token}`;
     }
-    if (action === "pharmacy-orders") {
+    if (action === "payment-prepare" || action === "pharmacy-orders") {
       const key = request.headers.get("idempotency-key");
       if (key) headers["Idempotency-Key"] = key;
     }

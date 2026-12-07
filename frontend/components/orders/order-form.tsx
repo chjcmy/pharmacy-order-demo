@@ -19,6 +19,7 @@ type OrderFormProps = {
   onQuantityChange: (quantity: string) => void;
   onCancelRetry: () => void;
   onBackToSearch: () => void;
+  onAddToCart: () => void;
   onSubmit: (event: FormEvent<HTMLFormElement>) => void;
 };
 
@@ -37,6 +38,7 @@ export default function OrderForm({
   onQuantityChange,
   onCancelRetry,
   onBackToSearch,
+  onAddToCart,
   onSubmit,
 }: OrderFormProps) {
   const heading = useRef<HTMLHeadingElement>(null);
@@ -131,7 +133,7 @@ export default function OrderForm({
             <div><dt>발주 금액</dt><dd><strong>{validQuantity ? formatWon(unitPrice * count) : "—"}</strong></dd></div>
           </dl>
         ))}
-        {priceChanged && <p className="message info" role="alert">판매가가 변경됐어요. 새 금액을 확인하고 다시 발주해 주세요.</p>}
+        {priceChanged && <p className="message info" role="alert">판매가가 변경됐어요. 새 금액을 확인한 뒤 발주해 주세요.</p>}
         {parent && (
           <p className="retry-note">
             원주문 #{parent.slice(0, 8)}의 재발주입니다.{" "}
@@ -144,8 +146,18 @@ export default function OrderForm({
             </button>
           </p>
         )}
+        {!parent && (
+          <button
+            className="button primary full mb-2"
+            disabled={busy || loading || !item || unavailable || unitPrice == null || !validQuantity || count > item.stock}
+            type="button"
+            onClick={onAddToCart}
+          >
+            <Plus size={17} aria-hidden="true" /> 장바구니에 담기 <ArrowRight size={16} aria-hidden="true" />
+          </button>
+        )}
         <button
-          className="button primary full"
+          className={parent ? "button primary full" : "button full"}
           disabled={busy || loading || !item || unavailable || !validQuantity}
           type="submit"
         >
@@ -154,7 +166,7 @@ export default function OrderForm({
           ) : (
             <Plus size={17} />
           )}{" "}
-          {priceChanged ? "변경 확인 후 발주" : "발주 요청"}
+          {priceChanged ? "변경 단가 확인 후 결제" : parent ? "발주 결제하기" : "이 품목만 결제"}
           <ArrowRight size={16} />
         </button>
       </form>

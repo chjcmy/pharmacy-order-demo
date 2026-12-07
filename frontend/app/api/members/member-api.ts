@@ -16,7 +16,7 @@ export function cookieOptions(request: NextRequest) {
   };
 }
 
-type MemberAction = "signup" | "login" | "demo-login" | "me" | "company-products" | "company-offers" |
+type MemberAction = "pharmacy-order-export" | "payment-prepare" | "payment-confirm" | "signup" | "login" | "demo-login" | "me" | "company-products" | "company-offers" |
   "company-orders" | "company-ship-order" | "admin-overview" | "logout" | "pharmacies" | "business-document" |
   "company-returns" | "company-return-pickup" | "pharmacy-returns" | "admin-product-interest" | "pharmacy-product-interest" |
   "pharmacy-product-registration-requests" | "admin-product-registration-requests" |
@@ -35,7 +35,7 @@ export async function forward(action: MemberAction, init: RequestInit, query?: U
   const debugOrder = process.env.NODE_ENV === "development" && process.env.PHARMACY_ORDER_DEBUG === "1" &&
     origin === "http://127.0.0.1:14110" && action === "pharmacy-orders" && init.method === "POST";
   const timeout = debugOrder ? 900_000 : action === "business-document" ? 70_000 : action === "signup" ? 25_000
-    : action === "company-offer-photo" ? 20_000 : 8000;
+    : action === "payment-confirm" ? 35_000 : action === "company-offer-photo" ? 20_000 : 8000;
   return fetch(url, {
     ...init,
     cache: "no-store",

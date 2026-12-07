@@ -2,8 +2,11 @@
 
 import { useEffect, useRef, useState } from "react";
 import { ArrowRight } from "lucide-react";
-import type { DrugProduct, Inventory } from "../types/api";
-import { useDrugSearchDraft, type DrugSearchCategory, type DrugSearchResult } from "./order-product-draft";
+import type { DrugProduct } from "../types/api";
+import type { DrugSearchCategory, DrugSearchResult } from "../stores/pharmacy-order-store";
+import { formatWon } from "./format-won";
+import { usePharmacyOrderStore } from "./pharmacy-order-store-provider";
+import { useOfferPriceStream } from "./use-offer-price-stream";
 
 const resultsPerPage = 5;
 type RegistrationStatus = "submitting" | "completed" | "failed";
@@ -13,14 +16,17 @@ const searchCategories = [
   { value: "mainIngredient", label: "주성분", example: "예: 아세트아미노펜" },
 ] as const;
 
-export default function DrugProductPicker({ disabled, canOrder, inventory, onOrder, trackInterest = false }: {
+export default function DrugProductPicker({ disabled, canOrder, onOrder, trackInterest = false }: {
   disabled: boolean;
   canOrder: boolean;
-  inventory: Inventory[];
   onOrder: (product: DrugProduct, offerId: string) => void;
   trackInterest?: boolean;
 }) {
-  const [snapshot, setSnapshot] = useDrugSearchDraft();
+  const snapshot = usePharmacyOrderStore((state) => state.search);
+  const setSnapshot = usePharmacyOrderStore((state) => state.setSearch);
+  const setSearchPage = usePharmacyOrderStore((state) => state.setSearchPage);
+  const inventory = usePharmacyOrderStore((state) => state.inventory);
+  const updateOfferPrice = usePharmacyOrderStore((state) => state.updateOfferPrice);
   const [input, setInput] = useState(snapshot?.query ?? "");
   const [category, setCategory] = useState<DrugSearchCategory>(snapshot?.category ?? "productName");
   const [sourcePending, setSourcePending] = useState<"saved" | "MFDS" | null>(null);
@@ -48,7 +54,10 @@ export default function DrugProductPicker({ disabled, canOrder, inventory, onOrd
   const page = Math.min(snapshot?.page ?? 1, pageCount);
   const startIndex = (page - 1) * resultsPerPage;
   const visibleResults = results.slice(startIndex, startIndex + resultsPerPage);
-  const canSearchMfds = result?.source === "saved" && !results.length
+  const subscribedOfferIds = result?.source === "saved" && canOrder && !disabled
+    ? visibleResults.flatMap(({ offers }) => offers[0] ? [offers[0].id] : []).sort().join(",")
+    : "";
+  const canSearchMfds = result?.source === "saved"
     && input.trim() === snapshot?.query && category === snapshot.category;
   const currentCategory = category === "productName" ? searchCategories[0] : searchCategories[1];
 
@@ -61,6 +70,8 @@ export default function DrugProductPicker({ disabled, canOrder, inventory, onOrd
 
   useEffect(() => () => searchRequest.current?.abort(), []);
 
+  useOfferPriceStream(subscribedOfferIds, updateOfferPrice);
+
   async function search(forceMfds: boolean) {
     if (searchRequest.current) return;
     const query = input.trim();
@@ -70,6 +81,7 @@ export default function DrugProductPicker({ disabled, canOrder, inventory, onOrd
       return;
     }
 
+    const listedItemCodes = forceMfds ? new Set(results.map(({ product }) => product.itemCode)) : null;
     const controller = new AbortController();
     searchRequest.current = controller;
     setInputError("");
@@ -91,17 +103,18 @@ export default function DrugProductPicker({ disabled, canOrder, inventory, onOrd
         return;
       }
       const data: DrugSearchResult = await response.json();
-      if (!controller.signal.aborted) setSnapshot({ category, query, result: data, page: 1 });
+      if (!controller.signal.aborted) {
+        const items = listedItemCodes
+          ? data.items.filter((product) => !listedItemCodes.has(product.itemCode))
+          : data.items;
+        setSnapshot({ category, query, result: { ...data, items }, page: 1 });
+      }
     } catch {
       if (!controller.signal.aborted) setError(failureMessage);
     } finally {
       if (!controller.signal.aborted) setSourcePending(null);
       searchRequest.current = null;
     }
-  }
-
-  function movePage(nextPage: number) {
-    setSnapshot((current) => current && { ...current, page: nextPage });
   }
 
   async function requestRegistration(itemCode: string) {
@@ -181,16 +194,10 @@ export default function DrugProductPicker({ disabled, canOrder, inventory, onOrd
             <h2 id="drug-results-title">{result.source === "MFDS" ? "식약처 허가정보" : "발주 가능 품목"}</h2>
             <p className="muted" role="status">
               {results.length ? `${results.length}건`
-                : result.source === "MFDS" ? "일치하는 허가 품목이 없어요." : "검색 결과에 발주 가능한 품목이 없어요."}
+                : result.source === "MFDS" ? "추가로 표시할 허가 품목이 없어요." : "검색 결과에 발주 가능한 품목이 없어요."}
             </p>
           </div>
           {result.hasMore && <p className="muted drug-result-limit">받아온 결과만 표시해요. 원하는 제품이 없으면 검색어를 더 자세히 입력해 주세요.</p>}
-          {canSearchMfds && (
-            <button className="button small-button drug-mfds-search" type="button"
-              disabled={disabled || searching} onClick={() => void search(true)}>
-              식약처 허가정보 보기
-            </button>
-          )}
           {!!results.length && (
             <ul className="drug-results-list">
               {visibleResults.map(({ product, offers }) => (
@@ -231,11 +238,19 @@ export default function DrugProductPicker({ disabled, canOrder, inventory, onOrd
                         </button>
                       ))}
                       {!!offers.length && (
-                        <button type="button" className="button primary" disabled={!canOrder || disabled}
-                          aria-label={`${product.itemName} 발주 준비`}
-                          onClick={() => { recordInterest(product); onOrder(product, offers[0].id); }}>
-                          발주 준비 <ArrowRight size={15} aria-hidden="true" />
-                        </button>
+                        <>
+                          <span aria-live="polite" aria-atomic="true">
+                            {offers.length > 1 && <span className="muted">{offers[0].supplier} · </span>}
+                            {offers[0].unitPriceKrw == null
+                              ? <span className="muted">판매가 미등록</span>
+                              : <>포장당 <strong>{formatWon(offers[0].unitPriceKrw)}</strong></>}
+                          </span>
+                          <button type="button" className="button primary" disabled={!canOrder || disabled}
+                            aria-label={`${product.itemName} 발주 준비`}
+                            onClick={() => { recordInterest(product); onOrder(product, offers[0].id); }}>
+                            발주 준비 <ArrowRight size={15} aria-hidden="true" />
+                          </button>
+                        </>
                       )}
                     </div>
                   </div>
@@ -249,13 +264,22 @@ export default function DrugProductPicker({ disabled, canOrder, inventory, onOrd
           {pageCount > 1 && (
             <nav className="drug-result-pagination" aria-label="품목 검색 결과 페이지">
               <button type="button" className="button small-button" disabled={page === 1}
-                onClick={() => movePage(page - 1)}>이전</button>
+                onClick={() => setSearchPage(page - 1)}>이전</button>
               <span className="muted" role="status" aria-label={`전체 ${pageCount}페이지 중 ${page}페이지`}>
                 {page} / {pageCount}
               </span>
               <button type="button" className="button small-button" disabled={page === pageCount}
-                onClick={() => movePage(page + 1)}>다음</button>
+                onClick={() => setSearchPage(page + 1)}>다음</button>
             </nav>
+          )}
+          {canSearchMfds && (
+            <div className="drug-mfds-search">
+              <span className="muted">원하는 약이 없으신가요?</span>
+              <button className="button small-button" type="button"
+                disabled={disabled || searching} onClick={() => void search(true)}>
+                식약처에서 검색
+              </button>
+            </div>
           )}
         </section>
       )}

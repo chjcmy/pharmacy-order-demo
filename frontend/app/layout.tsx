@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import "./globals.css";
-import { OrderProductDraftProvider } from "../components/order-product-draft";
+import "./utilities.css";
+import { PharmacyOrderStoreProvider } from "../components/pharmacy-order-store-provider";
 export const metadata: Metadata = {
   title: "온유 · 약국 발주 워크스페이스",
   description:
@@ -11,7 +12,7 @@ export default function RootLayout({
 }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html lang="ko">
-      <body><OrderProductDraftProvider>{children}</OrderProductDraftProvider></body>
+      <body><PharmacyOrderStoreProvider>{children}</PharmacyOrderStoreProvider></body>
     </html>
   );
 }
