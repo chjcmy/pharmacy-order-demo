@@ -137,6 +137,10 @@
   border-bottom: 0;
 }
 
+.cancel {
+  grid-column: 1 / -1;
+}
+
 .orderDetails h3 {
   margin: 2px 0;
   color: var(--ink);
@@ -219,6 +223,36 @@
 .offerForm {
   max-width: 560px;
   margin-top: 12px;
+}
+
+.stockAddition {
+  display: flex;
+  align-items: end;
+  gap: 8px;
+}
+
+.stockAddition label {
+  display: grid;
+  gap: 4px;
+}
+
+.stockAddition input {
+  width: 7rem;
+}
+
+.offerPhotoUpload summary {
+  color: var(--green-dark);
+  cursor: pointer;
+}
+
+.offerPhotoForm,
+.offerPhotoForm label {
+  display: grid;
+  gap: 6px;
+}
+
+.offerPhotoForm input {
+  width: 12rem;
 }
 
 .offerNotice:empty {

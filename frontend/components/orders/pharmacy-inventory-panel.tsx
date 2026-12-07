@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { useState, type FormEvent } from "react";
 import { ArrowRight, Layers3, PackageOpen, RefreshCw } from "lucide-react";
 import type { PharmacyStock } from "../../types/api";
@@ -34,7 +35,7 @@ export default function PharmacyInventoryPanel({ items, error, onRefresh, onUpda
   return (
     <section className="panel inventory-panel" id="pharmacy-inventory" aria-labelledby="pharmacy-inventory-heading">
       <div className="section-title">
-        <h2 id="pharmacy-inventory-heading"><Layers3 size={18} aria-hidden="true" /> 약국 재고</h2>
+        <h2 id="pharmacy-inventory-heading"><Layers3 size={18} aria-hidden="true" /> 보유 품목</h2>
         <button type="button" className="text-button" onClick={onRefresh} disabled={saving}>
           <RefreshCw size={13} aria-hidden="true" /> 새로고침
         </button>
@@ -46,9 +47,9 @@ export default function PharmacyInventoryPanel({ items, error, onRefresh, onUpda
           <span className="pharmacy-inventory-empty-icon" aria-hidden="true"><PackageOpen size={24} /></span>
           <h3>아직 입고된 품목이 없어요</h3>
           <p>주문 상세에서 도착을 확인하면 받은 품목이 여기에 표시돼요.</p>
-          <a className="button secondary pharmacy-inventory-empty-link" href="#history">
-            주문 이력 보기 <ArrowRight size={15} aria-hidden="true" />
-          </a>
+          <Link className="button secondary pharmacy-inventory-empty-link" href="/#history">
+            발주 내역 보기 <ArrowRight size={15} aria-hidden="true" />
+          </Link>
         </div>
       )}
       {!!items?.length && (

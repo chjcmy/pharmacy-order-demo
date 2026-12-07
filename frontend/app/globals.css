@@ -195,7 +195,7 @@ small {
 .nav-link:hover {
   background: #f5f7f4;
 }
-.nav-link.selected {
+.nav-link[aria-current="page"] {
   background: var(--green-light);
   color: var(--green);
   font-weight: 700;
@@ -382,8 +382,117 @@ main {
 .order-form {
   padding: 22px;
 }
+
+.offer-photo {
+  display: block;
+  margin-block: 4px 8px;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  object-fit: contain;
+  background: var(--surface);
+}
+.offer-photo-fallback {
+  display: grid;
+  place-items: center;
+  color: var(--muted);
+}
 .order-form .section-title {
   margin-bottom: 23px;
+}
+.drug-search-panel {
+  margin-block-end: 22px;
+  padding: clamp(14px, 2.4vw, 22px);
+}
+.drug-search-panel .drug-picker {
+  margin: 0;
+  border: 0;
+  padding: 0;
+}
+.drug-results {
+  margin-block-start: 16px;
+}
+.drug-results-heading,
+.drug-result-header,
+.drug-result-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+}
+.drug-results-heading,
+.drug-result-header {
+  justify-content: space-between;
+}
+.drug-results-heading h2,
+.drug-result-info h3,
+.drug-results-heading p,
+.drug-result-info p {
+  margin: 0;
+}
+.drug-results-heading h2 {
+  font-size: 16px;
+}
+.drug-result-info {
+  flex: 1 1 145px;
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
+}
+.drug-result-info h3 {
+  font-size: 15px;
+  margin-block-end: 3px;
+}
+.drug-result-info > p {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.drug-results-list {
+  margin: 8px 0 0;
+  padding: 0;
+  list-style: none;
+  border-block-start: 1px solid var(--line);
+}
+.drug-result {
+  padding-block: 9px;
+  border-block-end: 1px solid var(--line);
+}
+.drug-offer-count {
+  padding: 3px 8px;
+  border-radius: 6px;
+  background: var(--green-light);
+  color: var(--green-dark);
+  font-size: 12px;
+  font-weight: 600;
+}
+.drug-registration-actions {
+  gap: 4px;
+  flex-direction: column;
+  align-items: flex-start;
+}
+.drug-result-actions button {
+  min-block-size: 42px;
+}
+.drug-result-pagination {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 12px;
+  margin-block-start: 10px;
+}
+.drug-result-pagination button {
+  min-block-size: 40px;
+}
+.drug-result-limit {
+  margin-block: 6px;
+}
+.order-product-context {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  margin-block-end: 18px;
+  overflow-wrap: anywhere;
 }
 .drug-picker {
   margin-bottom: 18px;
@@ -396,6 +505,37 @@ main {
   font-size: 11px;
   font-weight: 600;
 }
+.drug-search-category {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px 16px;
+  min-inline-size: 0;
+  border: 0;
+  margin: 0 0 8px;
+  padding: 0;
+}
+.drug-search-category legend {
+  padding: 0;
+  font-size: 11px;
+  font-weight: 600;
+}
+.drug-search-category label {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-block-size: 40px;
+  margin: 0;
+  padding-inline: 4px;
+}
+.drug-search-category input {
+  inline-size: 1rem;
+  block-size: 1rem;
+  margin: 0;
+  accent-color: var(--green-dark);
+}
+.drug-picker .drug-search-error {
+  margin-block: 6px 0;
+}
 .drug-search-row {
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto;
@@ -406,10 +546,14 @@ main {
   padding: 0 10px;
 }
 .drug-mfds-search {
-  margin-top: 8px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 12px;
+  margin-block-start: 12px;
 }
 .drug-details {
-  margin-top: 10px;
+  margin-top: 4px;
   font-size: 12px;
 }
 .drug-details summary {
@@ -787,7 +931,7 @@ select {
 }
 .facts {
   display: grid;
-  grid-template-columns: 1fr 1fr 1.2fr;
+  grid-template-columns: 1fr 1.2fr;
   padding: 16px 0;
   margin: 0;
   border-top: 1px solid var(--line);
@@ -1314,7 +1458,7 @@ footer > span:first-child {
   .brand > span:last-child,
   .workspace-name,
   .nav-label,
-  .nav-link:not(.selected),
+  .nav-link:not(.nav-primary),
   .sidebar-note,
   .sidebar-bottom {
     display: none;
@@ -1390,6 +1534,9 @@ footer > span:first-child {
     margin-top: 4px;
   }
   .sidebar nav {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: flex-end;
     margin-left: auto;
   }
   .nav-link {
@@ -1668,4 +1815,105 @@ footer > span:first-child {
 
 .stock-adjustment-form input {
   width: 6.5rem;
+}
+
+.return-panel {
+  padding: clamp(1rem, 3vw, 2rem);
+}
+
+.return-panel > p {
+  margin-block: 0.75rem;
+}
+
+.return-feedback:empty {
+  margin: 0;
+}
+
+.return-feedback {
+  color: var(--green-dark);
+}
+
+.return-error {
+  color: #a02828;
+}
+
+.return-list {
+  list-style: none;
+  padding: 0;
+  margin: 1rem 0;
+  display: grid;
+  gap: 0.75rem;
+}
+
+.return-card {
+  border: 1px solid var(--line);
+  border-radius: 0.75rem;
+  padding: 1rem;
+  overflow-wrap: anywhere;
+}
+
+.return-card p {
+  margin-block: 0.375rem;
+}
+
+.return-reason {
+  white-space: pre-wrap;
+}
+
+.return-progress {
+  margin-block-start: 0.75rem;
+  padding: 0.75rem;
+  border-radius: 0.5rem;
+  background: var(--green-light);
+  color: var(--green-dark);
+}
+
+.order-cancellation {
+  margin-block-start: 1rem;
+}
+
+.order-cancellation > summary {
+  width: fit-content;
+  min-height: 44px;
+  padding-block: 0.6rem;
+  color: var(--green-dark);
+  cursor: pointer;
+  font-weight: 700;
+}
+
+.return-form:not([hidden]) {
+  display: grid;
+  gap: 0.5rem;
+  margin-block-start: 1rem;
+}
+
+.return-form input,
+.return-form textarea {
+  width: 100%;
+  min-height: 48px;
+  border: 1px solid #788981;
+  border-radius: 0.5rem;
+  padding: 0.65rem 0.75rem;
+  background: #fff;
+  color: var(--ink);
+  font: inherit;
+  font-size: max(1rem, 1em);
+}
+
+.return-form textarea {
+  resize: vertical;
+}
+
+.return-form :is(input, textarea):user-invalid {
+  border-color: #a02828;
+}
+
+.return-form :is(input, textarea, button):focus-visible {
+  outline: 2px solid var(--green-dark);
+  outline-offset: 2px;
+}
+
+.return-form .button {
+  width: fit-content;
+  min-height: 48px;
 }
