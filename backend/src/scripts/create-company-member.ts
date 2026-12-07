@@ -1,10 +1,10 @@
 import { randomUUID } from "node:crypto";
 import { readFileSync } from "node:fs";
 import { z } from "zod";
-import { appMigrations } from "../app-migrations";
 import { migrate } from "../database/migrate";
-import { createPostgresPool } from "../database/postgres-pool";
-import { hashPassword } from "../members/infrastructure/credentials";
+import { createDataSource } from "../database/data-source";
+import { query } from "../database/query";
+import { hashPassword } from "../members/member-auth/credentials";
 
 async function main() {
   const [emailArgument, organization, ...extra] = process.argv.slice(2);
@@ -18,15 +18,15 @@ async function main() {
   if (!z.string().min(8).max(128).safeParse(password).success) {
     throw new Error("비밀번호는 8~128자여야 합니다.");
   }
-  const pool = createPostgresPool();
+  const db = await createDataSource().initialize();
   try {
-    await migrate(pool, appMigrations);
+    await migrate(db);
     const id = randomUUID();
     const passwordHash = await hashPassword(password);
-    const { rowCount } = admin ? await pool.query(`
+    const { rowCount } = admin ? await query(db, `
       INSERT INTO members (id, email, password_hash, is_admin)
       VALUES ($1, $2, $3, true) ON CONFLICT (email) DO NOTHING
-    `, [id, email, passwordHash]) : await pool.query(`
+    `, [id, email, passwordHash]) : await query(db, `
       INSERT INTO members (id, email, pharmaceutical_company_id, password_hash)
       SELECT $1, $2, id, $3 FROM pharmaceutical_companies WHERE name = $4
       ON CONFLICT (email) DO NOTHING
@@ -34,7 +34,7 @@ async function main() {
     if (!rowCount) throw new Error(admin ? "이메일이 이미 사용 중입니다." : "제약사명과 이메일을 확인하세요.");
     console.log(admin ? "관리자 로그인 계정을 발급했습니다." : "제약사 로그인 계정을 발급했습니다.");
   } finally {
-    await pool.end();
+    await db.destroy();
   }
 }
 

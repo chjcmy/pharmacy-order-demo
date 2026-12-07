@@ -1,8 +1,7 @@
-import { appMigrations } from "../app-migrations";
-import { saveDrugProducts } from "../catalog/infrastructure/drug-products.repository";
-import { MfdsProductClient } from "../catalog/infrastructure/mfds-product.client";
+import { saveDrugProducts } from "../catalog/drug-product-search/persistence/drug-products.repository";
+import { MfdsProductClient } from "../catalog/drug-product-search/integrations/mfds-product.client";
 import { migrate } from "../database/migrate";
-import { createPostgresPool } from "../database/postgres-pool";
+import { createDataSource } from "../database/data-source";
 
 async function main() {
   const itemName = process.argv.slice(2).join(" ").trim();
@@ -22,13 +21,13 @@ async function main() {
     pageNo++;
   }
 
-  const pool = createPostgresPool();
+  const db = await createDataSource().initialize();
   try {
-    await migrate(pool, appMigrations);
-    const saved = await saveDrugProducts(pool, products);
+    await migrate(db);
+    const saved = await saveDrugProducts(db, products);
     console.log(`식약처 조회 ${products.length}건, 품목코드 기준 저장 ${saved}건`);
   } finally {
-    await pool.end();
+    await db.destroy();
   }
 }
 

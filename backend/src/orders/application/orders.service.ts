@@ -1,6 +1,6 @@
 import { BadRequestException, ConflictException, Inject, Injectable } from "@nestjs/common";
-import type { Inventory, Order, OrderDetail, SupplierOfferComparison } from "../../common/contracts";
-import { canReorder, decideOrder, type OrderInput } from "../domain/order-decision";
+import type { CompanyOrderReturn, Inventory, Order, OrderDetail, OrderReturn, PharmacyInventory, SupplierOfferComparison } from "../../common/contracts";
+import { canReorder, decideOrder, type OrderInput } from "../order-placement/domain/order-decision";
 
 export const ORDERS_USE_CASES = Symbol("ORDERS_USE_CASES");
 export const ORDER_REPOSITORY = Symbol("ORDER_REPOSITORY");
@@ -17,7 +17,23 @@ export interface OrderPlacementUseCases extends OrderQueries {
   createOrder(input: OrderInput, requestKey: string, pharmacyMemberId: string): Result<OrderDetail>;
 }
 
-export interface OrdersUseCases extends OrderPlacementUseCases {
+type ReturnRequest = { orderId: string; requestKey: string; quantity: number; reason: string };
+type ReturnPickup = { returnId: string; carrier: string; pickupDate: string; pickupReference?: string };
+
+interface OrderManagement {
+  recentOrders(): Promise<OrderDetail[]>;
+  companyOrders(companyId: string): Promise<(OrderDetail & { specification: string })[]>;
+  receivePharmacyOrder(memberId: string, orderId: string): Promise<OrderDetail>;
+  pharmacyReturns(memberId: string, orderId: string): Promise<OrderReturn[]>;
+  requestReturn(memberId: string, input: ReturnRequest): Promise<OrderReturn>;
+  companyReturns(companyId: string): Promise<CompanyOrderReturn[]>;
+  scheduleReturnPickup(companyId: string, input: ReturnPickup): Promise<OrderReturn>;
+  confirmReturnPickup(companyId: string, returnId: string): Promise<OrderReturn>;
+  pharmacyInventory(memberId: string, orderId?: string): Promise<PharmacyInventory>;
+  updatePharmacyStock(memberId: string, productId: string, expectedStock: number, stock: number): Promise<{ stock: number }>;
+}
+
+export interface OrdersUseCases extends OrderPlacementUseCases, OrderManagement {
   shipCompanyOrder(companyId: string, orderId: string): Result<{ shippedAt: string }>;
   cancelPharmacyOrder(memberId: string, orderId: string, reason: string): Result<OrderDetail>;
   cancelCompanyOrder(companyId: string, orderId: string, reason: string): Result<OrderDetail>;
@@ -34,7 +50,7 @@ export interface OrderTransaction {
   save(order: OrderDetail, requestKey: string, fingerprint: string, pharmacyMemberId: string): Promise<void>;
 }
 
-export interface OrderRepository extends OrderQueries {
+export interface OrderRepository extends OrderQueries, OrderManagement {
   transact<T>(requestKey: string, work: (tx: OrderTransaction) => Promise<T>): Promise<T>;
   transactLifecycle<T>(work: (tx: OrderLifecycleTransaction) => Promise<T>): Promise<T>;
 }
@@ -62,7 +78,51 @@ export class OrdersService implements OrdersUseCases {
     return this.repository.supplierOffers(id, memberId);
   }
 
+  recentOrders() {
+    return this.repository.recentOrders();
+  }
+
+  companyOrders(companyId: string) {
+    return this.repository.companyOrders(companyId);
+  }
+
+  receivePharmacyOrder(memberId: string, orderId: string) {
+    return this.repository.receivePharmacyOrder(memberId, orderId);
+  }
+
+  pharmacyReturns(memberId: string, orderId: string) {
+    return this.repository.pharmacyReturns(memberId, orderId);
+  }
+
+  requestReturn(memberId: string, input: ReturnRequest) {
+    return this.repository.requestReturn(memberId, input);
+  }
+
+  companyReturns(companyId: string) {
+    return this.repository.companyReturns(companyId);
+  }
+
+  scheduleReturnPickup(companyId: string, input: ReturnPickup) {
+    return this.repository.scheduleReturnPickup(companyId, input);
+  }
+
+  confirmReturnPickup(companyId: string, returnId: string) {
+    return this.repository.confirmReturnPickup(companyId, returnId);
+  }
+
+  pharmacyInventory(memberId: string, orderId?: string) {
+    return this.repository.pharmacyInventory(memberId, orderId);
+  }
+
+  updatePharmacyStock(memberId: string, productId: string, expectedStock: number, stock: number) {
+    return this.repository.updatePharmacyStock(memberId, productId, expectedStock, stock);
+  }
+
   async createOrder(input: OrderInput, requestKey: string, pharmacyMemberId: string): Promise<OrderDetail> {
+    return this.repository.transact(requestKey, tx => this.placeInTransaction(tx, input, requestKey, pharmacyMemberId));
+  }
+
+  async placeInTransaction(tx: OrderTransaction, input: OrderInput, requestKey: string, pharmacyMemberId: string): Promise<OrderDetail> {
     if (!Number.isSafeInteger(input.quantity) || input.quantity < 1 || input.quantity > 10000) {
       throw new BadRequestException("발주 수량은 1~10,000 사이의 정수여야 합니다.");
     }
@@ -71,42 +131,41 @@ export class OrdersService implements OrdersUseCases {
       ...(input.expectedUnitPriceKrw === undefined ? [] : [input.expectedUnitPriceKrw]),
     ]);
 
-    return this.repository.transact(requestKey, async (tx) => {
-      const existing = await tx.findByRequestKey(requestKey);
-      if (existing) {
-        if (existing.fingerprint !== fingerprint) {
-          throw new ConflictException("같은 요청 키로 다른 주문을 보낼 수 없습니다.");
-        }
-        return existing.document;
+    const existing = await tx.findByRequestKey(requestKey);
+    if (existing) {
+      if (existing.fingerprint !== fingerprint) {
+        throw new ConflictException("같은 요청 키로 다른 주문을 보낼 수 없습니다.");
       }
+      return existing.document;
+    }
 
-      const offer = await tx.lockOffer(input.itemId);
-      if (offer.salesPaused) throw new ConflictException("공급처가 이 판매 품목을 일시 품절로 표시했습니다.");
-      const unitPriceKrw = offer.unitPriceKrw ?? null;
-      if (unitPriceKrw !== (input.expectedUnitPriceKrw ?? null)) {
-        throw new ConflictException({
-          message: "판매가가 변경됐어요. 새 금액을 확인하고 다시 발주해 주세요.",
-          code: "OFFER_PRICE_CHANGED",
-          unitPriceKrw,
-        });
+    const offer = await tx.lockOffer(input.itemId);
+    if (offer.salesPaused) throw new ConflictException("공급처가 이 판매 품목을 일시 품절로 표시했습니다.");
+    const unitPriceKrw = offer.unitPriceKrw ?? null;
+    if (unitPriceKrw !== (input.expectedUnitPriceKrw ?? null)) {
+      throw new ConflictException({
+        message: "판매가가 변경됐어요. 새 금액을 확인하고 다시 발주해 주세요.",
+        code: "OFFER_PRICE_CHANGED",
+        unitPriceKrw,
+      });
+    }
+    if (input.parentOrderId) {
+      const parent = await tx.parentOrder(input.parentOrderId, pharmacyMemberId);
+      if (!canReorder(parent.order, parent.productId, offer.productId)) {
+        throw new BadRequestException("같은 품목의 실패한 주문만 재발주할 수 있습니다.");
       }
-      if (input.parentOrderId) {
-        const parent = await tx.parentOrder(input.parentOrderId, pharmacyMemberId);
-        if (!canReorder(parent.order, parent.productId, offer.productId)) {
-          throw new BadRequestException("같은 품목의 실패한 주문만 재발주할 수 있습니다.");
-        }
+    }
+    const order = decideOrder(offer, input);
+    if (order.status === "ACCEPTED") {
+      if (unitPriceKrw !== null) {
+        order.unitPriceKrw = unitPriceKrw;
+        order.totalAmountKrw = unitPriceKrw * order.quantity;
       }
-      const order = decideOrder(offer, input);
-      if (order.status === "ACCEPTED") {
-        if (unitPriceKrw !== null) {
-          order.unitPriceKrw = unitPriceKrw;
-          order.totalAmountKrw = unitPriceKrw * order.quantity;
-        }
-        await tx.deductStock(offer, order);
-      }
-      await tx.save(order, requestKey, fingerprint, pharmacyMemberId);
-      return order;
-    });
+      await tx.deductStock(offer, order);
+    }
+    await tx.save(order, requestKey, fingerprint, pharmacyMemberId);
+    return order;
+
   }
 
   shipCompanyOrder(companyId: string, orderId: string) {

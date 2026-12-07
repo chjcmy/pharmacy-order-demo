@@ -1,0 +1,85 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="792" viewBox="0 0 1400 792" role="img" aria-labelledby="title desc">
+<title id="title">온유 약국 발주 워크플로우</title>
+<desc id="desc">구현된 발주, 출고, 입고, 취소, 회송, 반품과 설계 중인 실시간 가격 안내 및 결제</desc>
+<defs>
+  <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M 0 1 L 9 5 L 0 9" fill="none" stroke="#487361" stroke-width="1.6"/></marker>
+</defs>
+<style>
+  text { font-family: "Apple SD Gothic Neo", "Noto Sans KR", sans-serif; }
+</style>
+<rect x="0" y="0" width="1400" height="792" rx="0" fill="#f3f7f5" stroke="none"/>
+<text x="48" y="61" font-size="36" fill="#1e342c" font-weight="700">온유 약국 발주 워크플로우</text>
+<rect x="48" y="92" width="1304" height="153" rx="14" fill="#eff5fc" stroke="#8cabc9"/>
+<text x="68" y="125" font-size="19" fill="#24476b" font-weight="700">설계 중 · 발주 전 가격 안내와 결제</text>
+<rect x="66" y="141" width="310" height="86" rx="9" fill="#ffffff" stroke="#c9daeb"/>
+<text x="79" y="167" font-size="17" fill="#24476b" font-weight="700">제약사 · 단가 변경</text>
+<text x="79" y="189" font-size="14" fill="#394f64" font-weight="400">DB 저장 성공 시 변경 전후 단가</text>
+<text x="79" y="210" font-size="14" fill="#394f64" font-weight="400">및 반영 시각 기록 후 SSE 전달</text>
+<rect x="385" y="141" width="310" height="86" rx="9" fill="#ffffff" stroke="#c9daeb"/>
+<text x="398" y="167" font-size="17" fill="#24476b" font-weight="700">약국 · 새 가격 확인</text>
+<text x="398" y="189" font-size="14" fill="#394f64" font-weight="400">발주 전에 새 단가와 총액을 표시</text>
+<text x="398" y="210" font-size="14" fill="#394f64" font-weight="400">이 가격으로 결제 / 같은 주성분 품목 보기</text>
+<rect x="704" y="141" width="310" height="86" rx="9" fill="#ffffff" stroke="#c9daeb"/>
+<text x="717" y="167" font-size="17" fill="#24476b" font-weight="700">서버 · 발주 당시 조건</text>
+<text x="717" y="189" font-size="14" fill="#394f64" font-weight="400">품목·포장·수량·화면 단가와</text>
+<text x="717" y="210" font-size="14" fill="#394f64" font-weight="400">발주 시각을 기록하는 방안</text>
+<rect x="1023" y="141" width="310" height="86" rx="9" fill="#ffffff" stroke="#c9daeb"/>
+<text x="1036" y="167" font-size="17" fill="#24476b" font-weight="700">결제 · 첫 시연 범위</text>
+<text x="1036" y="189" font-size="14" fill="#394f64" font-weight="400">품목 한 종류를 테스트 카드로 결제</text>
+<text x="1036" y="210" font-size="14" fill="#394f64" font-weight="400">토스 결제·환불 연동은 설계 단계</text>
+<text x="48" y="289" font-size="23" fill="#1e342c" font-weight="700">현재 발주 흐름</text>
+<rect x="48" y="310" width="240" height="143" rx="14" fill="#ffffff" stroke="#a7c3b5"/>
+<text x="64" y="339" font-size="15" fill="#286650" font-weight="700">약국</text>
+<text x="64" y="372" font-size="24" fill="#1e342c" font-weight="700">품목 검색</text>
+<text x="64" y="399" font-size="15" fill="#3b564b" font-weight="400">제품명·품목코드·주성분</text>
+<text x="64" y="419" font-size="15" fill="#3b564b" font-weight="400">제약사와 포장 단위 선택</text>
+<path d="M 291 382 L 310 382" fill="none" stroke="#487361" stroke-width="1.5" marker-end="url(#arrow)"/>
+<rect x="314" y="310" width="240" height="143" rx="14" fill="#ffffff" stroke="#a7c3b5"/>
+<text x="330" y="339" font-size="15" fill="#286650" font-weight="700">약국</text>
+<text x="330" y="372" font-size="24" fill="#1e342c" font-weight="700">발주 요청</text>
+<text x="330" y="399" font-size="15" fill="#3b564b" font-weight="400">포장당 단가와 수량 확인</text>
+<text x="330" y="419" font-size="15" fill="#3b564b" font-weight="400">화면에 표시된 단가로 요청</text>
+<path d="M 557 382 L 576 382" fill="none" stroke="#487361" stroke-width="1.5" marker-end="url(#arrow)"/>
+<rect x="580" y="310" width="240" height="143" rx="14" fill="#ffffff" stroke="#a7c3b5"/>
+<text x="596" y="339" font-size="15" fill="#286650" font-weight="700">서버</text>
+<text x="596" y="372" font-size="24" fill="#1e342c" font-weight="700">발주 접수</text>
+<text x="596" y="399" font-size="15" fill="#3b564b" font-weight="400">현재 단가·재고 확인</text>
+<text x="596" y="419" font-size="15" fill="#3b564b" font-weight="400">접수 시 재고 차감</text>
+<text x="596" y="439" font-size="15" fill="#3b564b" font-weight="400">주문에 확정 단가·총액 저장</text>
+<path d="M 823 382 L 842 382" fill="none" stroke="#487361" stroke-width="1.5" marker-end="url(#arrow)"/>
+<rect x="846" y="310" width="240" height="143" rx="14" fill="#ffffff" stroke="#a7c3b5"/>
+<text x="862" y="339" font-size="15" fill="#286650" font-weight="700">제약사</text>
+<text x="862" y="372" font-size="24" fill="#1e342c" font-weight="700">출고 완료</text>
+<text x="862" y="399" font-size="15" fill="#3b564b" font-weight="400">접수 주문 확인</text>
+<text x="862" y="419" font-size="15" fill="#3b564b" font-weight="400">택배사에 넘긴 뒤 출고 기록</text>
+<path d="M 1089 382 L 1108 382" fill="none" stroke="#487361" stroke-width="1.5" marker-end="url(#arrow)"/>
+<rect x="1112" y="310" width="240" height="143" rx="14" fill="#ffffff" stroke="#a7c3b5"/>
+<text x="1128" y="339" font-size="15" fill="#286650" font-weight="700">약국</text>
+<text x="1128" y="372" font-size="24" fill="#1e342c" font-weight="700">도착 완료</text>
+<text x="1128" y="399" font-size="15" fill="#3b564b" font-weight="400">약국이 주문 상세에서 확인</text>
+<text x="1128" y="419" font-size="15" fill="#3b564b" font-weight="400">주문 수량을 약국 재고에 입고</text>
+<rect x="48" y="511" width="506" height="177" rx="14" fill="#ffffff" stroke="#b9cdc4"/>
+<text x="67" y="546" font-size="21" fill="#1e342c" font-weight="700">발주할 수 없는 경우</text>
+<text x="67" y="580" font-size="17" fill="#1e342c" font-weight="400">단가가 다르면 새 가격을 확인하고 다시 요청해요.</text>
+<text x="67" y="610" font-size="17" fill="#1e342c" font-weight="400">재고가 부족하면 주문을 접수할 수 없어요.</text>
+<text x="67" y="647" font-size="15" fill="#49675a" font-weight="400">가격 충돌과 재고 부족은 재고 차감 전에 확인해요.</text>
+<path d="M 700 454 L 700 506" fill="none" stroke="#487361" stroke-width="1.5" stroke-dasharray="4 4" marker-end="url(#arrow)"/>
+<rect x="580" y="511" width="240" height="177" rx="14" fill="#ffffff" stroke="#b9cdc4"/>
+<text x="596" y="546" font-size="20" fill="#1e342c" font-weight="700">출고 전 취소</text>
+<text x="596" y="581" font-size="15" fill="#3b564b" font-weight="400">약국 또는 제약사가 사유 등록</text>
+<text x="596" y="609" font-size="15" fill="#3b564b" font-weight="400">주문 취소</text>
+<text x="596" y="637" font-size="15" fill="#3b564b" font-weight="400">제약사 판매 재고 복구</text>
+<path d="M 966 454 L 966 506" fill="none" stroke="#487361" stroke-width="1.5" stroke-dasharray="4 4" marker-end="url(#arrow)"/>
+<rect x="846" y="511" width="240" height="177" rx="14" fill="#ffffff" stroke="#b9cdc4"/>
+<text x="862" y="546" font-size="20" fill="#1e342c" font-weight="700">배송 중 회송</text>
+<text x="862" y="581" font-size="15" fill="#3b564b" font-weight="400">약국이 취소 사유 제출</text>
+<text x="862" y="609" font-size="15" fill="#3b564b" font-weight="400">제약사가 회송 접수·도착 기록</text>
+<text x="862" y="637" font-size="15" fill="#3b564b" font-weight="400">환불 대기</text>
+<path d="M 1232 454 L 1232 506" fill="none" stroke="#487361" stroke-width="1.5" stroke-dasharray="4 4" marker-end="url(#arrow)"/>
+<rect x="1112" y="511" width="240" height="177" rx="14" fill="#ffffff" stroke="#b9cdc4"/>
+<text x="1128" y="546" font-size="20" fill="#1e342c" font-weight="700">입고 후 반품</text>
+<text x="1128" y="581" font-size="15" fill="#3b564b" font-weight="400">약국이 수량과 사유 제출</text>
+<text x="1128" y="609" font-size="15" fill="#3b564b" font-weight="400">제약사가 수거 일정·완료 기록</text>
+<text x="1128" y="637" font-size="15" fill="#3b564b" font-weight="400">약국 재고에서 반품 수량 차감</text>
+<text x="48" y="735" font-size="15" fill="#49675a" font-weight="400">택배사 회송과 방문 수거는 제약사가 앱에서 직접 기록해요.</text>
+</svg>

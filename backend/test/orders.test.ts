@@ -1,3 +1,4 @@
+import { SettledOrderTestController } from "./support/settled-order-test.controller";
 import "reflect-metadata";
 import { test } from "node:test";
 import assert from "node:assert/strict";
@@ -10,12 +11,12 @@ import OpenAI from "openai";
 import { SqliteTestStore as Store } from "./support/sqlite-test-store";
 import { ORDERS_USE_CASES } from "../src/orders/application/orders.service";
 import { INVENTORY_USE_CASES } from "../src/inventory/application/inventory-use-cases";
-import { OpenAiAnalysisModel } from "../src/analysis/infrastructure/openai-analysis-model";
-import { AnalysisService } from "../src/analysis/application/analysis.service";
+import { OpenAiAnalysisModel } from "../src/analysis/order-analysis/integrations/openai-analysis-model";
+import { AnalysisService } from "../src/analysis/order-analysis/application/analysis.service";
 import { MembersService } from "../src/members/application/members.service";
-import { OrdersController } from "../src/orders/presentation/orders.controller";
-import { InventoryController } from "../src/inventory/presentation/inventory.controller";
-import { AnalysisController } from "../src/analysis/presentation/analysis.controller";
+import { OrdersController } from "../src/orders/order-placement/presentation/orders.controller";
+import { InventoryController } from "../src/inventory/supplier-inventory/presentation/inventory.controller";
+import { AnalysisController } from "../src/analysis/order-analysis/presentation/analysis.controller";
 
 function withStore(run: (s: Store) => void) {
   const s = new Store(":memory:");
@@ -259,7 +260,7 @@ test("HTTP 통합: 유효성 검사, 멱등 처리, 재고 변경, 분석, 동�
   const app = await NestFactory.create(
     {
       module: class TestApp {},
-      controllers: [OrdersController, InventoryController, AnalysisController],
+      controllers: [SettledOrderTestController, OrdersController, InventoryController, AnalysisController],
       providers: [
         { provide: ORDERS_USE_CASES, useValue: s },
         { provide: INVENTORY_USE_CASES, useValue: s },
@@ -283,20 +284,21 @@ test("HTTP 통합: 유효성 검사, 멱등 처리, 재고 변경, 분석, 동�
         headers: { "Content-Type": "application/json", "idempotency-key": key, ...session },
         body: body === undefined ? undefined : JSON.stringify(body),
       });
+    assert.equal((await post("/orders", { itemId: "item-001", quantity: 1 })).status, 404);
     for (const body of [
       { itemId: "item-001", quantity: "3" },
       { itemId: "item-001", quantity: 0 },
       { itemId: "item-001", quantity: 3, stock: 100 },
     ])
-      assert.equal((await post("/orders", body)).status, 400);
+      assert.equal((await post("/test-settled-orders", body)).status, 400);
     assert.equal(
-      (await post("/orders", { itemId: "item-001", quantity: 3 }, "bad-key"))
+      (await post("/test-settled-orders", { itemId: "item-001", quantity: 3 }, "bad-key"))
         .status,
       400,
     );
     const key = randomUUID();
     const result = await post(
-      "/orders",
+      "/test-settled-orders",
       { itemId: "item-001", quantity: 3 },
       key,
     );
@@ -304,11 +306,11 @@ test("HTTP 통합: 유효성 검사, 멱등 처리, 재고 변경, 분석, 동�
     const o = (await result.json()) as { id: string; status: string };
     assert.equal(o.status, "FAILED");
     const duplicate = (await (
-      await post("/orders", { itemId: "item-001", quantity: 3 }, key)
+      await post("/test-settled-orders", { itemId: "item-001", quantity: 3 }, key)
     ).json()) as { id: string };
     assert.equal(duplicate.id, o.id);
     assert.equal(
-      (await post("/orders", { itemId: "item-001", quantity: 2 }, key)).status,
+      (await post("/test-settled-orders", { itemId: "item-001", quantity: 2 }, key)).status,
       409,
     );
     await post("/demo/inventory/item-001", { stock: 7 });
@@ -319,7 +321,7 @@ test("HTTP 통합: 유효성 검사, 멱등 처리, 재고 변경, 분석, 동�
     await post("/demo/inventory/item-001", { stock: 2 });
     const results = await Promise.all(
       Array.from({ length: 5 }, () =>
-        post("/orders", { itemId: "item-001", quantity: 1 }).then(
+        post("/test-settled-orders", { itemId: "item-001", quantity: 1 }).then(
           (r) => r.json() as Promise<{ status: string }>,
         ),
       ),
@@ -332,20 +334,20 @@ test("HTTP 통합: 유효성 검사, 멱등 처리, 재고 변경, 분석, 동�
       assert.equal(response.headers.get("cache-control"), "no-store");
       return (await response.json()) as { id: string }[];
     };
-    const other = await post("/orders", { itemId: "item-002", quantity: 1 }, randomUUID(), pharmacyB);
+    const other = await post("/test-settled-orders", { itemId: "item-002", quantity: 1 }, randomUUID(), pharmacyB);
     assert.equal(other.status, 201);
     const otherOrder = (await other.json()) as { id: string };
     assert.equal((await getOrders(pharmacyA)).some(({ id }) => id === o.id), true);
     assert.equal((await getOrders(pharmacyA)).some(({ id }) => id === otherOrder.id), false);
     assert.deepEqual((await getOrders(pharmacyB)).map(({ id }) => id), [otherOrder.id]);
     assert.equal((await fetch(`${url}/orders`)).status, 401);
-    assert.equal((await post("/orders", { itemId: "item-002", quantity: 1 }, randomUUID(), {})).status, 401);
+    assert.equal((await post("/test-settled-orders", { itemId: "item-002", quantity: 1 }, randomUUID(), {})).status, 401);
     assert.equal((await fetch(`${url}/orders/${o.id}`)).status, 401);
     assert.equal((await fetch(`${url}/orders/${o.id}`, { headers: pharmacyA })).status, 200);
     assert.equal((await fetch(`${url}/orders/${o.id}`, { headers: pharmacyB })).status, 404);
     assert.equal((await fetch(`${url}/orders/${o.id}/supplier-offers`, { headers: pharmacyB })).status, 404);
     assert.equal((await post(`/orders/${o.id}/analysis`, undefined, randomUUID(), pharmacyB)).status, 404);
-    assert.equal((await post("/orders", {
+    assert.equal((await post("/test-settled-orders", {
       itemId: "item-001", quantity: 1, parentOrderId: o.id,
     }, randomUUID(), pharmacyB)).status, 404);
   } finally {

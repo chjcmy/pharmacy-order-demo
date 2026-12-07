@@ -1,26 +1,14 @@
-import type { Pool } from "pg";
+import { MigrationExecutor, type DataSource } from "typeorm";
 import { inTransaction } from "./transaction";
 
-export type Migration = { id: string; sql: string };
-
-export async function migrate(pool: Pool, migrations: readonly Migration[]): Promise<void> {
-  if (new Set(migrations.map(({ id }) => id)).size !== migrations.length) {
-    throw new Error("마이그레이션 ID가 중복되었습니다.");
-  }
-  await inTransaction(pool, async (client) => {
-    await client.query("SELECT pg_advisory_xact_lock(414001)");
-    await client.query(`
-      CREATE TABLE IF NOT EXISTS schema_migrations (
-        id text PRIMARY KEY,
-        applied_at timestamptz NOT NULL DEFAULT now()
-      )
-    `);
-    const { rows } = await client.query<{ id: string }>("SELECT id FROM schema_migrations");
-    const applied = new Set(rows.map(({ id }) => id));
-    for (const migration of migrations) {
-      if (applied.has(migration.id)) continue;
-      await client.query(migration.sql);
-      await client.query("INSERT INTO schema_migrations (id) VALUES ($1)", [migration.id]);
+export async function migrate(db: DataSource): Promise<void> {
+  await inTransaction(db, async (runner) => {
+    await runner.query("SELECT pg_advisory_xact_lock(414001)");
+    if (await runner.hasTable("public.schema_migrations")) {
+      throw new Error("이전 마이그레이션 이력이 있는 DB입니다. TypeORM으로 초기화한 DB를 POSTGRES_DB에 지정해 주세요.");
     }
+    const executor = new MigrationExecutor(db, runner);
+    executor.transaction = "all";
+    await executor.executePendingMigrations();
   });
 }

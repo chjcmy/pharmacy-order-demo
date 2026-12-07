@@ -13,7 +13,7 @@ cp -n .env.example .env
 npm run dev
 ```
 
-서버는 http://127.0.0.1:4100 에서 실행되며 `/health`에서 상태를 확인합니다. 발주 데이터는 `192.168.0.112:5433`의 PostgreSQL 데이터베이스 `약국`에 저장합니다. 접속 정보는 `.env`에 설정합니다.
+서버는 http://127.0.0.1:4100 에서 실행되며 `/health`에서 상태를 확인합니다. 발주 데이터는 `192.168.0.112:5433`의 PostgreSQL 데이터베이스 `onyu_pharmacy_typeorm`에 저장합니다. 접속 정보는 `.env`에 설정합니다.
 
 사업자등록증 PDF 자동 입력에 필요한 OCR 라이브러리와 한글·영문 모델은 `npm ci`로 설치됩니다. [OCR 처리와 테스트](../docs/technical-notes/document-ocr.md#ocr-테스트-실행)
 
@@ -44,13 +44,13 @@ npm start
 | `members` | 약국 회원과 로그인 세션 | `members`, `member_sessions` |
 | `analysis` | 주문·재고를 읽어 실패 원인과 다음 조치 설명 | 조회 전용 |
 
-각 모듈의 `domain/`에는 업무 규칙, `application/`에는 처리 순서와 필요한 인터페이스, `infrastructure/`에는 PostgreSQL 저장소나 외부 API 연결, `presentation/`에는 HTTP 컨트롤러를 둡니다. `database/`는 연결과 트랜잭션 도구를 제공하고, `app.module.ts`가 기능 모듈을 조립합니다.
+각 모듈의 `domain/`에는 업무 규칙, `application/`에는 처리 순서와 필요한 인터페이스, `persistence/`에는 PostgreSQL 저장소와 엔티티, `integrations/`에는 외부 서비스 연동, `presentation/`에는 HTTP 컨트롤러를 둡니다. `database/`는 TypeORM 연결과 트랜잭션 도구를 제공하고, `app.module.ts`가 기능 모듈을 조립합니다.
 
 주문 처리 흐름은 `orders/application/orders.service.ts`에 있습니다. 주문 저장소가 PostgreSQL 트랜잭션을 열고, 재고 저장소가 같은 트랜잭션에서 판매 항목을 잠그고 차감합니다. 재발주는 실패한 원주문과 같은 품목·포장 규격이라면 다른 공급처의 판매 항목으로도 요청할 수 있습니다. 기존 API의 `itemId`는 공급처별 판매 항목 ID이며, 주문 응답에는 판정 당시의 품목명·공급처명·재고가 남습니다.
 
 ## DB 마이그레이션
 
-모듈별 테이블 SQL은 각 모듈의 `infrastructure/migrations/`에 있습니다. `app-migrations.ts`에 의존 순서대로 등록하면 공통 실행기가 적용 내역을 `schema_migrations`에 기록합니다. 신규 마이그레이션 전체와 적용 기록을 한 트랜잭션에서 처리합니다.
+빈 DB에는 `database/migrations/initial-pharmacy-schema.ts`의 TypeORM 마이그레이션을 적용합니다. 후속 마이그레이션은 `database/data-source.ts`에 등록합니다. TypeORM은 `typeorm_migrations`에 적용 이력을 기록합니다.
 
 서버는 시작할 때 마이그레이션을 적용합니다. 서버를 시작하기 전에 DB만 갱신하려면 다음을 실행합니다.
 
@@ -79,7 +79,7 @@ npm run db:migrate
 | `GET /members/me` | `Authorization: Bearer <token>` | 200 회원 정보, 인증 실패는 401 |
 | `POST /members/logout` | `Authorization: Bearer <token>` | 204 해당 세션 폐기 |
 
-세션은 로그인 후 24시간 유효합니다. 회원과 세션은 PostgreSQL `약국` DB에 저장합니다. Next.js의 `/account` 화면에서 가입과 로그인을 할 수 있습니다. 회원별 주문 접근 권한은 후속 기능입니다.
+세션은 로그인 후 24시간 유효합니다. 회원과 세션은 PostgreSQL `onyu_pharmacy_typeorm` DB에 저장합니다. Next.js의 `/account` 화면에서 가입과 로그인을 할 수 있습니다. 회원별 주문 접근 권한은 후속 기능입니다.
 
 ## 식약처 공급부족 조회
 

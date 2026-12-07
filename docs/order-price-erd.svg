@@ -1,0 +1,124 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1160 1225" width="1160" height="1225" role="img" aria-labelledby="title description">
+  <title id="title">온유 발주 단가와 변경 이력 ERD</title>
+  <desc id="description">식약처 허가 품목은 판매할 포장 규격에 연결된다. 공급처는 포장 규격별 판매 품목을 등록하며, 각 판매 품목에 주문과 단가 변경 이력이 연결된다. 가격 변경 이력 테이블이 있다. 판매 품목에 마지막 단가 변경 시각 컬럼이 있다. 단가 수정과 변경 이력 저장 연동은 추가 예정이다.</desc>
+  <style>
+    text { font-family: system-ui, "Apple SD Gothic Neo", "Noto Sans CJK KR", sans-serif; fill: #18302a; }
+    .code { font-family: ui-monospace, Menlo, monospace; }
+    .muted { fill: #52695f; }
+    .new { fill: #176048; font-weight: 650; }
+    .heading { fill: #fff; font-weight: 700; }
+  </style>
+  <rect width="1160" height="1225" rx="18" fill="#f5f8f6"/>
+  <text x="34" y="48" font-size="29" font-weight="750">발주 단가와 변경 이력 ERD</text>
+  <text x="34" y="75" font-size="16" class="muted">연두색은 단가와 변경 시각에 사용하는 필드</text>
+
+  <rect x="34" y="103" width="692" height="159" rx="12" fill="#fff" stroke="#b9c9c1"/>
+  <path d="M46 103H714Q726 103 726 115V150H34V115Q34 103 46 103Z" fill="#235947"/>
+  <text x="52" y="133" font-size="19" class="heading">공급처</text>
+  <text x="704" y="132" text-anchor="end" font-size="16" class="heading code">suppliers</text>
+  <text x="52" y="176" font-size="16" class="code">id · PK</text>
+  <text x="432" y="176" font-size="16" class="muted">판매를 담당하는 공급처 ID</text>
+  <text x="52" y="207" font-size="16" class="code">name · text · UK</text>
+  <text x="432" y="207" font-size="16" class="muted">약국 화면에 표시할 공급처명</text>
+  <text x="52" y="238" font-size="16" class="code">pharmaceutical_company_id · FK</text>
+  <text x="432" y="238" font-size="16" class="muted">연결된 제약사 ID · 선택</text>
+
+  <path d="M380 262V313M371 269H389M371 275H389M370 313L380 299L390 313" fill="none" stroke="#52746a" stroke-width="1.8"/>
+  <circle cx="380" cy="294" r="4.5" fill="#f5f8f6" stroke="#52746a" stroke-width="1.8"/>
+  <text x="403" y="292" font-size="15" class="muted">공급처 1곳에 판매 품목 0개 이상</text>
+
+  <rect x="780" y="103" width="346" height="193" rx="12" fill="#fff" stroke="#b9c9c1"/>
+  <path d="M792 103H1114Q1126 103 1126 115V150H780V115Q780 103 792 103Z" fill="#235947"/>
+  <text x="796" y="133" font-size="18" class="heading">식약처 허가 품목</text>
+  <text x="1110" y="132" text-anchor="end" font-size="15" class="code heading">drug_products</text>
+  <text x="796" y="177" font-size="15" class="code">item_code · PK</text>
+  <text x="1110" y="177" text-anchor="end" font-size="15" class="muted">식약처 품목코드</text>
+  <text x="796" y="207" font-size="15" class="code">item_name</text>
+  <text x="1110" y="207" text-anchor="end" font-size="15" class="muted">허가 제품명</text>
+  <text x="796" y="237" font-size="15" class="code">main_ingredient</text>
+  <text x="1110" y="237" text-anchor="end" font-size="15" class="muted">주성분</text>
+  <text x="796" y="267" font-size="15" class="code">package_unit</text>
+  <text x="1110" y="267" text-anchor="end" font-size="15" class="muted">허가 포장 정보</text>
+
+  <path d="M953 296V349" fill="none" stroke="#52746a" stroke-width="1.8"/>
+  <text x="969" y="330" font-size="14" class="muted">허가 품목 코드로 연결</text>
+
+  <rect x="780" y="349" width="346" height="166" rx="12" fill="#fff" stroke="#b9c9c1"/>
+  <path d="M792 349H1114Q1126 349 1126 361V396H780V361Q780 349 792 349Z" fill="#235947"/>
+  <text x="796" y="379" font-size="18" class="heading">제품·포장 규격</text>
+  <text x="1110" y="378" text-anchor="end" font-size="15" class="code heading">products</text>
+  <text x="796" y="422" font-size="15" class="code">id · PK / name</text>
+  <text x="1110" y="422" text-anchor="end" font-size="15" class="muted">제품 ID / 제품명</text>
+  <text x="796" y="452" font-size="15" class="code">specification</text>
+  <text x="1110" y="452" text-anchor="end" font-size="15" class="muted">판매 규격 (예: 30정/병)</text>
+  <text x="796" y="482" font-size="15" class="code">drug_item_code · FK</text>
+  <text x="1110" y="482" text-anchor="end" font-size="15" class="muted">식약처 품목코드</text>
+  <path d="M726 416H780M728 408L740 416L728 424M769 408V424M774 408V424" fill="none" stroke="#52746a" stroke-width="1.8"/>
+
+  <g transform="translate(0,210)">
+  <rect x="34" y="103" width="692" height="212" rx="12" fill="#fff" stroke="#b9c9c1"/>
+  <path d="M46 103H714Q726 103 726 115V150H34V115Q34 103 46 103Z" fill="#235947"/>
+  <text x="52" y="133" font-size="19" class="heading">공급처 판매 품목</text>
+  <text x="704" y="132" text-anchor="end" font-size="16" class="heading code">supplier_offers</text>
+  <text x="52" y="175" font-size="16" class="code">id · PK</text>
+  <text x="432" y="175" font-size="16" class="muted">공급처별로 등록한 포장 규격의 판매 항목 ID</text>
+  <text x="52" y="206" font-size="16" class="code">product_id · FK / supplier_id · FK</text>
+  <text x="432" y="206" font-size="16" class="muted">제품 ID / 공급처(suppliers.id)</text>
+  <rect x="43" y="221" width="674" height="40" rx="6" fill="#e3f3e8"/>
+  <text x="52" y="247" font-size="16" class="code new">unit_price_krw · integer</text>
+  <text x="432" y="247" font-size="16" class="new">현재 포장당 판매가</text>
+
+  <rect x="43" y="268" width="674" height="36" rx="6" fill="#e3f3e8"/>
+  <text x="52" y="292" font-size="16" class="code new">price_changed_at · timestamptz</text>
+  <text x="432" y="292" font-size="16" class="new">마지막 단가 변경 시각</text>
+
+  <path d="M34 291H16V643H34" fill="none" stroke="#52746a" stroke-width="1.7"/>
+
+  <g transform="translate(0,43)">
+  <path d="M380 272V326M371 279H389M371 285H389M370 326L380 312L390 326" fill="none" stroke="#52746a" stroke-width="1.8"/>
+  <circle cx="380" cy="307" r="4.5" fill="#f5f8f6" stroke="#52746a" stroke-width="1.8"/>
+  <text x="403" y="304" font-size="15" class="muted">판매 품목 1개에 주문 0개 이상</text>
+
+  <rect x="34" y="326" width="692" height="207" rx="12" fill="#fff" stroke="#b9c9c1"/>
+  <path d="M46 326H714Q726 326 726 338V373H34V338Q34 326 46 326Z" fill="#235947"/>
+  <text x="52" y="356" font-size="19" class="heading">약국 주문</text>
+  <text x="704" y="355" text-anchor="end" font-size="16" class="heading code">orders</text>
+  <text x="52" y="399" font-size="16" class="code">id · PK / offer_id · FK</text>
+  <text x="432" y="399" font-size="16" class="muted">주문 ID와 선택한 판매 항목</text>
+  <text x="52" y="429" font-size="16" class="code">document.quantity · JSONB</text>
+  <text x="432" y="429" font-size="16" class="muted">주문 포장 수량</text>
+  <rect x="43" y="445" width="674" height="77" rx="6" fill="#e3f3e8"/>
+  <text x="52" y="470" font-size="16" class="code new">unit_price_krw · integer</text>
+  <text x="432" y="470" font-size="16" class="new">주문 당시 포장당 단가</text>
+  <text x="52" y="503" font-size="16" class="code new">total_amount_krw · bigint</text>
+  <text x="432" y="503" font-size="16" class="new">주문 당시 확정 총액</text>
+
+  </g>
+
+  <rect x="34" y="603" width="692" height="204" rx="12" fill="#fff" stroke="#b9c9c1"/>
+  <path d="M46 603H714Q726 603 726 615V650H34V615Q34 603 46 603Z" fill="#235947"/>
+  <text x="52" y="633" font-size="18" class="heading">판매 단가 변경 이력</text>
+  <text x="704" y="632" text-anchor="end" font-size="15" class="heading code">supplier_offer_price_history</text>
+  <text x="52" y="677" font-size="16" class="code">id · PK</text>
+  <text x="432" y="677" font-size="16" class="muted">이력 ID</text>
+  <text x="52" y="703" font-size="16" class="code">offer_id · FK</text>
+  <text x="432" y="703" font-size="16" class="muted">판매 품목 1개에 이력 0개 이상</text>
+  <text x="52" y="729" font-size="16" class="code">previous_price_krw · integer</text>
+  <text x="432" y="729" font-size="16" class="muted">변경 전 포장당 단가</text>
+  <text x="52" y="755" font-size="16" class="code">new_price_krw · integer</text>
+  <text x="432" y="755" font-size="16" class="muted">변경 후 포장당 단가</text>
+  <text x="52" y="781" font-size="16" class="code new">changed_at · timestamptz</text>
+  <text x="432" y="781" font-size="16" class="new">단가가 변경된 시각</text>
+  <text x="34" y="832" font-size="15" class="muted">같은 단가를 다시 입력하면 이력을 추가하지 않습니다.</text>
+
+  <g transform="translate(0,300)">
+  <rect x="34" y="554" width="692" height="116" rx="12" fill="#fff" stroke="#b9c9c1"/>
+  <text x="52" y="582" font-size="17" font-weight="700">가격 변경을 테스트하는 두 경우</text>
+  <text x="52" y="613" font-size="16">확정 전 5,000원 → 6,000원</text>
+  <text x="365" y="613" font-size="16" class="new">2포장 12,000원으로 다시 확인</text>
+  <text x="52" y="645" font-size="16">10,000원에 확정한 뒤 단가 변경</text>
+  <text x="365" y="645" font-size="16" class="new">기존 주문은 10,000원 유지</text>
+  <text x="34" y="691" font-size="14" class="muted">가격 없는 기존 주문은 당시 금액을 비워 둡니다.</text>
+  </g>
+  </g>
+</svg>

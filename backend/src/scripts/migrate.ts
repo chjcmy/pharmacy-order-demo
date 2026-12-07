@@ -1,14 +1,13 @@
-import { appMigrations } from "../app-migrations";
 import { migrate } from "../database/migrate";
-import { createPostgresPool } from "../database/postgres-pool";
+import { createDataSource } from "../database/data-source";
 
 async function main() {
-  const pool = createPostgresPool();
+  const db = await createDataSource().initialize();
   try {
-    await migrate(pool, appMigrations);
+    await migrate(db);
     console.log("데이터베이스 마이그레이션 완료");
   } finally {
-    await pool.end();
+    await db.destroy();
   }
 }
 

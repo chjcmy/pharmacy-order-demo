@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 699" width="760" height="699" role="img" aria-labelledby="title desc">
+  <title id="title">발주 가격 확정 흐름</title>
+  <desc id="desc">같은 요청이면 기존 주문을 반환한다. 새 요청의 단가가 바뀌면 새 금액을 표시하고 다시 확인한다. 단가가 같으면 재고를 확인해 주문을 처리한다.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0L10 5L0 10Z" fill="#557266"/>
+    </marker>
+  </defs>
+  <style>
+    text { font-family: system-ui, "Apple SD Gothic Neo", sans-serif; fill: #18302a; }
+    .label { font-size: 17px; font-weight: 700; }
+    .note { font-size: 14px; fill: #4d645a; }
+    .edge { fill: none; stroke: #557266; stroke-width: 2; marker-end: url(#arrow); }
+  </style>
+  <rect width="760" height="699" rx="16" fill="#f5f8f6"/>
+  <text x="34" y="48" font-size="29" font-weight="750">발주 가격 확정 흐름</text>
+  <text x="34" y="76" class="note">약국이 확인한 금액을 주문에 보존하는 과정</text>
+
+  <rect x="49" y="103" width="368" height="61" rx="10" fill="#fff" stroke="#a6beb1"/>
+  <text x="233" y="129" text-anchor="middle" class="label">약국이 단가와 수량을 확인하고 발주</text>
+  <text x="233" y="151" text-anchor="middle" class="note">예시 5,000원 × 2포장 = 10,000원</text>
+  <path class="edge" d="M233 164V190"/>
+
+  <rect x="49" y="192" width="368" height="58" rx="10" fill="#fff" stroke="#a6beb1"/>
+  <text x="233" y="217" text-anchor="middle" class="label">요청 키로 기존 주문 확인</text>
+  <text x="233" y="238" text-anchor="middle" class="note">품목·수량·단가 등 요청 내용 대조</text>
+  <path class="edge" d="M417 221H527"/>
+  <text x="471" y="211" text-anchor="middle" class="note">같은 요청</text>
+  <rect x="530" y="191" width="194" height="60" rx="10" fill="#e4f1e8" stroke="#a0bdb0"/>
+  <text x="627" y="217" text-anchor="middle" class="label">기존 주문 반환</text>
+  <text x="627" y="238" text-anchor="middle" class="note">재고 재차감 없음</text>
+  <path class="edge" d="M233 250V288"/>
+  <text x="247" y="274" class="note">새 요청</text>
+
+  <rect x="49" y="291" width="368" height="65" rx="10" fill="#fff" stroke="#a6beb1"/>
+  <text x="233" y="317" text-anchor="middle" class="label">판매 품목 행을 잠그고 단가 비교</text>
+  <text x="233" y="339" text-anchor="middle" class="note">약국이 본 단가와 DB의 현재 단가</text>
+  <path class="edge" d="M417 323H527"/>
+  <text x="470" y="312" text-anchor="middle" class="note">단가 다름</text>
+  <rect x="530" y="291" width="194" height="86" rx="10" fill="#fff1dd" stroke="#d5b680"/>
+  <text x="627" y="314" text-anchor="middle" class="label">409 가격 변경</text>
+  <text x="627" y="339" text-anchor="middle" class="note">12,000원으로 갱신</text>
+  <text x="627" y="360" text-anchor="middle" class="note">약국 확인 후 다시 발주</text>
+  <path class="edge" d="M233 356V411"/>
+  <text x="247" y="389" class="note">단가 같음</text>
+
+  <rect x="49" y="414" width="368" height="58" rx="10" fill="#fff" stroke="#a6beb1"/>
+  <text x="233" y="449" text-anchor="middle" class="label">발주 가능 재고 확인</text>
+  <path class="edge" d="M417 443H527"/>
+  <text x="471" y="432" text-anchor="middle" class="note">재고 부족</text>
+  <rect x="530" y="414" width="194" height="58" rx="10" fill="#fff" stroke="#a6beb1"/>
+  <text x="627" y="439" text-anchor="middle" class="label">발주 실패 기록</text>
+  <text x="627" y="459" text-anchor="middle" class="note">재고 유지</text>
+  <path class="edge" d="M233 472V529"/>
+  <text x="247" y="505" class="note">재고 충분</text>
+
+  <rect x="49" y="532" width="368" height="89" rx="10" fill="#dff0e5" stroke="#91b39f"/>
+  <text x="233" y="559" text-anchor="middle" class="label">재고 차감과 주문 저장</text>
+  <text x="233" y="584" text-anchor="middle" class="note">같은 트랜잭션에서 처리</text>
+  <text x="233" y="606" text-anchor="middle" class="note">주문 당시 단가와 총액 보존</text>
+
+  <text x="49" y="658" class="note">가격 변경으로 거절되면 주문과 재고는 변경되지 않습니다.</text>
+</svg>

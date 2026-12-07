@@ -1,11 +1,11 @@
 import type { PharmacyCoordinates } from "../domain/pharmacy-coordinates";
-import { PHARMACY_GEOCODER, type PharmacyGeocoder } from "./pharmacy-geocoder";
+import { PHARMACY_GEOCODER, type PharmacyGeocoder } from "../pharmacy-search/application/pharmacy-geocoder";
 import { ConflictException, ForbiddenException, Inject, Injectable, Logger, NotFoundException, ServiceUnavailableException, UnauthorizedException } from "@nestjs/common";
 import { randomBytes, randomUUID } from "node:crypto";
 import { SESSION_DURATION_MS, type AccountType } from "../domain/member";
-import { hashPassword, tokenHash, verifyPassword } from "../infrastructure/credentials";
+import { hashPassword, tokenHash, verifyPassword } from "../member-auth/credentials";
 import { MEMBER_STORE, type MemberStore } from "./member-store";
-import { BUSINESS_DOCUMENT_STORE, type BusinessDocumentStore } from "./business-document-store";
+import { BUSINESS_DOCUMENT_STORE, type BusinessDocumentStore } from "../pharmacy-signup/application/business-document-store";
 @Injectable()
 export class MembersService {
   private readonly logger = new Logger(MembersService.name);
