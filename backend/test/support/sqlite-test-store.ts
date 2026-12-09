@@ -10,7 +10,7 @@ import {
 import type { Inventory, Order, OrderDetail } from "../../src/common/contracts";
 import { decideOrder } from "../../src/orders/order-placement/domain/order-decision";
 import type { OrderPlacementUseCases } from "../../src/orders/application/orders.service";
-import type { InventoryUseCases } from "../../src/inventory/application/inventory-use-cases";
+import type { InventoryUseCases } from "../../src/inventory/supplier-inventory/application/inventory-use-cases";
 
 export class SqliteTestStore implements OrderPlacementUseCases, InventoryUseCases {
   private readonly db: DatabaseSync;
