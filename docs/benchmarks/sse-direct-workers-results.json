@@ -1,0 +1,879 @@
+[
+  {
+    "node": "v26.7.0",
+    "arch": "arm64",
+    "workerCount": 1,
+    "workerStartupMs": [
+      348.060302734375
+    ],
+    "stages": [
+      {
+        "target": 10000,
+        "open": 10000,
+        "rampMs": 630.670166015625,
+        "serverConnected": [
+          10000
+        ],
+        "errors": [],
+        "idle": [
+          [
+            {
+              "rss": 491962368,
+              "connected": 10000
+            }
+          ],
+          [
+            {
+              "rss": 491978752,
+              "connected": 10000
+            }
+          ],
+          [
+            {
+              "rss": 491978752,
+              "connected": 10000
+            }
+          ],
+          [
+            {
+              "rss": 491978752,
+              "connected": 10000
+            }
+          ],
+          [
+            {
+              "rss": 491978752,
+              "connected": 10000
+            }
+          ]
+        ],
+        "bursts": [
+          {
+            "total": {
+              "received": 10000,
+              "p50": 129.9833984375,
+              "p95": 158.3076171875,
+              "last": 161.39404296875
+            },
+            "byWorker": [
+              {
+                "received": 10000,
+                "p50": 129.9833984375,
+                "p95": 158.3076171875,
+                "last": 161.39404296875
+              }
+            ],
+            "publishAckMs": 3.50390625,
+            "workerRedisReceiveMs": [
+              4.076171875
+            ]
+          }
+        ],
+        "shards": [
+          {
+            "connected": 2500,
+            "elapsedMs": 627.375,
+            "discoveryMs": 20.036865234375,
+            "failures": [],
+            "rss": 145178624
+          },
+          {
+            "connected": 2500,
+            "elapsedMs": 625.36279296875,
+            "discoveryMs": 20.55615234375,
+            "failures": [],
+            "rss": 149798912
+          },
+          {
+            "connected": 2500,
+            "elapsedMs": 620.36865234375,
+            "discoveryMs": 20.693603515625,
+            "failures": [],
+            "rss": 145670144
+          },
+          {
+            "connected": 2500,
+            "elapsedMs": 630.258056640625,
+            "discoveryMs": 20.877197265625,
+            "failures": [],
+            "rss": 145227776
+          }
+        ]
+      },
+      {
+        "target": 50000,
+        "open": 50000,
+        "rampMs": 2357.541015625,
+        "serverConnected": [
+          50000
+        ],
+        "errors": [],
+        "idle": [
+          [
+            {
+              "rss": 1846493184,
+              "connected": 50000,
+              "received": {
+                "sequence": 14,
+                "time": 1797242180676.9517
+              }
+            }
+          ],
+          [
+            {
+              "rss": 1846509568,
+              "connected": 50000,
+              "received": {
+                "sequence": 14,
+                "time": 1797242180676.9517
+              }
+            }
+          ],
+          [
+            {
+              "rss": 1846542336,
+              "connected": 50000,
+              "received": {
+                "sequence": 14,
+                "time": 1797242180676.9517
+              }
+            }
+          ],
+          [
+            {
+              "rss": 1846542336,
+              "connected": 50000,
+              "received": {
+                "sequence": 14,
+                "time": 1797242180676.9517
+              }
+            }
+          ],
+          [
+            {
+              "rss": 1846542336,
+              "connected": 50000,
+              "received": {
+                "sequence": 14,
+                "time": 1797242180676.9517
+              }
+            }
+          ]
+        ],
+        "bursts": [
+          {
+            "total": {
+              "received": 50000,
+              "p50": 524.0439453125,
+              "p95": 1045.65625,
+              "last": 1119.703369140625
+            },
+            "byWorker": [
+              {
+                "received": 50000,
+                "p50": 524.0439453125,
+                "p95": 1045.65625,
+                "last": 1119.703369140625
+              }
+            ],
+            "publishAckMs": 1.9501953125,
+            "workerRedisReceiveMs": [
+              2.23486328125
+            ]
+          }
+        ],
+        "shards": [
+          {
+            "connected": 12500,
+            "elapsedMs": 2355.859619140625,
+            "discoveryMs": 20.036865234375,
+            "failures": [],
+            "rss": 384008192
+          },
+          {
+            "connected": 12500,
+            "elapsedMs": 2357.3623046875,
+            "discoveryMs": 20.55615234375,
+            "failures": [],
+            "rss": 388562944
+          },
+          {
+            "connected": 12500,
+            "elapsedMs": 2340.419189453125,
+            "discoveryMs": 20.693603515625,
+            "failures": [],
+            "rss": 382812160
+          },
+          {
+            "connected": 12500,
+            "elapsedMs": 2355.581787109375,
+            "discoveryMs": 20.877197265625,
+            "failures": [],
+            "rss": 381075456
+          }
+        ]
+      },
+      {
+        "target": 100000,
+        "open": 100000,
+        "rampMs": 3703.34228515625,
+        "serverConnected": [
+          100000
+        ],
+        "errors": [],
+        "idle": [
+          [
+            {
+              "rss": 2860564480,
+              "connected": 100000,
+              "received": {
+                "sequence": 15,
+                "time": 1797242184360.8308
+              }
+            }
+          ],
+          [
+            {
+              "rss": 2860564480,
+              "connected": 100000,
+              "received": {
+                "sequence": 15,
+                "time": 1797242184360.8308
+              }
+            }
+          ],
+          [
+            {
+              "rss": 2860564480,
+              "connected": 100000,
+              "received": {
+                "sequence": 15,
+                "time": 1797242184360.8308
+              }
+            }
+          ],
+          [
+            {
+              "rss": 2860564480,
+              "connected": 100000,
+              "received": {
+                "sequence": 15,
+                "time": 1797242184360.8308
+              }
+            }
+          ],
+          [
+            {
+              "rss": 2860564480,
+              "connected": 100000,
+              "received": {
+                "sequence": 15,
+                "time": 1797242184360.8308
+              }
+            }
+          ]
+        ],
+        "bursts": [
+          {
+            "total": {
+              "received": 100000,
+              "p50": 2168.781005859375,
+              "p95": 4256.619140625,
+              "last": 7328.09814453125
+            },
+            "byWorker": [
+              {
+                "received": 100000,
+                "p50": 2168.781005859375,
+                "p95": 4256.619140625,
+                "last": 7328.09814453125
+              }
+            ],
+            "publishAckMs": 2.035888671875,
+            "workerRedisReceiveMs": [
+              2.340087890625
+            ]
+          },
+          {
+            "total": {
+              "received": 100000,
+              "p50": 4287.239501953125,
+              "p95": 9900.811279296875,
+              "last": 15682.479248046875
+            },
+            "byWorker": [
+              {
+                "received": 100000,
+                "p50": 4287.239501953125,
+                "p95": 9900.811279296875,
+                "last": 15682.479248046875
+              }
+            ],
+            "publishAckMs": 0.7041015625,
+            "workerRedisReceiveMs": [
+              0.739013671875
+            ]
+          },
+          {
+            "total": {
+              "received": 100000,
+              "p50": 4977.011962890625,
+              "p95": 10927.999755859375,
+              "last": 19284.431884765625
+            },
+            "byWorker": [
+              {
+                "received": 100000,
+                "p50": 4977.011962890625,
+                "p95": 10927.999755859375,
+                "last": 19284.431884765625
+              }
+            ],
+            "publishAckMs": 0.523193359375,
+            "workerRedisReceiveMs": [
+              0.580322265625
+            ]
+          }
+        ],
+        "shards": [
+          {
+            "connected": 25000,
+            "elapsedMs": 3659.3076171875,
+            "discoveryMs": 20.036865234375,
+            "failures": [],
+            "rss": 600489984
+          },
+          {
+            "connected": 25000,
+            "elapsedMs": 3696.79833984375,
+            "discoveryMs": 20.55615234375,
+            "failures": [],
+            "rss": 601931776
+          },
+          {
+            "connected": 25000,
+            "elapsedMs": 3696.591796875,
+            "discoveryMs": 20.693603515625,
+            "failures": [],
+            "rss": 609107968
+          },
+          {
+            "connected": 25000,
+            "elapsedMs": 3703.031982421875,
+            "discoveryMs": 20.877197265625,
+            "failures": [],
+            "rss": 621395968
+          }
+        ]
+      }
+    ]
+  },
+  {
+    "node": "v26.7.0",
+    "arch": "arm64",
+    "workerCount": 2,
+    "workerStartupMs": [
+      624.2998046875,
+      622.260986328125
+    ],
+    "stages": [
+      {
+        "target": 10000,
+        "open": 10000,
+        "rampMs": 586.4033203125,
+        "serverConnected": [
+          5000,
+          5000
+        ],
+        "errors": [],
+        "idle": [
+          [
+            {
+              "rss": 325566464,
+              "connected": 5000
+            },
+            {
+              "rss": 324370432,
+              "connected": 5000
+            }
+          ],
+          [
+            {
+              "rss": 325566464,
+              "connected": 5000
+            },
+            {
+              "rss": 324370432,
+              "connected": 5000
+            }
+          ],
+          [
+            {
+              "rss": 325566464,
+              "connected": 5000
+            },
+            {
+              "rss": 324370432,
+              "connected": 5000
+            }
+          ],
+          [
+            {
+              "rss": 325582848,
+              "connected": 5000
+            },
+            {
+              "rss": 324370432,
+              "connected": 5000
+            }
+          ],
+          [
+            {
+              "rss": 325582848,
+              "connected": 5000
+            },
+            {
+              "rss": 324370432,
+              "connected": 5000
+            }
+          ]
+        ],
+        "bursts": [
+          {
+            "total": {
+              "received": 10000,
+              "p50": 105.8779296875,
+              "p95": 138.87939453125,
+              "last": 141.485107421875
+            },
+            "byWorker": [
+              {
+                "received": 5000,
+                "p50": 108.160400390625,
+                "p95": 140.166748046875,
+                "last": 141.485107421875
+              },
+              {
+                "received": 5000,
+                "p50": 102.823974609375,
+                "p95": 137.180419921875,
+                "last": 139.263671875
+              }
+            ],
+            "publishAckMs": 0.42333984375,
+            "workerRedisReceiveMs": [
+              0.60400390625,
+              0.8388671875
+            ]
+          }
+        ],
+        "shards": [
+          {
+            "connected": 2500,
+            "elapsedMs": 586.0517578125,
+            "discoveryMs": 25.007080078125,
+            "failures": [],
+            "rss": 144769024
+          },
+          {
+            "connected": 2500,
+            "elapsedMs": 568.834228515625,
+            "discoveryMs": 24.694580078125,
+            "failures": [],
+            "rss": 148094976
+          },
+          {
+            "connected": 2500,
+            "elapsedMs": 581.12158203125,
+            "discoveryMs": 24.591064453125,
+            "failures": [],
+            "rss": 147800064
+          },
+          {
+            "connected": 2500,
+            "elapsedMs": 559.685302734375,
+            "discoveryMs": 24.521240234375,
+            "failures": [],
+            "rss": 146243584
+          }
+        ]
+      },
+      {
+        "target": 50000,
+        "open": 50000,
+        "rampMs": 2585.876708984375,
+        "serverConnected": [
+          25000,
+          25000
+        ],
+        "errors": [],
+        "idle": [
+          [
+            {
+              "rss": 995819520,
+              "connected": 25000,
+              "received": {
+                "sequence": 14,
+                "time": 1797242248154.0742
+              }
+            },
+            {
+              "rss": 999227392,
+              "connected": 25000,
+              "received": {
+                "sequence": 14,
+                "time": 1797242248154.309
+              }
+            }
+          ],
+          [
+            {
+              "rss": 995868672,
+              "connected": 25000,
+              "received": {
+                "sequence": 14,
+                "time": 1797242248154.0742
+              }
+            },
+            {
+              "rss": 999276544,
+              "connected": 25000,
+              "received": {
+                "sequence": 14,
+                "time": 1797242248154.309
+              }
+            }
+          ],
+          [
+            {
+              "rss": 995901440,
+              "connected": 25000,
+              "received": {
+                "sequence": 14,
+                "time": 1797242248154.0742
+              }
+            },
+            {
+              "rss": 999276544,
+              "connected": 25000,
+              "received": {
+                "sequence": 14,
+                "time": 1797242248154.309
+              }
+            }
+          ],
+          [
+            {
+              "rss": 995917824,
+              "connected": 25000,
+              "received": {
+                "sequence": 14,
+                "time": 1797242248154.0742
+              }
+            },
+            {
+              "rss": 999276544,
+              "connected": 25000,
+              "received": {
+                "sequence": 14,
+                "time": 1797242248154.309
+              }
+            }
+          ],
+          [
+            {
+              "rss": 995917824,
+              "connected": 25000,
+              "received": {
+                "sequence": 14,
+                "time": 1797242248154.0742
+              }
+            },
+            {
+              "rss": 999276544,
+              "connected": 25000,
+              "received": {
+                "sequence": 14,
+                "time": 1797242248154.309
+              }
+            }
+          ]
+        ],
+        "bursts": [
+          {
+            "total": {
+              "received": 50000,
+              "p50": 587.40576171875,
+              "p95": 1113.161865234375,
+              "last": 1366.562255859375
+            },
+            "byWorker": [
+              {
+                "received": 25000,
+                "p50": 595.688232421875,
+                "p95": 1163.123291015625,
+                "last": 1256.4287109375
+              },
+              {
+                "received": 25000,
+                "p50": 583.3701171875,
+                "p95": 1103.540283203125,
+                "last": 1366.562255859375
+              }
+            ],
+            "publishAckMs": 1.4921875,
+            "workerRedisReceiveMs": [
+              1.620361328125,
+              1.611328125
+            ]
+          }
+        ],
+        "shards": [
+          {
+            "connected": 12500,
+            "elapsedMs": 2585.75732421875,
+            "discoveryMs": 25.007080078125,
+            "failures": [],
+            "rss": 381960192
+          },
+          {
+            "connected": 12500,
+            "elapsedMs": 2554.270751953125,
+            "discoveryMs": 24.694580078125,
+            "failures": [],
+            "rss": 384008192
+          },
+          {
+            "connected": 12500,
+            "elapsedMs": 2585.6904296875,
+            "discoveryMs": 24.591064453125,
+            "failures": [],
+            "rss": 384581632
+          },
+          {
+            "connected": 12500,
+            "elapsedMs": 2554.219970703125,
+            "discoveryMs": 24.521240234375,
+            "failures": [],
+            "rss": 383844352
+          }
+        ]
+      },
+      {
+        "target": 100000,
+        "open": 100000,
+        "rampMs": 16441.972412109375,
+        "serverConnected": [
+          50000,
+          50000
+        ],
+        "errors": [],
+        "idle": [
+          [
+            {
+              "rss": 1807892480,
+              "connected": 50000,
+              "received": {
+                "sequence": 15,
+                "time": 1797242252069.0256
+              }
+            },
+            {
+              "rss": 1811857408,
+              "connected": 50000,
+              "received": {
+                "sequence": 15,
+                "time": 1797242252069.0166
+              }
+            }
+          ],
+          [
+            {
+              "rss": 1807892480,
+              "connected": 50000,
+              "received": {
+                "sequence": 15,
+                "time": 1797242252069.0256
+              }
+            },
+            {
+              "rss": 1811857408,
+              "connected": 50000,
+              "received": {
+                "sequence": 15,
+                "time": 1797242252069.0166
+              }
+            }
+          ],
+          [
+            {
+              "rss": 1807892480,
+              "connected": 50000,
+              "received": {
+                "sequence": 15,
+                "time": 1797242252069.0256
+              }
+            },
+            {
+              "rss": 1811857408,
+              "connected": 50000,
+              "received": {
+                "sequence": 15,
+                "time": 1797242252069.0166
+              }
+            }
+          ],
+          [
+            {
+              "rss": 1807892480,
+              "connected": 50000,
+              "received": {
+                "sequence": 15,
+                "time": 1797242252069.0256
+              }
+            },
+            {
+              "rss": 1811857408,
+              "connected": 50000,
+              "received": {
+                "sequence": 15,
+                "time": 1797242252069.0166
+              }
+            }
+          ],
+          [
+            {
+              "rss": 1807892480,
+              "connected": 50000,
+              "received": {
+                "sequence": 15,
+                "time": 1797242252069.0256
+              }
+            },
+            {
+              "rss": 1811857408,
+              "connected": 50000,
+              "received": {
+                "sequence": 15,
+                "time": 1797242252069.0166
+              }
+            }
+          ]
+        ],
+        "bursts": [
+          {
+            "total": {
+              "received": 100000,
+              "p50": 1133.32373046875,
+              "p95": 6453.392333984375,
+              "last": 11364.612060546875
+            },
+            "byWorker": [
+              {
+                "received": 50000,
+                "p50": 1241.113525390625,
+                "p95": 6554.446533203125,
+                "last": 11364.55322265625
+              },
+              {
+                "received": 50000,
+                "p50": 1094.958984375,
+                "p95": 6428.443359375,
+                "last": 11364.612060546875
+              }
+            ],
+            "publishAckMs": 1.392333984375,
+            "workerRedisReceiveMs": [
+              1.5185546875,
+              1.51953125
+            ]
+          },
+          {
+            "total": {
+              "received": 100000,
+              "p50": 3466.546630859375,
+              "p95": 11503.821533203125,
+              "last": 18022.693115234375
+            },
+            "byWorker": [
+              {
+                "received": 50000,
+                "p50": 3063.145751953125,
+                "p95": 11042.106201171875,
+                "last": 18022.693115234375
+              },
+              {
+                "received": 50000,
+                "p50": 3739.63134765625,
+                "p95": 11839.74169921875,
+                "last": 17752.650634765625
+              }
+            ],
+            "publishAckMs": 0.590087890625,
+            "workerRedisReceiveMs": [
+              0.60888671875,
+              0.539306640625
+            ]
+          },
+          {
+            "total": {
+              "received": 100000,
+              "p50": 3547.96533203125,
+              "p95": 13574.54296875,
+              "last": 20984.760009765625
+            },
+            "byWorker": [
+              {
+                "received": 50000,
+                "p50": 3478.412109375,
+                "p95": 12710.357666015625,
+                "last": 20396.165771484375
+              },
+              {
+                "received": 50000,
+                "p50": 3660.1826171875,
+                "p95": 14606.43505859375,
+                "last": 20984.760009765625
+              }
+            ],
+            "publishAckMs": 0.60986328125,
+            "workerRedisReceiveMs": [
+              0.56103515625,
+              0.4853515625
+            ]
+          }
+        ],
+        "shards": [
+          {
+            "connected": 25000,
+            "elapsedMs": 16397.447998046875,
+            "discoveryMs": 25.007080078125,
+            "failures": [],
+            "rss": 648626176
+          },
+          {
+            "connected": 25000,
+            "elapsedMs": 16441.670654296875,
+            "discoveryMs": 24.694580078125,
+            "failures": [],
+            "rss": 647430144
+          },
+          {
+            "connected": 25000,
+            "elapsedMs": 16397.200927734375,
+            "discoveryMs": 24.591064453125,
+            "failures": [],
+            "rss": 639352832
+          },
+          {
+            "connected": 25000,
+            "elapsedMs": 16128.9599609375,
+            "discoveryMs": 24.521240234375,
+            "failures": [],
+            "rss": 650625024
+          }
+        ]
+      }
+    ]
+  }
+]

@@ -1,0 +1,159 @@
+{
+  "node": "v26.7.0",
+  "arch": "arm64",
+  "platform": "darwin",
+  "runs": [
+    {
+      "round": 1,
+      "listeners": 12,
+      "stages": [
+        {
+          "target": 0,
+          "samples": [
+            {
+              "rss": 139313152,
+              "heapTotal": 69648384,
+              "heapUsed": 47640768,
+              "external": 4943523,
+              "arrayBuffers": 835742,
+              "connections": 0
+            },
+            {
+              "rss": 139345920,
+              "heapTotal": 69648384,
+              "heapUsed": 47674784,
+              "external": 4943572,
+              "arrayBuffers": 835751,
+              "connections": 0
+            },
+            {
+              "rss": 139345920,
+              "heapTotal": 69648384,
+              "heapUsed": 47697240,
+              "external": 4943581,
+              "arrayBuffers": 835760,
+              "connections": 0
+            },
+            {
+              "rss": 139345920,
+              "heapTotal": 69648384,
+              "heapUsed": 47719440,
+              "external": 4943590,
+              "arrayBuffers": 835769,
+              "connections": 0
+            },
+            {
+              "rss": 139345920,
+              "heapTotal": 69648384,
+              "heapUsed": 47743160,
+              "external": 4943599,
+              "arrayBuffers": 835778,
+              "connections": 0
+            }
+          ],
+          "receivedBoth": 0,
+          "publishWallMs": 0.7215830000000096
+        },
+        {
+          "target": 10000,
+          "samples": [
+            {
+              "rss": 494075904,
+              "heapTotal": 293011456,
+              "heapUsed": 245143128,
+              "external": 4451004,
+              "arrayBuffers": 343183,
+              "connections": 10000
+            },
+            {
+              "rss": 494092288,
+              "heapTotal": 293011456,
+              "heapUsed": 245177456,
+              "external": 4451013,
+              "arrayBuffers": 343192,
+              "connections": 10000
+            },
+            {
+              "rss": 494092288,
+              "heapTotal": 293011456,
+              "heapUsed": 245199560,
+              "external": 4451022,
+              "arrayBuffers": 343201,
+              "connections": 10000
+            },
+            {
+              "rss": 494092288,
+              "heapTotal": 293011456,
+              "heapUsed": 245215240,
+              "external": 4451031,
+              "arrayBuffers": 343210,
+              "connections": 10000
+            },
+            {
+              "rss": 494092288,
+              "heapTotal": 293011456,
+              "heapUsed": 245231312,
+              "external": 4451040,
+              "arrayBuffers": 343219,
+              "connections": 10000
+            }
+          ],
+          "receivedBoth": 10000,
+          "publishWallMs": 281.41279099999974
+        },
+        {
+          "target": 25000,
+          "samples": [
+            {
+              "rss": 728612864,
+              "heapTotal": 448282624,
+              "heapUsed": 400987024,
+              "external": 4451014,
+              "arrayBuffers": 343193,
+              "connections": 16291
+            },
+            {
+              "rss": 728629248,
+              "heapTotal": 448282624,
+              "heapUsed": 401020760,
+              "external": 4451023,
+              "arrayBuffers": 343202,
+              "connections": 16291
+            },
+            {
+              "rss": 728629248,
+              "heapTotal": 448282624,
+              "heapUsed": 401040456,
+              "external": 4451032,
+              "arrayBuffers": 343211,
+              "connections": 16291
+            },
+            {
+              "rss": 728629248,
+              "heapTotal": 448282624,
+              "heapUsed": 401056168,
+              "external": 4451041,
+              "arrayBuffers": 343220,
+              "connections": 16291
+            },
+            {
+              "rss": 728629248,
+              "heapTotal": 448282624,
+              "heapUsed": 401071880,
+              "external": 4451050,
+              "arrayBuffers": 343229,
+              "connections": 16291
+            }
+          ],
+          "receivedBoth": 16291,
+          "publishWallMs": 324.68466699999954
+        }
+      ],
+      "failure": {
+        "target": 25000,
+        "message": "Error: connect EADDRNOTAVAIL 127.0.0.1:51368 - Local (0.0.0.0:0)",
+        "code": "EADDRNOTAVAIL"
+      }
+    }
+  ]
+}

@@ -1,0 +1,8 @@
+1 worker(s): ramping to 400
+1 worker(s), target 400, round 1: 400/400 in 32 ms
+1 worker(s), target 400, round 2: 400/400 in 12 ms
+1 worker(s), target 400, round 3: 400/400 in 10 ms
+2 worker(s): ramping to 400
+2 worker(s), target 400, round 1: 400/400 in 28 ms
+2 worker(s), target 400, round 2: 400/400 in 11 ms
+2 worker(s), target 400, round 3: 400/400 in 15 ms

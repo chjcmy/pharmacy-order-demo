@@ -1,0 +1,193 @@
+{
+  "node": "v26.7.0",
+  "arch": "arm64",
+  "platform": "darwin",
+  "runs": [
+    {
+      "round": 1,
+      "listeners": 13,
+      "stages": [
+        {
+          "target": 0,
+          "samples": [
+            {
+              "rss": 144490496,
+              "heapTotal": 72384512,
+              "heapUsed": 35231072,
+              "external": 4450964,
+              "arrayBuffers": 343183,
+              "connections": 0
+            },
+            {
+              "rss": 144490496,
+              "heapTotal": 72384512,
+              "heapUsed": 35266552,
+              "external": 4451013,
+              "arrayBuffers": 343192,
+              "connections": 0
+            },
+            {
+              "rss": 144490496,
+              "heapTotal": 72384512,
+              "heapUsed": 35291192,
+              "external": 4451022,
+              "arrayBuffers": 343201,
+              "connections": 0
+            },
+            {
+              "rss": 144490496,
+              "heapTotal": 72384512,
+              "heapUsed": 35315872,
+              "external": 4451031,
+              "arrayBuffers": 343210,
+              "connections": 0
+            },
+            {
+              "rss": 144490496,
+              "heapTotal": 72384512,
+              "heapUsed": 35341776,
+              "external": 4451040,
+              "arrayBuffers": 343219,
+              "connections": 0
+            }
+          ],
+          "receivedBoth": 0,
+          "checks": [
+            {
+              "receivedBoth": 0,
+              "publishWallMs": 0.8279170000000704,
+              "sampledPeakRss": 144490496
+            }
+          ]
+        },
+        {
+          "target": 10000,
+          "samples": [
+            {
+              "rss": 491995136,
+              "heapTotal": 290177024,
+              "heapUsed": 248183872,
+              "external": 4451004,
+              "arrayBuffers": 343183,
+              "connections": 10000
+            },
+            {
+              "rss": 492044288,
+              "heapTotal": 290177024,
+              "heapUsed": 248218344,
+              "external": 4451013,
+              "arrayBuffers": 343192,
+              "connections": 10000
+            },
+            {
+              "rss": 492044288,
+              "heapTotal": 290177024,
+              "heapUsed": 248235136,
+              "external": 4451022,
+              "arrayBuffers": 343201,
+              "connections": 10000
+            },
+            {
+              "rss": 492044288,
+              "heapTotal": 290177024,
+              "heapUsed": 248251912,
+              "external": 4451031,
+              "arrayBuffers": 343210,
+              "connections": 10000
+            },
+            {
+              "rss": 492044288,
+              "heapTotal": 290177024,
+              "heapUsed": 248269264,
+              "external": 4451040,
+              "arrayBuffers": 343219,
+              "connections": 10000
+            }
+          ],
+          "receivedBoth": 10000,
+          "checks": [
+            {
+              "receivedBoth": 10000,
+              "publishWallMs": 328.10020799999984,
+              "sampledPeakRss": 538214400
+            },
+            {
+              "receivedBoth": 10000,
+              "publishWallMs": 229.59529199999997,
+              "sampledPeakRss": 545505280
+            },
+            {
+              "receivedBoth": 10000,
+              "publishWallMs": 222.93204100000003,
+              "sampledPeakRss": 548913152
+            }
+          ]
+        },
+        {
+          "target": 100000,
+          "samples": [
+            {
+              "rss": 3107078144,
+              "heapTotal": 2144780288,
+              "heapUsed": 2099752960,
+              "external": 4451004,
+              "arrayBuffers": 343183,
+              "connections": 100000
+            },
+            {
+              "rss": 3093512192,
+              "heapTotal": 2144780288,
+              "heapUsed": 2099790392,
+              "external": 4451013,
+              "arrayBuffers": 343192,
+              "connections": 100000
+            },
+            {
+              "rss": 3076440064,
+              "heapTotal": 2144780288,
+              "heapUsed": 2099819264,
+              "external": 4451022,
+              "arrayBuffers": 343201,
+              "connections": 100000
+            },
+            {
+              "rss": 3061596160,
+              "heapTotal": 2144780288,
+              "heapUsed": 2099847816,
+              "external": 4451031,
+              "arrayBuffers": 343210,
+              "connections": 100000
+            },
+            {
+              "rss": 3061596160,
+              "heapTotal": 2144780288,
+              "heapUsed": 2099876736,
+              "external": 4451040,
+              "arrayBuffers": 343219,
+              "connections": 100000
+            }
+          ],
+          "receivedBoth": 100000,
+          "checks": [
+            {
+              "receivedBoth": 100000,
+              "publishWallMs": 16100.338458000002,
+              "sampledPeakRss": 3061596160
+            },
+            {
+              "receivedBoth": 100000,
+              "publishWallMs": 24079.974791,
+              "sampledPeakRss": 2973908992
+            },
+            {
+              "receivedBoth": 100000,
+              "publishWallMs": 16800.779082999994,
+              "sampledPeakRss": 2983919616
+            }
+          ]
+        }
+      ],
+      "failure": null
+    }
+  ]
+}
