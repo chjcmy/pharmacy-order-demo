@@ -32,6 +32,7 @@ export function createDataSource(): DataSource {
     username: POSTGRES_USER,
     password: POSTGRES_PASSWORD,
     connectTimeoutMS: 5000,
+    ssl: process.env.POSTGRES_SSL === "true" ? { rejectUnauthorized: false } : undefined,
     synchronize: false,
     migrations: [
       InitialPharmacySchema1796256000000,
