@@ -66,7 +66,7 @@ export class MembersService {
     const demoId = (accountType === "company"
       ? process.env.DEMO_LOGIN_COMPANY_MEMBER_ID
       : process.env.DEMO_LOGIN_MEMBER_ID)?.trim();
-    if (process.env.NODE_ENV === "production" || !demoId) {
+    if ((process.env.NODE_ENV === "production" && process.env.DEMO_LOGIN_ENABLED !== "true") || !demoId) {
       throw new NotFoundException("테스트 로그인을 사용할 수 없어요.");
     }
     const email = accountType === "company"

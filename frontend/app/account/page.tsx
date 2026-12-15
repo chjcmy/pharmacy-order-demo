@@ -18,7 +18,8 @@ export default async function AccountPage({ searchParams }: PageProps<"/account"
             <strong>온유</strong>
           </div>
           <AccountForm key={initialAccountType} orderDebug={orderDebug} initialAccountType={initialAccountType}
-            adminDemoEnabled={adminDemoCredentials() !== null} />
+            adminDemoEnabled={adminDemoCredentials() !== null}
+            demoLoginEnabled={process.env.DEMO_LOGIN_ENABLED === "true"} />
         </section>
       </div>
     </main>

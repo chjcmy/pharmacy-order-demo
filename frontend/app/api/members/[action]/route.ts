@@ -55,7 +55,9 @@ export async function POST(request: NextRequest, context: RouteContext<"/api/mem
 
   try {
     if (action === "demo-login") {
-      if (process.env.NODE_ENV !== "development" || !/^(?:localhost|127\.0\.0\.1)(?::\d+)?$/.test(host)) {
+      const demoLoginEnabled = process.env.DEMO_LOGIN_ENABLED === "true" ||
+        (process.env.NODE_ENV === "development" && /^(?:localhost|127\.0\.0\.1)(?::\d+)?$/.test(host));
+      if (!demoLoginEnabled) {
         return message(404, "테스트 로그인을 사용할 수 없어요.");
       }
       const query = new URLSearchParams();
