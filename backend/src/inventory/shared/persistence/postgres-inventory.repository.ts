@@ -110,6 +110,16 @@ export class PostgresInventoryRepository {
     }
   }
 
+  async countAvailableStockUnits(offerId: string): Promise<number> {
+    const stockUnitRepository = this.db.getRepository(SupplierOfferStockUnitEntity);
+    return stockUnitRepository.count({
+      where: {
+        offerId,
+        reservedByPaymentId: IsNull()
+      }
+    });
+  }
+
   async countReservedStockUnits(runner: QueryRunner, offerId: string, paymentId: string): Promise<number> {
     const stockUnitRepository = runner.manager.getRepository(SupplierOfferStockUnitEntity);
     return stockUnitRepository.count({

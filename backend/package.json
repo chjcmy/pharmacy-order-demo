@@ -8,6 +8,7 @@
     "test:ocr": "tsc && node --test test/business-registration-ocr.test.mjs",
     "typecheck": "tsc --noEmit",
     "start": "node --env-file-if-exists=.env dist/src/main.js",
+    "start:inventory-worker": "node --env-file-if-exists=.env dist/src/inventory-worker/main.js",
     "db:import-sqlite": "tsc && node --env-file-if-exists=.env dist/src/scripts/import-sqlite.js",
     "db:migrate": "tsc && node --env-file-if-exists=.env dist/src/scripts/migrate.js",
     "db:migrate-offer-photos": "tsc && node --env-file-if-exists=.env dist/src/scripts/migrate-offer-photos.js",
@@ -16,6 +17,7 @@
   },
   "dependencies": {
     "@aws-sdk/client-s3": "^3.1169.0",
+    "@aws-sdk/client-sqs": "^3.1189.0",
     "@nestjs/common": "12.5.0",
     "@nestjs/core": "12.5.0",
     "@nestjs/platform-express": "12.5.0",
