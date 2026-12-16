@@ -2,7 +2,7 @@
 
 모든 요청에 공급처 계정 세션이 필요합니다. 서버는 세션의 제약사 ID로 판매 항목·주문·반품을 제한합니다. 아래 경로는 Next.js에서 앞에 `/api`를 붙여 호출합니다.
 
-[API 목차](README.md) · [판매 품목 컨트롤러](../../backend/src/inventory/company-offers/presentation/company-offers.controller.ts) · [가격 컨트롤러](../../backend/src/inventory/company-offer-prices/presentation/company-offer-prices.controller.ts) · [재고·판매 상태 컨트롤러](../../backend/src/inventory/company-offer-stock/presentation/company-offer-stock.controller.ts) · [주문 상태 처리](../../backend/src/orders/order-lifecycle/presentation/order-lifecycle.controller.ts) · [반품](../../backend/src/orders/order-returns/presentation/order-returns.controller.ts) · [판매 재고 저장소](../../backend/src/inventory/persistence/postgres-inventory.repository.ts) · [주문 저장소](../../backend/src/orders/persistence/postgres-order.repository.ts)
+[API 목차](README.md) · [판매 품목 컨트롤러](../../backend/src/inventory/company-offers/presentation/company-offers.controller.ts) · [가격 컨트롤러](../../backend/src/inventory/company-offer-prices/presentation/company-offer-prices.controller.ts) · [재고·판매 상태 컨트롤러](../../backend/src/inventory/company-offer-stock/presentation/company-offer-stock.controller.ts) · [주문 상태 처리](../../backend/src/orders/order-lifecycle/presentation/order-lifecycle.controller.ts) · [반품](../../backend/src/orders/order-returns/presentation/order-returns.controller.ts) · [판매 재고 저장소](../../backend/src/inventory/company-offer-stock/persistence/company-offer-stock.repository.ts) · [주문 저장소](../../backend/src/orders/persistence/postgres-order.repository.ts)
 
 ## `GET /members/company-products`
 

@@ -14,7 +14,7 @@ import { PharmacySignupController } from "../src/members/pharmacy-signup/present
 import { BusinessRegistrationOcr } from "../src/members/pharmacy-signup/integrations/business-registration-ocr";
 import { NtsBusinessRegistration } from "../src/members/pharmacy-signup/integrations/nts-business-registration";
 import { MembersRepository } from "../src/members/persistence/members.repository";
-import { PostgresInventoryRepository } from "../src/inventory/persistence/postgres-inventory.repository";
+import { PostgresInventoryRepository } from "../src/inventory/shared/persistence/postgres-inventory.repository";
 import { PostgresOrderRepository } from "../src/orders/persistence/postgres-order.repository";
 import { ORDERS_USE_CASES } from "../src/orders/application/orders.service";
 import { ProductInterestRepository } from "../src/catalog/product-interest/persistence/product-interest.repository";

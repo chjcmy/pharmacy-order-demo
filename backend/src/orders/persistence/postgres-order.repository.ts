@@ -4,9 +4,12 @@ import { DataSource, type QueryRunner } from "typeorm";
 import type { CompanyOrderReturn, OrderDetail, OrderReturn, PharmacyInventory, SupplierOfferComparison } from "../../common/contracts";
 import { query } from "../../database/query";
 import { inTransaction } from "../../database/transaction";
-import { PostgresInventoryRepository } from "../../inventory/persistence/postgres-inventory.repository";
+import { PostgresInventoryRepository } from "../../inventory/shared/persistence/postgres-inventory.repository";
+import { SupplierOfferStockUnitEntity } from "../../inventory/shared/persistence/supplier-offer-stock-unit.entity";
 import type { OrderLifecycleTransaction, OrderRepository, OrderTransaction } from "../application/orders.service";
 import { OrderRecord } from "../order-placement/persistence/order-record.entity";
+import { OrderPaymentEntity } from "../payment/persistence/order-payment.entity";
+import { refundAcceptedPayment } from "../payment/toss-test.gateway";
 import { PharmacyStockRecord } from "../pharmacy-inventory/persistence/pharmacy-stock-record.entity";
 
 const companyOrders = `
@@ -73,8 +76,24 @@ export class PostgresOrderRepository implements OrderRepository {
     return inTransaction(this.db, (client) => work({
       lockPharmacyOrder: (memberId, orderId) => this.lockPharmacyOrder(client, memberId, orderId),
       lockCompanyOrder: (companyId, orderId) => this.lockCompanyOrder(client, companyId, orderId),
+      refundOrderPayment: async (orderId) => {
+        const paymentRepository = client.manager.getRepository(OrderPaymentEntity);
+        const payment = await paymentRepository.findOne({
+          where: { orderId },
+          lock: { mode: "pessimistic_write" },
+        });
+        if (!payment || payment.status === "REFUNDED") return;
+        if (payment.status !== "PAID" || !payment.paymentKey) {
+          throw new ConflictException("발주에 연결된 결제 상태를 확인해 주세요.");
+        }
+        await refundAcceptedPayment(payment.id, payment.paymentKey, Number(payment.amount));
+        await paymentRepository.update(payment.id, { status: "REFUNDED" });
+      },
       restoreStock: async (order, at) => {
         const offer = await this.inventory.findOffer(order.itemId, client);
+        await client.manager.getRepository(SupplierOfferStockUnitEntity).insert(
+          Array.from({ length: order.quantity }, () => ({ offerId: offer.id })),
+        );
         await this.inventory.changeStock(client, offer, offer.stock + order.quantity, `ORDER_CANCEL:${order.id}`, at);
       },
       updateOrder: (order) => this.updateOrder(client, order),

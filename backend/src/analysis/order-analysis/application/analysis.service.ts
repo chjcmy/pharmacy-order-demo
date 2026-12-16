@@ -1,6 +1,6 @@
 import { ServiceUnavailableException } from "@nestjs/common";
 import type { Analysis, Inventory, OrderDetail } from "../../../common/contracts";
-import type { InventoryQueries } from "../../../inventory/application/inventory-use-cases";
+import type { InventoryQueries } from "../../../inventory/supplier-inventory/application/inventory-use-cases";
 import type { OrderQueries } from "../../../orders/application/orders.service";
 import { explainOrder } from "../domain/explain-order";
 import type { AnalysisAnswer, AnalysisModel } from "./analysis-model";

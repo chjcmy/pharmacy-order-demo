@@ -1,6 +1,6 @@
 import { Body, Controller, Get, Inject, NotFoundException, Param, Post } from "@nestjs/common";
 import { parseInput } from "../../../common/parse-input";
-import { INVENTORY_USE_CASES, type InventoryUseCases } from "../../application/inventory-use-cases";
+import { INVENTORY_USE_CASES, type InventoryUseCases } from "../application/inventory-use-cases";
 import { demoStockInput } from "./dto/demo-stock-request.dto";
 import type { InventoryListResponseDto, InventoryResponseDto } from "../../shared/presentation/dto/inventory-response.dto";
 

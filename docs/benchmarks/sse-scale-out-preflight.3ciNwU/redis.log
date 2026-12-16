@@ -1,0 +1,11 @@
+11:C 15 Dec 2026 04:39:09.741 # oO0OoO0OoO0Oo Redis is starting oO0OoO0OoO0Oo
+11:C 15 Dec 2026 04:39:09.741 # Redis version=7.0.15, bits=64, commit=00000000, modified=0, pid=11, just started
+11:C 15 Dec 2026 04:39:09.741 # Configuration loaded
+11:M 15 Dec 2026 04:39:09.742 * monotonic clock: POSIX clock_gettime
+11:M 15 Dec 2026 04:39:09.742 * Running mode=standalone, port=0.
+11:M 15 Dec 2026 04:39:09.742 # Server initialized
+11:M 15 Dec 2026 04:39:09.745 * The server is now ready to accept connections at /tmp/onyu-sse.sock
+11:M 15 Dec 2026 04:39:18.271 # User requested shutdown...
+11:M 15 Dec 2026 04:39:18.271 * Removing the pid file.
+11:M 15 Dec 2026 04:39:18.271 * Removing the unix socket file.
+11:M 15 Dec 2026 04:39:18.271 # Redis is now ready to exit, bye bye...

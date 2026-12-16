@@ -58,6 +58,7 @@ export interface OrderRepository extends OrderQueries, OrderManagement {
 export interface OrderLifecycleTransaction {
   lockPharmacyOrder(memberId: string, orderId: string): Promise<OrderDetail>;
   lockCompanyOrder(companyId: string, orderId: string): Promise<OrderDetail>;
+  refundOrderPayment(orderId: string): Promise<void>;
   restoreStock(order: OrderDetail, at: string): Promise<void>;
   updateOrder(order: OrderDetail): Promise<void>;
 }
@@ -212,7 +213,10 @@ export class OrdersService implements OrdersUseCases {
       requestedAt: now,
       updatedAt: now,
     } };
-    if (!order.shippedAt) await tx.restoreStock(order, now);
+    if (!order.shippedAt) {
+      await tx.refundOrderPayment(order.id);
+      await tx.restoreStock(order, now);
+    }
     await tx.updateOrder(updated);
     return updated;
   }

@@ -9,7 +9,7 @@ async function bootstrap() {
   app.enableShutdownHooks();
   try {
     await migrate(app.get(DataSource));
-    await app.listen(Number(process.env.PORT || 4100), "127.0.0.1");
+    await app.listen(Number(process.env.PORT || 4100), process.env.HOST || "127.0.0.1");
   } catch (error) {
     await app.close();
     throw error;

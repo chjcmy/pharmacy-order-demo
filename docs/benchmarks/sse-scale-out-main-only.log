@@ -1,0 +1,28 @@
+2026-12-15T05:15:18.213Z seeded offers 200 stock/offer 400 - 400
+2026-12-15T05:15:19.362Z main ready in 903 ms
+2026-12-15T05:15:19.620Z ramping to 80000 at 1000 /s
+2026-12-15T05:16:38.378Z ramp done open 80000 failures 0
+2026-12-15T05:16:38.389Z settle 30000 ms at 80000
+2026-12-15T05:17:08.436Z measure 60000 ms at 80000
+2026-12-15T05:17:19.115Z burst 80000-initial seq 1017218 received 80000/80000 p95ms 1482 main p95 1482 worker p95 null
+2026-12-15T05:17:41.777Z burst 80000-initial seq 1017219 received 80000/80000 p95ms 1405 main p95 1405 worker p95 null
+2026-12-15T05:18:04.455Z burst 80000-initial seq 1017220 received 80000/80000 p95ms 1479 main p95 1479 worker p95 null
+2026-12-15T05:18:13.549Z stage done 80000-initial median total p95ms 1479 order p95ms 2056
+2026-12-15T05:18:13.557Z ramping to 90000 at 1000 /s
+2026-12-15T05:18:23.480Z ramp done open 90000 failures 0
+2026-12-15T05:18:23.488Z settle 30000 ms at 90000
+2026-12-15T05:18:53.533Z measure 60000 ms at 90000
+2026-12-15T05:19:05.511Z burst 90000 seq 1017221 received 90000/90000 p95ms 2792 main p95 2792 worker p95 null
+2026-12-15T05:19:28.517Z burst 90000 seq 1017222 received 90000/90000 p95ms 1815 main p95 1815 worker p95 null
+2026-12-15T05:19:51.317Z burst 90000 seq 1017223 received 90000/90000 p95ms 1553 main p95 1553 worker p95 null
+2026-12-15T05:20:00.432Z stage done 90000 median total p95ms 1815 order p95ms 3040
+2026-12-15T05:20:00.440Z ramping to 100000 at 1000 /s
+2026-12-15T05:20:10.811Z ramp done open 100000 failures 0
+2026-12-15T05:20:10.820Z settle 30000 ms at 100000
+2026-12-15T05:20:40.843Z measure 60000 ms at 100000
+2026-12-15T05:20:52.693Z burst 100000 seq 1017224 received 100000/100000 p95ms 2624 main p95 2624 worker p95 null
+2026-12-15T05:21:16.186Z burst 100000 seq 1017225 received 100000/100000 p95ms 2180 main p95 2180 worker p95 null
+2026-12-15T05:21:40.104Z burst 100000 seq 1017226 received 100000/100000 p95ms 2605 main p95 2605 worker p95 null
+2026-12-15T05:21:49.219Z stage done 100000 median total p95ms 2605 order p95ms 3523
+2026-12-15T05:21:50.004Z order load stopped accepted 5448 / 5447
+{"mode":"main-only","out":"/work/results/main-only-1.json","stages":[{"label":"80000-initial","target":80000,"burstMedian":{"totalP95Ms":1479.221923828125,"totalP95RangeMs":[1404.741943359375,1482.30224609375],"mainP95Ms":1479.221923828125,"workerP95Ms":null,"lastReceivedMs":1519.689697265625}},{"label":"90000","target":90000,"burstMedian":{"totalP95Ms":1815.327392578125,"totalP95RangeMs":[1553.254638671875,2791.662841796875],"mainP95Ms":1815.327392578125,"workerP95Ms":null,"lastReceivedMs":1862.47900390625}},{"label":"100000","target":100000,"burstMedian":{"totalP95Ms":2605.38330078125,"totalP95RangeMs":[2179.635986328125,2623.784423828125],"mainP95Ms":2605.38330078125,"workerP95Ms":null,"lastReceivedMs":2680.031494140625}}]}

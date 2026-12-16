@@ -1,6 +1,6 @@
 import { Module } from "@nestjs/common";
 import { InventoryModule } from "../inventory/inventory.module";
-import { INVENTORY_USE_CASES, type InventoryQueries } from "../inventory/application/inventory-use-cases";
+import { INVENTORY_USE_CASES, type InventoryQueries } from "../inventory/supplier-inventory/application/inventory-use-cases";
 import { MembersModule } from "../members/members.module";
 import { OrdersModule } from "../orders/orders.module";
 import { ORDERS_USE_CASES, type OrderQueries } from "../orders/application/orders.service";

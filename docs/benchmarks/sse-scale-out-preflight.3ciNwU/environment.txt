@@ -1,0 +1,10 @@
+node=v24.22.3
+memory_max_bytes=15032385536
+nofile=524288
+node_options=--max-old-space-size=3328
+arch=aarch64
+connections_per_configuration=400
+sse_test_offers=1 (benchmark-offer)
+sse_fixture_initial_available_stock=13
+order_flow_rate=not measured
+order_fixture=not created

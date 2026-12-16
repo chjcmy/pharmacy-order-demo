@@ -1,0 +1,3115 @@
+[
+  {
+    "node": "v26.7.0",
+    "arch": "arm64",
+    "workerCount": 1,
+    "workerStartupMs": [
+      363.610107421875
+    ],
+    "fileCountsAtStart": {
+      "allocated": 9203,
+      "systemLimit": 245760,
+      "processLimit": 122880
+    },
+    "stages": [
+      {
+        "target": 10000,
+        "open": 10000,
+        "rampMs": 644.18603515625,
+        "serverConnected": [
+          10000
+        ],
+        "errors": [],
+        "idle": [
+          [
+            {
+              "rss": 497270784,
+              "connected": 10000
+            }
+          ],
+          [
+            {
+              "rss": 497287168,
+              "connected": 10000
+            }
+          ],
+          [
+            {
+              "rss": 497287168,
+              "connected": 10000
+            }
+          ],
+          [
+            {
+              "rss": 497287168,
+              "connected": 10000
+            }
+          ],
+          [
+            {
+              "rss": 497287168,
+              "connected": 10000
+            }
+          ]
+        ],
+        "bursts": [
+          {
+            "total": {
+              "received": 10000,
+              "p50": 128.6708984375,
+              "p95": 166.29541015625,
+              "last": 170.914794921875
+            },
+            "byWorker": [
+              {
+                "received": 10000,
+                "p50": 128.6708984375,
+                "p95": 166.29541015625,
+                "last": 170.914794921875
+              }
+            ],
+            "publishAckMs": 2.477294921875,
+            "workerRedisReceiveMs": [
+              2.95556640625
+            ],
+            "workerWrites": [
+              {
+                "writes": 10000,
+                "callbacks": 10000,
+                "backpressure": 0,
+                "first": 4.41357421875,
+                "last": 73.18896484375,
+                "callbackLast": 175.830078125
+              }
+            ],
+            "lastClient": {
+              "worker": 0,
+              "writeMs": 73.18896484375,
+              "callbackMs": 175.830078125,
+              "parsedMs": 170.914794921875
+            }
+          }
+        ],
+        "shards": [
+          {
+            "connected": 2500,
+            "elapsedMs": 642.008544921875,
+            "discoveryMs": 22.2197265625,
+            "failures": [],
+            "rss": 146620416
+          },
+          {
+            "connected": 2500,
+            "elapsedMs": 644.009521484375,
+            "discoveryMs": 21.042236328125,
+            "failures": [],
+            "rss": 151814144
+          },
+          {
+            "connected": 2500,
+            "elapsedMs": 634.715087890625,
+            "discoveryMs": 21.8447265625,
+            "failures": [],
+            "rss": 147898368
+          },
+          {
+            "connected": 2500,
+            "elapsedMs": 636.583984375,
+            "discoveryMs": 21.924560546875,
+            "failures": [],
+            "rss": 146325504
+          }
+        ],
+        "kernelFiles": {
+          "allocated": 29297,
+          "systemLimit": 245760,
+          "processLimit": 122880
+        }
+      },
+      {
+        "target": 100000,
+        "open": 100000,
+        "rampMs": 5673.299072265625,
+        "serverConnected": [
+          100000
+        ],
+        "errors": [],
+        "idle": [
+          [
+            {
+              "rss": 3475980288,
+              "connected": 100000,
+              "received": {
+                "sequence": 14,
+                "time": 1797243868813.4546
+              },
+              "timing": {
+                "writes": 10000,
+                "callbacks": 10000,
+                "backpressure": 0,
+                "firstWrite": 1797243868814.9126,
+                "lastWrite": 1797243868883.688,
+                "lastCallback": 1797243868986.329
+              }
+            }
+          ],
+          [
+            {
+              "rss": 3475980288,
+              "connected": 100000,
+              "received": {
+                "sequence": 14,
+                "time": 1797243868813.4546
+              },
+              "timing": {
+                "writes": 10000,
+                "callbacks": 10000,
+                "backpressure": 0,
+                "firstWrite": 1797243868814.9126,
+                "lastWrite": 1797243868883.688,
+                "lastCallback": 1797243868986.329
+              }
+            }
+          ],
+          [
+            {
+              "rss": 3475980288,
+              "connected": 100000,
+              "received": {
+                "sequence": 14,
+                "time": 1797243868813.4546
+              },
+              "timing": {
+                "writes": 10000,
+                "callbacks": 10000,
+                "backpressure": 0,
+                "firstWrite": 1797243868814.9126,
+                "lastWrite": 1797243868883.688,
+                "lastCallback": 1797243868986.329
+              }
+            }
+          ],
+          [
+            {
+              "rss": 3475980288,
+              "connected": 100000,
+              "received": {
+                "sequence": 14,
+                "time": 1797243868813.4546
+              },
+              "timing": {
+                "writes": 10000,
+                "callbacks": 10000,
+                "backpressure": 0,
+                "firstWrite": 1797243868814.9126,
+                "lastWrite": 1797243868883.688,
+                "lastCallback": 1797243868986.329
+              }
+            }
+          ],
+          [
+            {
+              "rss": 3475980288,
+              "connected": 100000,
+              "received": {
+                "sequence": 14,
+                "time": 1797243868813.4546
+              },
+              "timing": {
+                "writes": 10000,
+                "callbacks": 10000,
+                "backpressure": 0,
+                "firstWrite": 1797243868814.9126,
+                "lastWrite": 1797243868883.688,
+                "lastCallback": 1797243868986.329
+              }
+            }
+          ]
+        ],
+        "bursts": [
+          {
+            "total": {
+              "received": 100000,
+              "p50": 2117.1484375,
+              "p95": 3725.893798828125,
+              "last": 4781.37353515625
+            },
+            "byWorker": [
+              {
+                "received": 100000,
+                "p50": 2117.1484375,
+                "p95": 3725.893798828125,
+                "last": 4781.37353515625
+              }
+            ],
+            "publishAckMs": 0.8369140625,
+            "workerRedisReceiveMs": [
+              1.002197265625
+            ],
+            "workerWrites": [
+              {
+                "writes": 100000,
+                "callbacks": 100000,
+                "backpressure": 0,
+                "first": 1.411376953125,
+                "last": 835.526611328125,
+                "callbackLast": 2362.490966796875
+              }
+            ],
+            "lastClient": {
+              "worker": 0,
+              "writeMs": 609.691650390625,
+              "callbackMs": 2334.74560546875,
+              "parsedMs": 4781.37353515625
+            }
+          },
+          {
+            "total": {
+              "received": 100000,
+              "p50": 5176.789794921875,
+              "p95": 12517.7314453125,
+              "last": 22114.6806640625
+            },
+            "byWorker": [
+              {
+                "received": 100000,
+                "p50": 5176.789794921875,
+                "p95": 12517.7314453125,
+                "last": 22114.6806640625
+              }
+            ],
+            "publishAckMs": 0.388671875,
+            "workerRedisReceiveMs": [
+              0.50244140625
+            ],
+            "workerWrites": [
+              {
+                "writes": 100000,
+                "callbacks": 100000,
+                "backpressure": 0,
+                "first": 0.6328125,
+                "last": 801.987060546875,
+                "callbackLast": 12713.417236328125
+              }
+            ],
+            "lastClient": {
+              "worker": 0,
+              "writeMs": 89.499267578125,
+              "callbackMs": 12680.48974609375,
+              "parsedMs": 22114.6806640625
+            }
+          }
+        ],
+        "shards": [
+          {
+            "connected": 25000,
+            "elapsedMs": 5663.01025390625,
+            "discoveryMs": 22.2197265625,
+            "failures": [],
+            "rss": 648708096
+          },
+          {
+            "connected": 25000,
+            "elapsedMs": 5656.04736328125,
+            "discoveryMs": 21.042236328125,
+            "failures": [],
+            "rss": 655081472
+          },
+          {
+            "connected": 25000,
+            "elapsedMs": 5673.09521484375,
+            "discoveryMs": 21.8447265625,
+            "failures": [],
+            "rss": 646955008
+          },
+          {
+            "connected": 25000,
+            "elapsedMs": 5668.55859375,
+            "discoveryMs": 21.924560546875,
+            "failures": [],
+            "rss": 649691136
+          }
+        ],
+        "kernelFiles": {
+          "allocated": 209285,
+          "systemLimit": 245760,
+          "processLimit": 122880
+        }
+      }
+    ]
+  },
+  {
+    "node": "v26.7.0",
+    "arch": "arm64",
+    "workerCount": 2,
+    "workerStartupMs": [
+      640.748779296875,
+      640.274658203125
+    ],
+    "fileCountsAtStart": {
+      "allocated": 9120,
+      "systemLimit": 245760,
+      "processLimit": 122880
+    },
+    "stages": [
+      {
+        "target": 10000,
+        "open": 10000,
+        "rampMs": 686.7705078125,
+        "serverConnected": [
+          5000,
+          5000
+        ],
+        "errors": [],
+        "idle": [
+          [
+            {
+              "rss": 329629696,
+              "connected": 5000
+            },
+            {
+              "rss": 325468160,
+              "connected": 5000
+            }
+          ],
+          [
+            {
+              "rss": 329629696,
+              "connected": 5000
+            },
+            {
+              "rss": 325468160,
+              "connected": 5000
+            }
+          ],
+          [
+            {
+              "rss": 329629696,
+              "connected": 5000
+            },
+            {
+              "rss": 325468160,
+              "connected": 5000
+            }
+          ],
+          [
+            {
+              "rss": 329629696,
+              "connected": 5000
+            },
+            {
+              "rss": 325468160,
+              "connected": 5000
+            }
+          ],
+          [
+            {
+              "rss": 329629696,
+              "connected": 5000
+            },
+            {
+              "rss": 325468160,
+              "connected": 5000
+            }
+          ]
+        ],
+        "bursts": [
+          {
+            "total": {
+              "received": 10000,
+              "p50": 164.416259765625,
+              "p95": 255.79931640625,
+              "last": 262.86474609375
+            },
+            "byWorker": [
+              {
+                "received": 5000,
+                "p50": 164.2216796875,
+                "p95": 255.923828125,
+                "last": 258.79736328125
+              },
+              {
+                "received": 5000,
+                "p50": 164.595703125,
+                "p95": 255.420654296875,
+                "last": 262.86474609375
+              }
+            ],
+            "publishAckMs": 0.979248046875,
+            "workerRedisReceiveMs": [
+              1.145751953125,
+              1.249267578125
+            ],
+            "workerWrites": [
+              {
+                "writes": 5000,
+                "callbacks": 5000,
+                "backpressure": 0,
+                "first": 1.7041015625,
+                "last": 49.757568359375,
+                "callbackLast": 164.544921875
+              },
+              {
+                "writes": 5000,
+                "callbacks": 5000,
+                "backpressure": 0,
+                "first": 1.94189453125,
+                "last": 57.37255859375,
+                "callbackLast": 158.947265625
+              }
+            ],
+            "lastClient": {
+              "worker": 1,
+              "writeMs": 52.86962890625,
+              "callbackMs": 158.783203125,
+              "parsedMs": 262.86474609375
+            }
+          }
+        ],
+        "shards": [
+          {
+            "connected": 2500,
+            "elapsedMs": 686.556640625,
+            "discoveryMs": 21.850830078125,
+            "failures": [],
+            "rss": 147718144
+          },
+          {
+            "connected": 2500,
+            "elapsedMs": 675.179931640625,
+            "discoveryMs": 22.367431640625,
+            "failures": [],
+            "rss": 144867328
+          },
+          {
+            "connected": 2500,
+            "elapsedMs": 681.115234375,
+            "discoveryMs": 23.408447265625,
+            "failures": [],
+            "rss": 145555456
+          },
+          {
+            "connected": 2500,
+            "elapsedMs": 667.92138671875,
+            "discoveryMs": 22.48583984375,
+            "failures": [],
+            "rss": 145850368
+          }
+        ],
+        "kernelFiles": {
+          "allocated": 29237,
+          "systemLimit": 245760,
+          "processLimit": 122880
+        }
+      },
+      {
+        "target": 100000,
+        "open": 100000,
+        "rampMs": 6733.432861328125,
+        "serverConnected": [
+          50000,
+          50000
+        ],
+        "errors": [],
+        "idle": [
+          [
+            {
+              "rss": 1816543232,
+              "connected": 50000,
+              "received": {
+                "sequence": 14,
+                "time": 1797243988314.581
+              },
+              "timing": {
+                "writes": 5000,
+                "callbacks": 5000,
+                "backpressure": 0,
+                "firstWrite": 1797243988315.1394,
+                "lastWrite": 1797243988363.1929,
+                "lastCallback": 1797243988477.9802
+              }
+            },
+            {
+              "rss": 1812529152,
+              "connected": 50000,
+              "received": {
+                "sequence": 14,
+                "time": 1797243988314.6846
+              },
+              "timing": {
+                "writes": 5000,
+                "callbacks": 5000,
+                "backpressure": 0,
+                "firstWrite": 1797243988315.3772,
+                "lastWrite": 1797243988370.8079,
+                "lastCallback": 1797243988472.3826
+              }
+            }
+          ],
+          [
+            {
+              "rss": 1816543232,
+              "connected": 50000,
+              "received": {
+                "sequence": 14,
+                "time": 1797243988314.581
+              },
+              "timing": {
+                "writes": 5000,
+                "callbacks": 5000,
+                "backpressure": 0,
+                "firstWrite": 1797243988315.1394,
+                "lastWrite": 1797243988363.1929,
+                "lastCallback": 1797243988477.9802
+              }
+            },
+            {
+              "rss": 1812545536,
+              "connected": 50000,
+              "received": {
+                "sequence": 14,
+                "time": 1797243988314.6846
+              },
+              "timing": {
+                "writes": 5000,
+                "callbacks": 5000,
+                "backpressure": 0,
+                "firstWrite": 1797243988315.3772,
+                "lastWrite": 1797243988370.8079,
+                "lastCallback": 1797243988472.3826
+              }
+            }
+          ],
+          [
+            {
+              "rss": 1816559616,
+              "connected": 50000,
+              "received": {
+                "sequence": 14,
+                "time": 1797243988314.581
+              },
+              "timing": {
+                "writes": 5000,
+                "callbacks": 5000,
+                "backpressure": 0,
+                "firstWrite": 1797243988315.1394,
+                "lastWrite": 1797243988363.1929,
+                "lastCallback": 1797243988477.9802
+              }
+            },
+            {
+              "rss": 1812545536,
+              "connected": 50000,
+              "received": {
+                "sequence": 14,
+                "time": 1797243988314.6846
+              },
+              "timing": {
+                "writes": 5000,
+                "callbacks": 5000,
+                "backpressure": 0,
+                "firstWrite": 1797243988315.3772,
+                "lastWrite": 1797243988370.8079,
+                "lastCallback": 1797243988472.3826
+              }
+            }
+          ],
+          [
+            {
+              "rss": 1816559616,
+              "connected": 50000,
+              "received": {
+                "sequence": 14,
+                "time": 1797243988314.581
+              },
+              "timing": {
+                "writes": 5000,
+                "callbacks": 5000,
+                "backpressure": 0,
+                "firstWrite": 1797243988315.1394,
+                "lastWrite": 1797243988363.1929,
+                "lastCallback": 1797243988477.9802
+              }
+            },
+            {
+              "rss": 1812545536,
+              "connected": 50000,
+              "received": {
+                "sequence": 14,
+                "time": 1797243988314.6846
+              },
+              "timing": {
+                "writes": 5000,
+                "callbacks": 5000,
+                "backpressure": 0,
+                "firstWrite": 1797243988315.3772,
+                "lastWrite": 1797243988370.8079,
+                "lastCallback": 1797243988472.3826
+              }
+            }
+          ],
+          [
+            {
+              "rss": 1816559616,
+              "connected": 50000,
+              "received": {
+                "sequence": 14,
+                "time": 1797243988314.581
+              },
+              "timing": {
+                "writes": 5000,
+                "callbacks": 5000,
+                "backpressure": 0,
+                "firstWrite": 1797243988315.1394,
+                "lastWrite": 1797243988363.1929,
+                "lastCallback": 1797243988477.9802
+              }
+            },
+            {
+              "rss": 1812545536,
+              "connected": 50000,
+              "received": {
+                "sequence": 14,
+                "time": 1797243988314.6846
+              },
+              "timing": {
+                "writes": 5000,
+                "callbacks": 5000,
+                "backpressure": 0,
+                "firstWrite": 1797243988315.3772,
+                "lastWrite": 1797243988370.8079,
+                "lastCallback": 1797243988472.3826
+              }
+            }
+          ]
+        ],
+        "bursts": [
+          {
+            "total": {
+              "received": 100000,
+              "p50": 1644.107666015625,
+              "p95": 4415.24462890625,
+              "last": 6686.968017578125
+            },
+            "byWorker": [
+              {
+                "received": 50000,
+                "p50": 1452.6181640625,
+                "p95": 4407.75048828125,
+                "last": 6515.000732421875
+              },
+              {
+                "received": 50000,
+                "p50": 1703.49169921875,
+                "p95": 4660.666015625,
+                "last": 6686.968017578125
+              }
+            ],
+            "publishAckMs": 0.5625,
+            "workerRedisReceiveMs": [
+              0.6376953125,
+              0.63818359375
+            ],
+            "workerWrites": [
+              {
+                "writes": 50000,
+                "callbacks": 50000,
+                "backpressure": 0,
+                "first": 0.7861328125,
+                "last": 319.240478515625,
+                "callbackLast": 1347.061279296875
+              },
+              {
+                "writes": 50000,
+                "callbacks": 50000,
+                "backpressure": 0,
+                "first": 0.801025390625,
+                "last": 340.61962890625,
+                "callbackLast": 1543.764892578125
+              }
+            ],
+            "lastClient": {
+              "worker": 1,
+              "writeMs": 74.717529296875,
+              "callbackMs": 1527.656982421875,
+              "parsedMs": 6686.968017578125
+            }
+          },
+          {
+            "total": {
+              "received": 100000,
+              "p50": 1791.320068359375,
+              "p95": 8354.915771484375,
+              "last": 12838.86767578125
+            },
+            "byWorker": [
+              {
+                "received": 50000,
+                "p50": 1679.752685546875,
+                "p95": 8146.041748046875,
+                "last": 12323.036376953125
+              },
+              {
+                "received": 50000,
+                "p50": 2163.236328125,
+                "p95": 8872.585205078125,
+                "last": 12838.86767578125
+              }
+            ],
+            "publishAckMs": 0.617431640625,
+            "workerRedisReceiveMs": [
+              0.822998046875,
+              0.79296875
+            ],
+            "workerWrites": [
+              {
+                "writes": 50000,
+                "callbacks": 50000,
+                "backpressure": 0,
+                "first": 1.50244140625,
+                "last": 179.5166015625,
+                "callbackLast": 1154.95458984375
+              },
+              {
+                "writes": 50000,
+                "callbacks": 50000,
+                "backpressure": 0,
+                "first": 1.1142578125,
+                "last": 191.689453125,
+                "callbackLast": 1202.66259765625
+              }
+            ],
+            "lastClient": {
+              "worker": 1,
+              "writeMs": 31.584228515625,
+              "callbackMs": 1185.690673828125,
+              "parsedMs": 12838.86767578125
+            }
+          }
+        ],
+        "shards": [
+          {
+            "connected": 25000,
+            "elapsedMs": 6684.102294921875,
+            "discoveryMs": 21.850830078125,
+            "failures": [],
+            "rss": 649379840
+          },
+          {
+            "connected": 25000,
+            "elapsedMs": 6693.085693359375,
+            "discoveryMs": 22.367431640625,
+            "failures": [],
+            "rss": 651968512
+          },
+          {
+            "connected": 25000,
+            "elapsedMs": 6723.1826171875,
+            "discoveryMs": 23.408447265625,
+            "failures": [],
+            "rss": 650608640
+          },
+          {
+            "connected": 25000,
+            "elapsedMs": 6733.238525390625,
+            "discoveryMs": 22.48583984375,
+            "failures": [],
+            "rss": 647479296
+          }
+        ],
+        "kernelFiles": {
+          "allocated": 209219,
+          "systemLimit": 245760,
+          "processLimit": 122880
+        }
+      }
+    ]
+  },
+  {
+    "node": "v26.7.0",
+    "arch": "arm64",
+    "workerCount": 2,
+    "workerStartupMs": [
+      1019.47705078125,
+      1019.027099609375
+    ],
+    "fileCountsAtStart": {
+      "allocated": 9124,
+      "systemLimit": 245760,
+      "processLimit": 122880
+    },
+    "stages": [
+      {
+        "target": 10000,
+        "open": 10000,
+        "rampMs": 2141.0810546875,
+        "serverConnected": [
+          5000,
+          5000
+        ],
+        "errors": [],
+        "idle": [
+          [
+            {
+              "rss": 323715072,
+              "connected": 5000
+            },
+            {
+              "rss": 328679424,
+              "connected": 5000
+            }
+          ],
+          [
+            {
+              "rss": 323715072,
+              "connected": 5000
+            },
+            {
+              "rss": 328679424,
+              "connected": 5000
+            }
+          ],
+          [
+            {
+              "rss": 323715072,
+              "connected": 5000
+            },
+            {
+              "rss": 328679424,
+              "connected": 5000
+            }
+          ],
+          [
+            {
+              "rss": 323715072,
+              "connected": 5000
+            },
+            {
+              "rss": 328679424,
+              "connected": 5000
+            }
+          ],
+          [
+            {
+              "rss": 323715072,
+              "connected": 5000
+            },
+            {
+              "rss": 328679424,
+              "connected": 5000
+            }
+          ]
+        ],
+        "bursts": [
+          {
+            "total": {
+              "received": 10000,
+              "p50": 191.113037109375,
+              "p95": 237.78857421875,
+              "last": 246.49462890625
+            },
+            "byWorker": [
+              {
+                "received": 5000,
+                "p50": 194.98974609375,
+                "p95": 240.742431640625,
+                "last": 246.49462890625
+              },
+              {
+                "received": 5000,
+                "p50": 185.07666015625,
+                "p95": 234.022705078125,
+                "last": 243.379150390625
+              }
+            ],
+            "publishAckMs": 1.252685546875,
+            "workerRedisReceiveMs": [
+              1.5224609375,
+              1.531005859375
+            ],
+            "workerWrites": [
+              {
+                "writes": 5000,
+                "callbacks": 5000,
+                "backpressure": 0,
+                "first": 2.42431640625,
+                "last": 74.994140625,
+                "callbackLast": 216.510009765625
+              },
+              {
+                "writes": 5000,
+                "callbacks": 5000,
+                "backpressure": 0,
+                "first": 2.423583984375,
+                "last": 62.524658203125,
+                "callbackLast": 215.0029296875
+              }
+            ],
+            "lastClient": {
+              "worker": 0,
+              "writeMs": 74.986572265625,
+              "callbackMs": 216.509765625,
+              "parsedMs": 246.49462890625
+            }
+          }
+        ],
+        "shards": [
+          {
+            "connected": 2500,
+            "elapsedMs": 2140.889404296875,
+            "discoveryMs": 524.601806640625,
+            "failures": [],
+            "rss": 148750336
+          },
+          {
+            "connected": 2500,
+            "elapsedMs": 2122.999267578125,
+            "discoveryMs": 524.7041015625,
+            "failures": [],
+            "rss": 148013056
+          },
+          {
+            "connected": 2500,
+            "elapsedMs": 2140.613525390625,
+            "discoveryMs": 525.926025390625,
+            "failures": [],
+            "rss": 146997248
+          },
+          {
+            "connected": 2500,
+            "elapsedMs": 2122.914306640625,
+            "discoveryMs": 524.71728515625,
+            "failures": [],
+            "rss": 148373504
+          }
+        ],
+        "kernelFiles": {
+          "allocated": 29211,
+          "systemLimit": 245760,
+          "processLimit": 122880
+        }
+      },
+      {
+        "target": 100000,
+        "open": 95713,
+        "rampMs": 22038.615234375,
+        "serverConnected": [
+          48764,
+          46949
+        ],
+        "errors": [
+          "ENOBUFS",
+          "ENOBUFS",
+          "ENOBUFS",
+          "ENOBUFS",
+          "ENOBUFS",
+          "ENOBUFS",
+          "ENOBUFS",
+          "ENOBUFS",
+          "ENOBUFS",
+          "ENOBUFS",
+          "ENOBUFS",
+          "ENOBUFS",
+          "ENOBUFS",
+          "ENOBUFS",
+          "ENOBUFS",
+          "ENOBUFS",
+          "ENOBUFS",
+          "ENOBUFS",
+          "ENOBUFS",
+          "ENOBUFS",
+          "ENOBUFS",
+          "ENOBUFS",
+          "ENOBUFS",
+          "ENOBUFS",
+          "ENOBUFS",
+          "ENOBUFS",
+          "ENOBUFS",
+          "ENOBUFS",
+          "ENOBUFS",
+          "ENOBUFS",
+          "ENOBUFS",
+          "ENOBUFS",
+          "ENOBUFS",
+          "ENOBUFS",
+          "ENOBUFS",
+          "ENOBUFS",
+          "ENOBUFS",
+          "ENOBUFS",
+          "ENOBUFS",
+          "ENOBUFS",
+          "ENOBUFS",
+          "ENOBUFS",
+          "ENOBUFS",
+          "ENOBUFS",
+          "ENOBUFS",
+          "ENOBUFS",
+          "ENOBUFS",
+          "ENOBUFS",
+          "ENOBUFS",
+          "ENOBUFS",
+          "ENOBUFS",
+          "ENOBUFS",
+          "ENOBUFS",
+          "ENOBUFS",
+          "ENOBUFS",
+          "ENOBUFS",
+          "ENOBUFS",
+          "ENOBUFS",
+          "ENOBUFS",
+          "ENOBUFS",
+          "ENOBUFS",
+          "ENOBUFS",
+          "ENOBUFS",
+          "ENOBUFS",
+          "ENOBUFS",
+          "ENOBUFS",
+          "ENOBUFS",
+          "ENOBUFS",
+          "ENOBUFS",
+          "ENOBUFS",
+          "ENOBUFS",
+          "ENOBUFS",
+          "ENOBUFS",
+          "ENOBUFS",
+          "ENOBUFS",
+          "ENOBUFS",
+          "ENOBUFS",
+          "ENOBUFS",
+          "ENOBUFS",
+          "ENOBUFS",
+          "ENOBUFS",
+          "ENOBUFS",
+          "ENOBUFS",
+          "ENOBUFS",
+          "ENOBUFS",
+          "ENOBUFS",
+          "ENOBUFS",
+          "ENOBUFS",
+          "ENOBUFS",
+          "ENOBUFS",
+          "ENOBUFS",
+          "ENOBUFS",
+          "ENOBUFS",
+          "ENOBUFS",
+          "ENOBUFS",
+          "ENOBUFS",
+          "ENOBUFS",
+          "ENOBUFS",
+          "ENOBUFS",
+          "ENOBUFS",
+          "ENOBUFS",
+          "ENOBUFS",
+          "ENOBUFS",
+          "ENOBUFS",
+          "ENOBUFS",
+          "ENOBUFS",
+          "ENOBUFS",
+          "ENOBUFS",
+          "ENOBUFS",
+          "ENOBUFS",
+          "ENOBUFS",
+          "ENOBUFS",
+          "ENOBUFS",
+          "ENOBUFS",
+          "ENOBUFS",
+          "ENOBUFS",
+          "ENOBUFS",
+          "ENOBUFS",
+          "ENOBUFS",
+          "ENOBUFS",
+          "ENOBUFS",
+          "ENOBUFS",
+          "ENOBUFS",
+          "ENOBUFS",
+          "ENOBUFS",
+          "ENOBUFS",
+          "ENOBUFS",
+          "ENOBUFS",
+          "ENOBUFS",
+          "ENOBUFS",
+          "ENOBUFS",
+          "ENOBUFS",
+          "ENOBUFS",
+          "ENOBUFS",
+          "ENOBUFS",
+          "ENOBUFS",
+          "ENOBUFS",
+          "ENOBUFS",
+          "ENOBUFS",
+          "ENOBUFS",
+          "ENOBUFS",
+          "ENOBUFS",
+          "ENOBUFS",
+          "ENOBUFS",
+          "ENOBUFS",
+          "ENOBUFS",
+          "ENOBUFS"
+        ],
+        "idle": [
+          [
+            {
+              "rss": 1765507072,
+              "connected": 48764,
+              "received": {
+                "sequence": 14,
+                "time": 1797244028967.952
+              },
+              "timing": {
+                "writes": 5000,
+                "callbacks": 5000,
+                "backpressure": 0,
+                "firstWrite": 1797244028968.8538,
+                "lastWrite": 1797244029041.4236,
+                "lastCallback": 1797244029182.9395
+              }
+            },
+            {
+              "rss": 1712013312,
+              "connected": 46949,
+              "received": {
+                "sequence": 14,
+                "time": 1797244028967.9604
+              },
+              "timing": {
+                "writes": 5000,
+                "callbacks": 5000,
+                "backpressure": 0,
+                "firstWrite": 1797244028968.853,
+                "lastWrite": 1797244029028.954,
+                "lastCallback": 1797244029181.4324
+              }
+            }
+          ],
+          [
+            {
+              "rss": 1765507072,
+              "connected": 48764,
+              "received": {
+                "sequence": 14,
+                "time": 1797244028967.952
+              },
+              "timing": {
+                "writes": 5000,
+                "callbacks": 5000,
+                "backpressure": 0,
+                "firstWrite": 1797244028968.8538,
+                "lastWrite": 1797244029041.4236,
+                "lastCallback": 1797244029182.9395
+              }
+            },
+            {
+              "rss": 1712029696,
+              "connected": 46949,
+              "received": {
+                "sequence": 14,
+                "time": 1797244028967.9604
+              },
+              "timing": {
+                "writes": 5000,
+                "callbacks": 5000,
+                "backpressure": 0,
+                "firstWrite": 1797244028968.853,
+                "lastWrite": 1797244029028.954,
+                "lastCallback": 1797244029181.4324
+              }
+            }
+          ],
+          [
+            {
+              "rss": 1765507072,
+              "connected": 48764,
+              "received": {
+                "sequence": 14,
+                "time": 1797244028967.952
+              },
+              "timing": {
+                "writes": 5000,
+                "callbacks": 5000,
+                "backpressure": 0,
+                "firstWrite": 1797244028968.8538,
+                "lastWrite": 1797244029041.4236,
+                "lastCallback": 1797244029182.9395
+              }
+            },
+            {
+              "rss": 1712029696,
+              "connected": 46949,
+              "received": {
+                "sequence": 14,
+                "time": 1797244028967.9604
+              },
+              "timing": {
+                "writes": 5000,
+                "callbacks": 5000,
+                "backpressure": 0,
+                "firstWrite": 1797244028968.853,
+                "lastWrite": 1797244029028.954,
+                "lastCallback": 1797244029181.4324
+              }
+            }
+          ],
+          [
+            {
+              "rss": 1765507072,
+              "connected": 48764,
+              "received": {
+                "sequence": 14,
+                "time": 1797244028967.952
+              },
+              "timing": {
+                "writes": 5000,
+                "callbacks": 5000,
+                "backpressure": 0,
+                "firstWrite": 1797244028968.8538,
+                "lastWrite": 1797244029041.4236,
+                "lastCallback": 1797244029182.9395
+              }
+            },
+            {
+              "rss": 1712029696,
+              "connected": 46949,
+              "received": {
+                "sequence": 14,
+                "time": 1797244028967.9604
+              },
+              "timing": {
+                "writes": 5000,
+                "callbacks": 5000,
+                "backpressure": 0,
+                "firstWrite": 1797244028968.853,
+                "lastWrite": 1797244029028.954,
+                "lastCallback": 1797244029181.4324
+              }
+            }
+          ],
+          [
+            {
+              "rss": 1765507072,
+              "connected": 48764,
+              "received": {
+                "sequence": 14,
+                "time": 1797244028967.952
+              },
+              "timing": {
+                "writes": 5000,
+                "callbacks": 5000,
+                "backpressure": 0,
+                "firstWrite": 1797244028968.8538,
+                "lastWrite": 1797244029041.4236,
+                "lastCallback": 1797244029182.9395
+              }
+            },
+            {
+              "rss": 1712029696,
+              "connected": 46949,
+              "received": {
+                "sequence": 14,
+                "time": 1797244028967.9604
+              },
+              "timing": {
+                "writes": 5000,
+                "callbacks": 5000,
+                "backpressure": 0,
+                "firstWrite": 1797244028968.853,
+                "lastWrite": 1797244029028.954,
+                "lastCallback": 1797244029181.4324
+              }
+            }
+          ]
+        ],
+        "bursts": [
+          {
+            "total": {
+              "received": 95713,
+              "p50": 1050.97900390625,
+              "p95": 5716.15869140625,
+              "last": 13838.593505859375
+            },
+            "byWorker": [
+              {
+                "received": 48764,
+                "p50": 1134.2705078125,
+                "p95": 5459.986328125,
+                "last": 13838.593505859375
+              },
+              {
+                "received": 46949,
+                "p50": 978.574462890625,
+                "p95": 5741.67333984375,
+                "last": 13838.577880859375
+              }
+            ],
+            "publishAckMs": 0.80859375,
+            "workerRedisReceiveMs": [
+              0.81787109375,
+              0.818115234375
+            ],
+            "workerWrites": [
+              {
+                "writes": 48764,
+                "callbacks": 48764,
+                "backpressure": 0,
+                "first": 1.0048828125,
+                "last": 205.41943359375,
+                "callbackLast": 810.13671875
+              },
+              {
+                "writes": 46949,
+                "callbacks": 46949,
+                "backpressure": 0,
+                "first": 1.009033203125,
+                "last": 200.285888671875,
+                "callbackLast": 779.535400390625
+              }
+            ],
+            "lastClient": {
+              "worker": 0,
+              "writeMs": 90.174560546875,
+              "callbackMs": 797.1376953125,
+              "parsedMs": 13838.593505859375
+            }
+          },
+          {
+            "total": {
+              "received": 95713,
+              "p50": 3077.578857421875,
+              "p95": 11050.11572265625,
+              "last": 16421.32421875
+            },
+            "byWorker": [
+              {
+                "received": 48764,
+                "p50": 3095.011474609375,
+                "p95": 11290.88232421875,
+                "last": 16421.32421875
+              },
+              {
+                "received": 46949,
+                "p50": 3073.798095703125,
+                "p95": 10863.283447265625,
+                "last": 16212.428466796875
+              }
+            ],
+            "publishAckMs": 0.69482421875,
+            "workerRedisReceiveMs": [
+              0.68896484375,
+              0.664794921875
+            ],
+            "workerWrites": [
+              {
+                "writes": 48764,
+                "callbacks": 48764,
+                "backpressure": 0,
+                "first": 0.796875,
+                "last": 208.52099609375,
+                "callbackLast": 3263.149169921875
+              },
+              {
+                "writes": 46949,
+                "callbacks": 46949,
+                "backpressure": 0,
+                "first": 0.753662109375,
+                "last": 222.126708984375,
+                "callbackLast": 3238.15234375
+              }
+            ],
+            "lastClient": {
+              "worker": 0,
+              "writeMs": 12.474609375,
+              "callbackMs": 3244.986083984375,
+              "parsedMs": 16421.32421875
+            }
+          }
+        ],
+        "shards": [
+          {
+            "connected": 24338,
+            "elapsedMs": 22038.488525390625,
+            "discoveryMs": 524.601806640625,
+            "failures": [
+              "ENOBUFS",
+              "ENOBUFS",
+              "ENOBUFS",
+              "ENOBUFS",
+              "ENOBUFS",
+              "ENOBUFS",
+              "ENOBUFS",
+              "ENOBUFS",
+              "ENOBUFS",
+              "ENOBUFS",
+              "ENOBUFS",
+              "ENOBUFS",
+              "ENOBUFS",
+              "ENOBUFS",
+              "ENOBUFS",
+              "ENOBUFS",
+              "ENOBUFS",
+              "ENOBUFS",
+              "ENOBUFS",
+              "ENOBUFS",
+              "ENOBUFS",
+              "ENOBUFS",
+              "ENOBUFS",
+              "ENOBUFS",
+              "ENOBUFS",
+              "ENOBUFS",
+              "ENOBUFS",
+              "ENOBUFS",
+              "ENOBUFS",
+              "ENOBUFS",
+              "ENOBUFS",
+              "ENOBUFS"
+            ],
+            "rss": 633552896
+          },
+          {
+            "connected": 25000,
+            "elapsedMs": 21950.388671875,
+            "discoveryMs": 524.7041015625,
+            "failures": [],
+            "rss": 648200192
+          },
+          {
+            "connected": 24426,
+            "elapsedMs": 22038.432373046875,
+            "discoveryMs": 525.926025390625,
+            "failures": [
+              "ENOBUFS",
+              "ENOBUFS",
+              "ENOBUFS",
+              "ENOBUFS",
+              "ENOBUFS",
+              "ENOBUFS",
+              "ENOBUFS",
+              "ENOBUFS",
+              "ENOBUFS",
+              "ENOBUFS",
+              "ENOBUFS",
+              "ENOBUFS",
+              "ENOBUFS",
+              "ENOBUFS",
+              "ENOBUFS",
+              "ENOBUFS",
+              "ENOBUFS",
+              "ENOBUFS",
+              "ENOBUFS",
+              "ENOBUFS",
+              "ENOBUFS",
+              "ENOBUFS",
+              "ENOBUFS",
+              "ENOBUFS",
+              "ENOBUFS",
+              "ENOBUFS",
+              "ENOBUFS",
+              "ENOBUFS",
+              "ENOBUFS",
+              "ENOBUFS",
+              "ENOBUFS",
+              "ENOBUFS",
+              "ENOBUFS",
+              "ENOBUFS"
+            ],
+            "rss": 635731968
+          },
+          {
+            "connected": 21949,
+            "elapsedMs": 22037.151611328125,
+            "discoveryMs": 524.71728515625,
+            "failures": [
+              "ENOBUFS",
+              "ENOBUFS",
+              "ENOBUFS",
+              "ENOBUFS",
+              "ENOBUFS",
+              "ENOBUFS",
+              "ENOBUFS",
+              "ENOBUFS",
+              "ENOBUFS",
+              "ENOBUFS",
+              "ENOBUFS",
+              "ENOBUFS",
+              "ENOBUFS",
+              "ENOBUFS",
+              "ENOBUFS",
+              "ENOBUFS",
+              "ENOBUFS",
+              "ENOBUFS",
+              "ENOBUFS",
+              "ENOBUFS",
+              "ENOBUFS",
+              "ENOBUFS",
+              "ENOBUFS",
+              "ENOBUFS",
+              "ENOBUFS",
+              "ENOBUFS",
+              "ENOBUFS",
+              "ENOBUFS",
+              "ENOBUFS",
+              "ENOBUFS",
+              "ENOBUFS",
+              "ENOBUFS",
+              "ENOBUFS",
+              "ENOBUFS",
+              "ENOBUFS",
+              "ENOBUFS",
+              "ENOBUFS",
+              "ENOBUFS",
+              "ENOBUFS",
+              "ENOBUFS",
+              "ENOBUFS",
+              "ENOBUFS",
+              "ENOBUFS",
+              "ENOBUFS",
+              "ENOBUFS",
+              "ENOBUFS",
+              "ENOBUFS",
+              "ENOBUFS",
+              "ENOBUFS",
+              "ENOBUFS",
+              "ENOBUFS",
+              "ENOBUFS",
+              "ENOBUFS",
+              "ENOBUFS",
+              "ENOBUFS",
+              "ENOBUFS",
+              "ENOBUFS",
+              "ENOBUFS",
+              "ENOBUFS",
+              "ENOBUFS",
+              "ENOBUFS",
+              "ENOBUFS",
+              "ENOBUFS",
+              "ENOBUFS",
+              "ENOBUFS",
+              "ENOBUFS",
+              "ENOBUFS",
+              "ENOBUFS",
+              "ENOBUFS",
+              "ENOBUFS",
+              "ENOBUFS",
+              "ENOBUFS",
+              "ENOBUFS",
+              "ENOBUFS",
+              "ENOBUFS",
+              "ENOBUFS",
+              "ENOBUFS",
+              "ENOBUFS",
+              "ENOBUFS",
+              "ENOBUFS",
+              "ENOBUFS"
+            ],
+            "rss": 583860224
+          }
+        ],
+        "kernelFiles": {
+          "allocated": 200620,
+          "systemLimit": 245760,
+          "processLimit": 122880
+        }
+      }
+    ]
+  },
+  {
+    "node": "v26.7.0",
+    "arch": "arm64",
+    "workerCount": 1,
+    "workerStartupMs": [
+      405.341552734375
+    ],
+    "fileCountsAtStart": {
+      "allocated": 9067,
+      "systemLimit": 245760,
+      "processLimit": 122880
+    },
+    "stages": [
+      {
+        "target": 10000,
+        "open": 10000,
+        "rampMs": 2358.887939453125,
+        "serverConnected": [
+          10000
+        ],
+        "errors": [],
+        "idle": [
+          [
+            {
+              "rss": 490471424,
+              "connected": 10000
+            }
+          ],
+          [
+            {
+              "rss": 490471424,
+              "connected": 10000
+            }
+          ],
+          [
+            {
+              "rss": 490471424,
+              "connected": 10000
+            }
+          ],
+          [
+            {
+              "rss": 490471424,
+              "connected": 10000
+            }
+          ],
+          [
+            {
+              "rss": 490471424,
+              "connected": 10000
+            }
+          ]
+        ],
+        "bursts": [
+          {
+            "total": {
+              "received": 10000,
+              "p50": 156.753662109375,
+              "p95": 247.75244140625,
+              "last": 259.1162109375
+            },
+            "byWorker": [
+              {
+                "received": 10000,
+                "p50": 156.753662109375,
+                "p95": 247.75244140625,
+                "last": 259.1162109375
+              }
+            ],
+            "publishAckMs": 0.716796875,
+            "workerRedisReceiveMs": [
+              0.82470703125
+            ],
+            "workerWrites": [
+              {
+                "writes": 10000,
+                "callbacks": 10000,
+                "backpressure": 0,
+                "first": 1.44384765625,
+                "last": 60.484130859375,
+                "callbackLast": 263.23046875
+              }
+            ],
+            "lastClient": {
+              "worker": 0,
+              "writeMs": 60.484130859375,
+              "callbackMs": 263.23046875,
+              "parsedMs": 259.1162109375
+            }
+          }
+        ],
+        "shards": [
+          {
+            "connected": 2500,
+            "elapsedMs": 2358.4228515625,
+            "discoveryMs": 1520.154052734375,
+            "failures": [],
+            "rss": 149504000
+          },
+          {
+            "connected": 2500,
+            "elapsedMs": 2358.267822265625,
+            "discoveryMs": 1520.5283203125,
+            "failures": [],
+            "rss": 149766144
+          },
+          {
+            "connected": 2500,
+            "elapsedMs": 2324.0615234375,
+            "discoveryMs": 1520.294921875,
+            "failures": [],
+            "rss": 148226048
+          },
+          {
+            "connected": 2500,
+            "elapsedMs": 2308.3046875,
+            "discoveryMs": 1519.884521484375,
+            "failures": [],
+            "rss": 149389312
+          }
+        ],
+        "kernelFiles": {
+          "allocated": 29147,
+          "systemLimit": 245760,
+          "processLimit": 122880
+        }
+      },
+      {
+        "target": 100000,
+        "open": 95063,
+        "rampMs": 20334.771728515625,
+        "serverConnected": [
+          95063
+        ],
+        "errors": [
+          "ENOBUFS",
+          "ENOBUFS",
+          "ENOBUFS",
+          "ENOBUFS",
+          "ENOBUFS",
+          "ENOBUFS",
+          "ENOBUFS",
+          "ENOBUFS",
+          "ENOBUFS",
+          "ENOBUFS",
+          "ENOBUFS",
+          "ENOBUFS",
+          "ENOBUFS",
+          "ENOBUFS",
+          "ENOBUFS",
+          "ENOBUFS",
+          "ENOBUFS",
+          "ENOBUFS",
+          "ENOBUFS",
+          "ENOBUFS",
+          "ENOBUFS",
+          "ENOBUFS",
+          "ENOBUFS",
+          "ENOBUFS",
+          "ENOBUFS",
+          "ENOBUFS",
+          "ENOBUFS",
+          "ENOBUFS",
+          "ENOBUFS",
+          "ENOBUFS",
+          "ENOBUFS",
+          "ENOBUFS",
+          "ENOBUFS",
+          "ENOBUFS",
+          "ENOBUFS",
+          "ENOBUFS",
+          "ENOBUFS",
+          "ENOBUFS",
+          "ENOBUFS",
+          "ENOBUFS",
+          "ENOBUFS",
+          "ENOBUFS",
+          "ENOBUFS",
+          "ENOBUFS",
+          "ENOBUFS",
+          "ENOBUFS",
+          "ENOBUFS",
+          "ENOBUFS",
+          "ENOBUFS",
+          "ENOBUFS",
+          "ENOBUFS",
+          "ENOBUFS",
+          "ENOBUFS",
+          "ENOBUFS",
+          "ENOBUFS",
+          "ENOBUFS",
+          "ENOBUFS",
+          "ENOBUFS",
+          "ENOBUFS",
+          "ENOBUFS",
+          "ENOBUFS",
+          "ENOBUFS",
+          "ENOBUFS",
+          "ENOBUFS",
+          "ENOBUFS",
+          "ENOBUFS",
+          "ENOBUFS",
+          "ENOBUFS",
+          "ENOBUFS",
+          "ENOBUFS",
+          "ENOBUFS",
+          "ENOBUFS",
+          "ENOBUFS",
+          "ENOBUFS",
+          "ENOBUFS",
+          "ENOBUFS",
+          "ENOBUFS",
+          "ENOBUFS",
+          "ENOBUFS",
+          "ENOBUFS",
+          "ENOBUFS",
+          "ENOBUFS",
+          "ENOBUFS",
+          "ENOBUFS",
+          "ENOBUFS",
+          "ENOBUFS",
+          "ENOBUFS",
+          "ENOBUFS",
+          "ENOBUFS",
+          "ENOBUFS",
+          "ENOBUFS",
+          "ENOBUFS",
+          "ENOBUFS",
+          "ENOBUFS",
+          "ENOBUFS",
+          "ENOBUFS",
+          "ENOBUFS",
+          "ENOBUFS",
+          "ENOBUFS",
+          "ENOBUFS",
+          "ENOBUFS",
+          "ENOBUFS",
+          "ENOBUFS",
+          "ENOBUFS",
+          "ENOBUFS",
+          "ENOBUFS",
+          "ENOBUFS",
+          "ENOBUFS",
+          "ENOBUFS",
+          "ENOBUFS",
+          "ENOBUFS",
+          "ENOBUFS",
+          "ENOBUFS",
+          "ENOBUFS",
+          "ENOBUFS",
+          "ENOBUFS",
+          "ENOBUFS",
+          "ENOBUFS",
+          "ENOBUFS",
+          "ENOBUFS",
+          "ENOBUFS",
+          "ENOBUFS",
+          "ENOBUFS",
+          "ENOBUFS",
+          "ENOBUFS",
+          "ENOBUFS",
+          "ENOBUFS",
+          "ENOBUFS",
+          "ENOBUFS",
+          "ENOBUFS",
+          "ENOBUFS",
+          "ENOBUFS",
+          "ENOBUFS",
+          "ENOBUFS",
+          "ENOBUFS",
+          "ENOBUFS",
+          "ENOBUFS",
+          "ENOBUFS",
+          "ENOBUFS",
+          "ENOBUFS",
+          "ENOBUFS",
+          "ENOBUFS",
+          "ENOBUFS",
+          "ENOBUFS",
+          "ENOBUFS",
+          "ENOBUFS",
+          "ENOBUFS",
+          "ENOBUFS",
+          "ENOBUFS",
+          "ENOBUFS",
+          "ENOBUFS",
+          "ENOBUFS",
+          "ENOBUFS",
+          "ENOBUFS",
+          "ENOBUFS",
+          "ENOBUFS",
+          "ENOBUFS",
+          "ENOBUFS",
+          "ENOBUFS",
+          "ENOBUFS",
+          "ENOBUFS",
+          "ENOBUFS",
+          "ENOBUFS",
+          "ENOBUFS",
+          "ENOBUFS",
+          "ENOBUFS",
+          "ENOBUFS"
+        ],
+        "idle": [
+          [
+            {
+              "rss": 3278389248,
+              "connected": 95063,
+              "received": {
+                "sequence": 14,
+                "time": 1797244095431.408
+              },
+              "timing": {
+                "writes": 10000,
+                "callbacks": 10000,
+                "backpressure": 0,
+                "firstWrite": 1797244095432.027,
+                "lastWrite": 1797244095491.0674,
+                "lastCallback": 1797244095693.8137
+              }
+            }
+          ],
+          [
+            {
+              "rss": 3278389248,
+              "connected": 95063,
+              "received": {
+                "sequence": 14,
+                "time": 1797244095431.408
+              },
+              "timing": {
+                "writes": 10000,
+                "callbacks": 10000,
+                "backpressure": 0,
+                "firstWrite": 1797244095432.027,
+                "lastWrite": 1797244095491.0674,
+                "lastCallback": 1797244095693.8137
+              }
+            }
+          ],
+          [
+            {
+              "rss": 3278389248,
+              "connected": 95063,
+              "received": {
+                "sequence": 14,
+                "time": 1797244095431.408
+              },
+              "timing": {
+                "writes": 10000,
+                "callbacks": 10000,
+                "backpressure": 0,
+                "firstWrite": 1797244095432.027,
+                "lastWrite": 1797244095491.0674,
+                "lastCallback": 1797244095693.8137
+              }
+            }
+          ],
+          [
+            {
+              "rss": 3278389248,
+              "connected": 95063,
+              "received": {
+                "sequence": 14,
+                "time": 1797244095431.408
+              },
+              "timing": {
+                "writes": 10000,
+                "callbacks": 10000,
+                "backpressure": 0,
+                "firstWrite": 1797244095432.027,
+                "lastWrite": 1797244095491.0674,
+                "lastCallback": 1797244095693.8137
+              }
+            }
+          ],
+          [
+            {
+              "rss": 3278389248,
+              "connected": 95063,
+              "received": {
+                "sequence": 14,
+                "time": 1797244095431.408
+              },
+              "timing": {
+                "writes": 10000,
+                "callbacks": 10000,
+                "backpressure": 0,
+                "firstWrite": 1797244095432.027,
+                "lastWrite": 1797244095491.0674,
+                "lastCallback": 1797244095693.8137
+              }
+            }
+          ]
+        ],
+        "bursts": [
+          {
+            "total": {
+              "received": 95063,
+              "p50": 2264.2412109375,
+              "p95": 4984.791259765625,
+              "last": 10036.85302734375
+            },
+            "byWorker": [
+              {
+                "received": 95063,
+                "p50": 2264.2412109375,
+                "p95": 4984.791259765625,
+                "last": 10036.85302734375
+              }
+            ],
+            "publishAckMs": 0.699951171875,
+            "workerRedisReceiveMs": [
+              0.703125
+            ],
+            "workerWrites": [
+              {
+                "writes": 95063,
+                "callbacks": 95063,
+                "backpressure": 0,
+                "first": 1.07421875,
+                "last": 353.233154296875,
+                "callbackLast": 2676.0458984375
+              }
+            ],
+            "lastClient": {
+              "worker": 0,
+              "writeMs": 309.299072265625,
+              "callbackMs": 2671.27880859375,
+              "parsedMs": 10036.85302734375
+            }
+          },
+          {
+            "total": {
+              "received": 95063,
+              "p50": 8045.19091796875,
+              "p95": 16918.107666015625,
+              "last": 28908.55810546875
+            },
+            "byWorker": [
+              {
+                "received": 95063,
+                "p50": 8045.19091796875,
+                "p95": 16918.107666015625,
+                "last": 28908.55810546875
+              }
+            ],
+            "publishAckMs": 0.802734375,
+            "workerRedisReceiveMs": [
+              0.724853515625
+            ],
+            "workerWrites": [
+              {
+                "writes": 95063,
+                "callbacks": 95063,
+                "backpressure": 0,
+                "first": 0.81005859375,
+                "last": 776.30322265625,
+                "callbackLast": 17447.12646484375
+              }
+            ],
+            "lastClient": {
+              "worker": 0,
+              "writeMs": 576.908935546875,
+              "callbackMs": 17421.070556640625,
+              "parsedMs": 28908.55810546875
+            }
+          }
+        ],
+        "shards": [
+          {
+            "connected": 25000,
+            "elapsedMs": 20334.61279296875,
+            "discoveryMs": 1520.154052734375,
+            "failures": [],
+            "rss": 640892928
+          },
+          {
+            "connected": 22491,
+            "elapsedMs": 18490.677978515625,
+            "discoveryMs": 1520.5283203125,
+            "failures": [
+              "ENOBUFS",
+              "ENOBUFS",
+              "ENOBUFS",
+              "ENOBUFS",
+              "ENOBUFS",
+              "ENOBUFS",
+              "ENOBUFS",
+              "ENOBUFS",
+              "ENOBUFS",
+              "ENOBUFS",
+              "ENOBUFS",
+              "ENOBUFS",
+              "ENOBUFS",
+              "ENOBUFS",
+              "ENOBUFS",
+              "ENOBUFS",
+              "ENOBUFS",
+              "ENOBUFS",
+              "ENOBUFS",
+              "ENOBUFS",
+              "ENOBUFS",
+              "ENOBUFS",
+              "ENOBUFS",
+              "ENOBUFS",
+              "ENOBUFS",
+              "ENOBUFS",
+              "ENOBUFS",
+              "ENOBUFS",
+              "ENOBUFS",
+              "ENOBUFS",
+              "ENOBUFS",
+              "ENOBUFS",
+              "ENOBUFS",
+              "ENOBUFS",
+              "ENOBUFS",
+              "ENOBUFS",
+              "ENOBUFS",
+              "ENOBUFS",
+              "ENOBUFS",
+              "ENOBUFS",
+              "ENOBUFS",
+              "ENOBUFS",
+              "ENOBUFS",
+              "ENOBUFS",
+              "ENOBUFS",
+              "ENOBUFS",
+              "ENOBUFS",
+              "ENOBUFS",
+              "ENOBUFS",
+              "ENOBUFS",
+              "ENOBUFS",
+              "ENOBUFS",
+              "ENOBUFS",
+              "ENOBUFS",
+              "ENOBUFS",
+              "ENOBUFS",
+              "ENOBUFS",
+              "ENOBUFS",
+              "ENOBUFS",
+              "ENOBUFS",
+              "ENOBUFS",
+              "ENOBUFS",
+              "ENOBUFS",
+              "ENOBUFS",
+              "ENOBUFS",
+              "ENOBUFS",
+              "ENOBUFS",
+              "ENOBUFS",
+              "ENOBUFS",
+              "ENOBUFS",
+              "ENOBUFS",
+              "ENOBUFS",
+              "ENOBUFS",
+              "ENOBUFS",
+              "ENOBUFS",
+              "ENOBUFS",
+              "ENOBUFS",
+              "ENOBUFS",
+              "ENOBUFS"
+            ],
+            "rss": 597786624
+          },
+          {
+            "connected": 25000,
+            "elapsedMs": 20261.05517578125,
+            "discoveryMs": 1520.294921875,
+            "failures": [],
+            "rss": 642351104
+          },
+          {
+            "connected": 22572,
+            "elapsedMs": 18490.263427734375,
+            "discoveryMs": 1519.884521484375,
+            "failures": [
+              "ENOBUFS",
+              "ENOBUFS",
+              "ENOBUFS",
+              "ENOBUFS",
+              "ENOBUFS",
+              "ENOBUFS",
+              "ENOBUFS",
+              "ENOBUFS",
+              "ENOBUFS",
+              "ENOBUFS",
+              "ENOBUFS",
+              "ENOBUFS",
+              "ENOBUFS",
+              "ENOBUFS",
+              "ENOBUFS",
+              "ENOBUFS",
+              "ENOBUFS",
+              "ENOBUFS",
+              "ENOBUFS",
+              "ENOBUFS",
+              "ENOBUFS",
+              "ENOBUFS",
+              "ENOBUFS",
+              "ENOBUFS",
+              "ENOBUFS",
+              "ENOBUFS",
+              "ENOBUFS",
+              "ENOBUFS",
+              "ENOBUFS",
+              "ENOBUFS",
+              "ENOBUFS",
+              "ENOBUFS",
+              "ENOBUFS",
+              "ENOBUFS",
+              "ENOBUFS",
+              "ENOBUFS",
+              "ENOBUFS",
+              "ENOBUFS",
+              "ENOBUFS",
+              "ENOBUFS",
+              "ENOBUFS",
+              "ENOBUFS",
+              "ENOBUFS",
+              "ENOBUFS",
+              "ENOBUFS",
+              "ENOBUFS",
+              "ENOBUFS",
+              "ENOBUFS",
+              "ENOBUFS",
+              "ENOBUFS",
+              "ENOBUFS",
+              "ENOBUFS",
+              "ENOBUFS",
+              "ENOBUFS",
+              "ENOBUFS",
+              "ENOBUFS",
+              "ENOBUFS",
+              "ENOBUFS",
+              "ENOBUFS",
+              "ENOBUFS",
+              "ENOBUFS",
+              "ENOBUFS",
+              "ENOBUFS",
+              "ENOBUFS",
+              "ENOBUFS",
+              "ENOBUFS",
+              "ENOBUFS",
+              "ENOBUFS",
+              "ENOBUFS",
+              "ENOBUFS",
+              "ENOBUFS",
+              "ENOBUFS",
+              "ENOBUFS",
+              "ENOBUFS",
+              "ENOBUFS",
+              "ENOBUFS",
+              "ENOBUFS",
+              "ENOBUFS",
+              "ENOBUFS",
+              "ENOBUFS",
+              "ENOBUFS",
+              "ENOBUFS",
+              "ENOBUFS",
+              "ENOBUFS",
+              "ENOBUFS",
+              "ENOBUFS",
+              "ENOBUFS",
+              "ENOBUFS"
+            ],
+            "rss": 598589440
+          }
+        ],
+        "kernelFiles": {
+          "allocated": 199232,
+          "systemLimit": 245760,
+          "processLimit": 122880
+        }
+      }
+    ]
+  },
+  {
+    "node": "v26.7.0",
+    "arch": "arm64",
+    "workerCount": 1,
+    "workerStartupMs": [
+      372.117919921875
+    ],
+    "fileCountsAtStart": {
+      "allocated": 9030,
+      "systemLimit": 245760,
+      "processLimit": 122880
+    },
+    "stages": [
+      {
+        "target": 10000,
+        "open": 10000,
+        "rampMs": 662.95556640625,
+        "serverConnected": [
+          10000
+        ],
+        "errors": [],
+        "idle": [
+          [
+            {
+              "rss": 499662848,
+              "connected": 10000
+            }
+          ],
+          [
+            {
+              "rss": 499662848,
+              "connected": 10000
+            }
+          ],
+          [
+            {
+              "rss": 499662848,
+              "connected": 10000
+            }
+          ],
+          [
+            {
+              "rss": 499662848,
+              "connected": 10000
+            }
+          ],
+          [
+            {
+              "rss": 499662848,
+              "connected": 10000
+            }
+          ]
+        ],
+        "bursts": [
+          {
+            "total": {
+              "received": 10000,
+              "p50": 170.187255859375,
+              "p95": 201.728515625,
+              "last": 203.958984375
+            },
+            "byWorker": [
+              {
+                "received": 10000,
+                "p50": 170.187255859375,
+                "p95": 201.728515625,
+                "last": 203.958984375
+              }
+            ],
+            "publishAckMs": 1.788330078125,
+            "workerRedisReceiveMs": [
+              2.220703125
+            ],
+            "workerWrites": [
+              {
+                "writes": 10000,
+                "callbacks": 10000,
+                "backpressure": 0,
+                "first": 3.3564453125,
+                "last": 103.525634765625,
+                "callbackLast": 204.010498046875
+              }
+            ],
+            "lastClient": {
+              "worker": 0,
+              "writeMs": 103.525634765625,
+              "callbackMs": 204.010498046875,
+              "parsedMs": 203.958984375
+            }
+          }
+        ],
+        "shards": [
+          {
+            "connected": 2500,
+            "elapsedMs": 654.7001953125,
+            "discoveryMs": 21.09130859375,
+            "failures": [],
+            "rss": 149405696
+          },
+          {
+            "connected": 2500,
+            "elapsedMs": 662.615478515625,
+            "discoveryMs": 22.07958984375,
+            "failures": [],
+            "rss": 151257088
+          },
+          {
+            "connected": 2500,
+            "elapsedMs": 658.768310546875,
+            "discoveryMs": 21.972412109375,
+            "failures": [],
+            "rss": 147832832
+          },
+          {
+            "connected": 2500,
+            "elapsedMs": 660.677734375,
+            "discoveryMs": 21.8984375,
+            "failures": [],
+            "rss": 146489344
+          }
+        ],
+        "kernelFiles": {
+          "allocated": 29124,
+          "systemLimit": 245760,
+          "processLimit": 122880
+        }
+      },
+      {
+        "target": 100000,
+        "open": 100000,
+        "rampMs": 6376.13232421875,
+        "serverConnected": [
+          100000
+        ],
+        "errors": [],
+        "idle": [
+          [
+            {
+              "rss": 3473670144,
+              "connected": 100000,
+              "received": {
+                "sequence": 14,
+                "time": 1797244213491.6147
+              },
+              "timing": {
+                "writes": 10000,
+                "callbacks": 10000,
+                "backpressure": 0,
+                "firstWrite": 1797244213492.7505,
+                "lastWrite": 1797244213592.9197,
+                "lastCallback": 1797244213693.4045
+              }
+            }
+          ],
+          [
+            {
+              "rss": 3473670144,
+              "connected": 100000,
+              "received": {
+                "sequence": 14,
+                "time": 1797244213491.6147
+              },
+              "timing": {
+                "writes": 10000,
+                "callbacks": 10000,
+                "backpressure": 0,
+                "firstWrite": 1797244213492.7505,
+                "lastWrite": 1797244213592.9197,
+                "lastCallback": 1797244213693.4045
+              }
+            }
+          ],
+          [
+            {
+              "rss": 3473670144,
+              "connected": 100000,
+              "received": {
+                "sequence": 14,
+                "time": 1797244213491.6147
+              },
+              "timing": {
+                "writes": 10000,
+                "callbacks": 10000,
+                "backpressure": 0,
+                "firstWrite": 1797244213492.7505,
+                "lastWrite": 1797244213592.9197,
+                "lastCallback": 1797244213693.4045
+              }
+            }
+          ],
+          [
+            {
+              "rss": 3473670144,
+              "connected": 100000,
+              "received": {
+                "sequence": 14,
+                "time": 1797244213491.6147
+              },
+              "timing": {
+                "writes": 10000,
+                "callbacks": 10000,
+                "backpressure": 0,
+                "firstWrite": 1797244213492.7505,
+                "lastWrite": 1797244213592.9197,
+                "lastCallback": 1797244213693.4045
+              }
+            }
+          ],
+          [
+            {
+              "rss": 3473670144,
+              "connected": 100000,
+              "received": {
+                "sequence": 14,
+                "time": 1797244213491.6147
+              },
+              "timing": {
+                "writes": 10000,
+                "callbacks": 10000,
+                "backpressure": 0,
+                "firstWrite": 1797244213492.7505,
+                "lastWrite": 1797244213592.9197,
+                "lastCallback": 1797244213693.4045
+              }
+            }
+          ]
+        ],
+        "bursts": [
+          {
+            "total": {
+              "received": 100000,
+              "p50": 2136.55859375,
+              "p95": 3236.773193359375,
+              "last": 4165.337890625
+            },
+            "byWorker": [
+              {
+                "received": 100000,
+                "p50": 2136.55859375,
+                "p95": 3236.773193359375,
+                "last": 4165.337890625
+              }
+            ],
+            "publishAckMs": 1.356201171875,
+            "workerRedisReceiveMs": [
+              1.540771484375
+            ],
+            "workerWrites": [
+              {
+                "writes": 100000,
+                "callbacks": 100000,
+                "backpressure": 0,
+                "first": 2.027587890625,
+                "last": 873.3173828125,
+                "callbackLast": 2280.84521484375
+              }
+            ],
+            "lastClient": {
+              "worker": 0,
+              "writeMs": 799.73974609375,
+              "callbackMs": 2272.010498046875,
+              "parsedMs": 4165.337890625
+            }
+          },
+          {
+            "total": {
+              "received": 100000,
+              "p50": 5006.468017578125,
+              "p95": 12759.505126953125,
+              "last": 20762.0986328125
+            },
+            "byWorker": [
+              {
+                "received": 100000,
+                "p50": 5006.468017578125,
+                "p95": 12759.505126953125,
+                "last": 20762.0986328125
+              }
+            ],
+            "publishAckMs": 0.635986328125,
+            "workerRedisReceiveMs": [
+              0.70703125
+            ],
+            "workerWrites": [
+              {
+                "writes": 100000,
+                "callbacks": 100000,
+                "backpressure": 0,
+                "first": 0.821044921875,
+                "last": 789.68798828125,
+                "callbackLast": 13351.762451171875
+              }
+            ],
+            "lastClient": {
+              "worker": 0,
+              "writeMs": 68.095947265625,
+              "callbackMs": 13318.134033203125,
+              "parsedMs": 20762.0986328125
+            }
+          }
+        ],
+        "shards": [
+          {
+            "connected": 25000,
+            "elapsedMs": 6345.546142578125,
+            "discoveryMs": 21.09130859375,
+            "failures": [],
+            "rss": 651182080
+          },
+          {
+            "connected": 25000,
+            "elapsedMs": 6358.226806640625,
+            "discoveryMs": 22.07958984375,
+            "failures": [],
+            "rss": 650592256
+          },
+          {
+            "connected": 25000,
+            "elapsedMs": 6375.946533203125,
+            "discoveryMs": 21.972412109375,
+            "failures": [],
+            "rss": 647921664
+          },
+          {
+            "connected": 25000,
+            "elapsedMs": 6371.6259765625,
+            "discoveryMs": 21.8984375,
+            "failures": [],
+            "rss": 649297920
+          }
+        ],
+        "kernelFiles": {
+          "allocated": 209115,
+          "systemLimit": 245760,
+          "processLimit": 122880
+        }
+      }
+    ]
+  },
+  {
+    "node": "v26.7.0",
+    "arch": "arm64",
+    "workerCount": 2,
+    "workerStartupMs": [
+      408.2919921875,
+      406.45263671875
+    ],
+    "fileCountsAtStart": {
+      "allocated": 9035,
+      "systemLimit": 245760,
+      "processLimit": 122880
+    },
+    "stages": [
+      {
+        "target": 10000,
+        "open": 10000,
+        "rampMs": 527.050537109375,
+        "serverConnected": [
+          5000,
+          5000
+        ],
+        "errors": [],
+        "idle": [
+          [
+            {
+              "rss": 331071488,
+              "connected": 5000
+            },
+            {
+              "rss": 333135872,
+              "connected": 5000
+            }
+          ],
+          [
+            {
+              "rss": 331071488,
+              "connected": 5000
+            },
+            {
+              "rss": 333135872,
+              "connected": 5000
+            }
+          ],
+          [
+            {
+              "rss": 331071488,
+              "connected": 5000
+            },
+            {
+              "rss": 333135872,
+              "connected": 5000
+            }
+          ],
+          [
+            {
+              "rss": 331071488,
+              "connected": 5000
+            },
+            {
+              "rss": 333135872,
+              "connected": 5000
+            }
+          ],
+          [
+            {
+              "rss": 331071488,
+              "connected": 5000
+            },
+            {
+              "rss": 333135872,
+              "connected": 5000
+            }
+          ]
+        ],
+        "bursts": [
+          {
+            "total": {
+              "received": 10000,
+              "p50": 113.868896484375,
+              "p95": 144.692626953125,
+              "last": 146.89013671875
+            },
+            "byWorker": [
+              {
+                "received": 5000,
+                "p50": 109.635986328125,
+                "p95": 144.8203125,
+                "last": 146.89013671875
+              },
+              {
+                "received": 5000,
+                "p50": 115.925048828125,
+                "p95": 143.873046875,
+                "last": 146.705078125
+              }
+            ],
+            "publishAckMs": 1.089111328125,
+            "workerRedisReceiveMs": [
+              1.490478515625,
+              1.490966796875
+            ],
+            "workerWrites": [
+              {
+                "writes": 5000,
+                "callbacks": 5000,
+                "backpressure": 0,
+                "first": 2.844970703125,
+                "last": 57.472900390625,
+                "callbackLast": 145.343505859375
+              },
+              {
+                "writes": 5000,
+                "callbacks": 5000,
+                "backpressure": 0,
+                "first": 2.840087890625,
+                "last": 59.35009765625,
+                "callbackLast": 144.64208984375
+              }
+            ],
+            "lastClient": {
+              "worker": 0,
+              "writeMs": 57.046630859375,
+              "callbackMs": 144.841064453125,
+              "parsedMs": 146.89013671875
+            }
+          }
+        ],
+        "shards": [
+          {
+            "connected": 2500,
+            "elapsedMs": 517.72119140625,
+            "discoveryMs": 19.26220703125,
+            "failures": [],
+            "rss": 146915328
+          },
+          {
+            "connected": 2500,
+            "elapsedMs": 517.78271484375,
+            "discoveryMs": 19.320068359375,
+            "failures": [],
+            "rss": 151126016
+          },
+          {
+            "connected": 2500,
+            "elapsedMs": 520.95947265625,
+            "discoveryMs": 19.451171875,
+            "failures": [],
+            "rss": 151486464
+          },
+          {
+            "connected": 2500,
+            "elapsedMs": 526.6435546875,
+            "discoveryMs": 19.757080078125,
+            "failures": [],
+            "rss": 152895488
+          }
+        ],
+        "kernelFiles": {
+          "allocated": 29150,
+          "systemLimit": 245760,
+          "processLimit": 122880
+        }
+      },
+      {
+        "target": 100000,
+        "open": 100000,
+        "rampMs": 5319.812744140625,
+        "serverConnected": [
+          50000,
+          50000
+        ],
+        "errors": [],
+        "idle": [
+          [
+            {
+              "rss": 1812856832,
+              "connected": 50000,
+              "received": {
+                "sequence": 14,
+                "time": 1797244296829.7412
+              },
+              "timing": {
+                "writes": 5000,
+                "callbacks": 5000,
+                "backpressure": 0,
+                "firstWrite": 1797244296831.0957,
+                "lastWrite": 1797244296885.7236,
+                "lastCallback": 1797244296973.5942
+              }
+            },
+            {
+              "rss": 1813659648,
+              "connected": 50000,
+              "received": {
+                "sequence": 14,
+                "time": 1797244296829.7417
+              },
+              "timing": {
+                "writes": 5000,
+                "callbacks": 5000,
+                "backpressure": 0,
+                "firstWrite": 1797244296831.0908,
+                "lastWrite": 1797244296887.6008,
+                "lastCallback": 1797244296972.8928
+              }
+            }
+          ],
+          [
+            {
+              "rss": 1812856832,
+              "connected": 50000,
+              "received": {
+                "sequence": 14,
+                "time": 1797244296829.7412
+              },
+              "timing": {
+                "writes": 5000,
+                "callbacks": 5000,
+                "backpressure": 0,
+                "firstWrite": 1797244296831.0957,
+                "lastWrite": 1797244296885.7236,
+                "lastCallback": 1797244296973.5942
+              }
+            },
+            {
+              "rss": 1813659648,
+              "connected": 50000,
+              "received": {
+                "sequence": 14,
+                "time": 1797244296829.7417
+              },
+              "timing": {
+                "writes": 5000,
+                "callbacks": 5000,
+                "backpressure": 0,
+                "firstWrite": 1797244296831.0908,
+                "lastWrite": 1797244296887.6008,
+                "lastCallback": 1797244296972.8928
+              }
+            }
+          ],
+          [
+            {
+              "rss": 1812856832,
+              "connected": 50000,
+              "received": {
+                "sequence": 14,
+                "time": 1797244296829.7412
+              },
+              "timing": {
+                "writes": 5000,
+                "callbacks": 5000,
+                "backpressure": 0,
+                "firstWrite": 1797244296831.0957,
+                "lastWrite": 1797244296885.7236,
+                "lastCallback": 1797244296973.5942
+              }
+            },
+            {
+              "rss": 1813659648,
+              "connected": 50000,
+              "received": {
+                "sequence": 14,
+                "time": 1797244296829.7417
+              },
+              "timing": {
+                "writes": 5000,
+                "callbacks": 5000,
+                "backpressure": 0,
+                "firstWrite": 1797244296831.0908,
+                "lastWrite": 1797244296887.6008,
+                "lastCallback": 1797244296972.8928
+              }
+            }
+          ],
+          [
+            {
+              "rss": 1812856832,
+              "connected": 50000,
+              "received": {
+                "sequence": 14,
+                "time": 1797244296829.7412
+              },
+              "timing": {
+                "writes": 5000,
+                "callbacks": 5000,
+                "backpressure": 0,
+                "firstWrite": 1797244296831.0957,
+                "lastWrite": 1797244296885.7236,
+                "lastCallback": 1797244296973.5942
+              }
+            },
+            {
+              "rss": 1813659648,
+              "connected": 50000,
+              "received": {
+                "sequence": 14,
+                "time": 1797244296829.7417
+              },
+              "timing": {
+                "writes": 5000,
+                "callbacks": 5000,
+                "backpressure": 0,
+                "firstWrite": 1797244296831.0908,
+                "lastWrite": 1797244296887.6008,
+                "lastCallback": 1797244296972.8928
+              }
+            }
+          ],
+          [
+            {
+              "rss": 1812856832,
+              "connected": 50000,
+              "received": {
+                "sequence": 14,
+                "time": 1797244296829.7412
+              },
+              "timing": {
+                "writes": 5000,
+                "callbacks": 5000,
+                "backpressure": 0,
+                "firstWrite": 1797244296831.0957,
+                "lastWrite": 1797244296885.7236,
+                "lastCallback": 1797244296973.5942
+              }
+            },
+            {
+              "rss": 1813659648,
+              "connected": 50000,
+              "received": {
+                "sequence": 14,
+                "time": 1797244296829.7417
+              },
+              "timing": {
+                "writes": 5000,
+                "callbacks": 5000,
+                "backpressure": 0,
+                "firstWrite": 1797244296831.0908,
+                "lastWrite": 1797244296887.6008,
+                "lastCallback": 1797244296972.8928
+              }
+            }
+          ]
+        ],
+        "bursts": [
+          {
+            "total": {
+              "received": 100000,
+              "p50": 1309.805419921875,
+              "p95": 4310.330078125,
+              "last": 6422.375732421875
+            },
+            "byWorker": [
+              {
+                "received": 50000,
+                "p50": 1277.543701171875,
+                "p95": 4434.034423828125,
+                "last": 6422.375732421875
+              },
+              {
+                "received": 50000,
+                "p50": 1393.136474609375,
+                "p95": 4285.87060546875,
+                "last": 6360.779541015625
+              }
+            ],
+            "publishAckMs": 3.961181640625,
+            "workerRedisReceiveMs": [
+              3.91845703125,
+              3.921142578125
+            ],
+            "workerWrites": [
+              {
+                "writes": 50000,
+                "callbacks": 50000,
+                "backpressure": 0,
+                "first": 4.1396484375,
+                "last": 293.08984375,
+                "callbackLast": 1095.8876953125
+              },
+              {
+                "writes": 50000,
+                "callbacks": 50000,
+                "backpressure": 0,
+                "first": 4.142333984375,
+                "last": 376.361083984375,
+                "callbackLast": 1146.4423828125
+              }
+            ],
+            "lastClient": {
+              "worker": 0,
+              "writeMs": 219.002685546875,
+              "callbackMs": 1089.81396484375,
+              "parsedMs": 6422.375732421875
+            }
+          },
+          {
+            "total": {
+              "received": 100000,
+              "p50": 1549.774169921875,
+              "p95": 7916.194580078125,
+              "last": 12663.632080078125
+            },
+            "byWorker": [
+              {
+                "received": 50000,
+                "p50": 1384.345458984375,
+                "p95": 8646.621826171875,
+                "last": 12145.631103515625
+              },
+              {
+                "received": 50000,
+                "p50": 1670.97119140625,
+                "p95": 7169.1884765625,
+                "last": 12663.632080078125
+              }
+            ],
+            "publishAckMs": 3.582763671875,
+            "workerRedisReceiveMs": [
+              0.4736328125,
+              0.568359375
+            ],
+            "workerWrites": [
+              {
+                "writes": 50000,
+                "callbacks": 50000,
+                "backpressure": 0,
+                "first": 0.65771484375,
+                "last": 197.8095703125,
+                "callbackLast": 1051.464111328125
+              },
+              {
+                "writes": 50000,
+                "callbacks": 50000,
+                "backpressure": 0,
+                "first": 0.707275390625,
+                "last": 205.557861328125,
+                "callbackLast": 1071.164306640625
+              }
+            ],
+            "lastClient": {
+              "worker": 1,
+              "writeMs": 33.13916015625,
+              "callbackMs": 1053.860595703125,
+              "parsedMs": 12663.632080078125
+            }
+          }
+        ],
+        "shards": [
+          {
+            "connected": 25000,
+            "elapsedMs": 5189.471923828125,
+            "discoveryMs": 19.26220703125,
+            "failures": [],
+            "rss": 652541952
+          },
+          {
+            "connected": 25000,
+            "elapsedMs": 5319.656982421875,
+            "discoveryMs": 19.320068359375,
+            "failures": [],
+            "rss": 653459456
+          },
+          {
+            "connected": 25000,
+            "elapsedMs": 5159.033447265625,
+            "discoveryMs": 19.451171875,
+            "failures": [],
+            "rss": 650969088
+          },
+          {
+            "connected": 25000,
+            "elapsedMs": 5309.8369140625,
+            "discoveryMs": 19.757080078125,
+            "failures": [],
+            "rss": 659439616
+          }
+        ],
+        "kernelFiles": {
+          "allocated": 209131,
+          "systemLimit": 245760,
+          "processLimit": 122880
+        }
+      }
+    ]
+  }
+]

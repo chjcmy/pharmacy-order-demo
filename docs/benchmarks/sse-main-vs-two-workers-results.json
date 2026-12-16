@@ -1,0 +1,909 @@
+[
+  {
+    "node": "v26.7.0",
+    "arch": "arm64",
+    "workerCount": 1,
+    "topology": "main-only",
+    "workerStartupMs": [
+      534.44873046875
+    ],
+    "fileCountsAtStart": {
+      "allocated": 13058,
+      "systemLimit": 245760,
+      "processLimit": 122880
+    },
+    "stages": [
+      {
+        "target": 10000,
+        "open": 10000,
+        "rampMs": 812.162109375,
+        "serverConnected": [
+          10000
+        ],
+        "errors": [],
+        "idle": [
+          [
+            {
+              "rss": 510623744,
+              "connected": 10000
+            }
+          ],
+          [
+            {
+              "rss": 510640128,
+              "connected": 10000
+            }
+          ],
+          [
+            {
+              "rss": 510640128,
+              "connected": 10000
+            }
+          ],
+          [
+            {
+              "rss": 510640128,
+              "connected": 10000
+            }
+          ],
+          [
+            {
+              "rss": 510640128,
+              "connected": 10000
+            }
+          ]
+        ],
+        "bursts": [
+          {
+            "total": {
+              "received": 10000,
+              "p50": 192.41796875,
+              "p95": 230.16943359375,
+              "last": 233.74951171875
+            },
+            "byWorker": [
+              {
+                "received": 10000,
+                "p50": 192.41796875,
+                "p95": 230.16943359375,
+                "last": 233.74951171875
+              }
+            ],
+            "publishAckMs": 2.96826171875,
+            "workerRedisReceiveMs": [
+              3.349365234375
+            ],
+            "workerWrites": [
+              {
+                "writes": 10000,
+                "callbacks": 10000,
+                "backpressure": 0,
+                "first": 4.880126953125,
+                "last": 141.301025390625,
+                "callbackLast": 238.976318359375
+              }
+            ],
+            "lastClient": {
+              "worker": 0,
+              "writeMs": 141.301025390625,
+              "callbackMs": 238.976318359375,
+              "parsedMs": 233.74951171875
+            }
+          }
+        ],
+        "shards": [
+          {
+            "connected": 2500,
+            "elapsedMs": 811.471923828125,
+            "failures": [],
+            "rss": 142245888
+          },
+          {
+            "connected": 2500,
+            "elapsedMs": 807.97314453125,
+            "failures": [],
+            "rss": 142950400
+          },
+          {
+            "connected": 2500,
+            "elapsedMs": 802.915771484375,
+            "failures": [],
+            "rss": 138821632
+          },
+          {
+            "connected": 2500,
+            "elapsedMs": 803.326171875,
+            "failures": [],
+            "rss": 140591104
+          }
+        ],
+        "kernelFiles": {
+          "allocated": 33141,
+          "systemLimit": 245760,
+          "processLimit": 122880
+        }
+      },
+      {
+        "target": 100000,
+        "open": 100000,
+        "rampMs": 7891.8134765625,
+        "serverConnected": [
+          100000
+        ],
+        "errors": [],
+        "idle": [
+          [
+            {
+              "rss": 2609348608,
+              "connected": 100000,
+              "received": {
+                "sequence": 14,
+                "time": 1797269969012.182
+              },
+              "timing": {
+                "writes": 10000,
+                "callbacks": 10000,
+                "backpressure": 0,
+                "firstWrite": 1797269969013.7126,
+                "lastWrite": 1797269969150.1335,
+                "lastCallback": 1797269969247.8088
+              }
+            }
+          ],
+          [
+            {
+              "rss": 2609184768,
+              "connected": 100000,
+              "received": {
+                "sequence": 14,
+                "time": 1797269969012.182
+              },
+              "timing": {
+                "writes": 10000,
+                "callbacks": 10000,
+                "backpressure": 0,
+                "firstWrite": 1797269969013.7126,
+                "lastWrite": 1797269969150.1335,
+                "lastCallback": 1797269969247.8088
+              }
+            }
+          ],
+          [
+            {
+              "rss": 2604531712,
+              "connected": 100000,
+              "received": {
+                "sequence": 14,
+                "time": 1797269969012.182
+              },
+              "timing": {
+                "writes": 10000,
+                "callbacks": 10000,
+                "backpressure": 0,
+                "firstWrite": 1797269969013.7126,
+                "lastWrite": 1797269969150.1335,
+                "lastCallback": 1797269969247.8088
+              }
+            }
+          ],
+          [
+            {
+              "rss": 2604613632,
+              "connected": 100000,
+              "received": {
+                "sequence": 14,
+                "time": 1797269969012.182
+              },
+              "timing": {
+                "writes": 10000,
+                "callbacks": 10000,
+                "backpressure": 0,
+                "firstWrite": 1797269969013.7126,
+                "lastWrite": 1797269969150.1335,
+                "lastCallback": 1797269969247.8088
+              }
+            }
+          ],
+          [
+            {
+              "rss": 2602156032,
+              "connected": 100000,
+              "received": {
+                "sequence": 14,
+                "time": 1797269969012.182
+              },
+              "timing": {
+                "writes": 10000,
+                "callbacks": 10000,
+                "backpressure": 0,
+                "firstWrite": 1797269969013.7126,
+                "lastWrite": 1797269969150.1335,
+                "lastCallback": 1797269969247.8088
+              }
+            }
+          ]
+        ],
+        "bursts": [
+          {
+            "total": {
+              "received": 100000,
+              "p50": 2695.7138671875,
+              "p95": 4478.070556640625,
+              "last": 5742.304931640625
+            },
+            "byWorker": [
+              {
+                "received": 100000,
+                "p50": 2695.7138671875,
+                "p95": 4478.070556640625,
+                "last": 5742.304931640625
+              }
+            ],
+            "publishAckMs": 0.756103515625,
+            "workerRedisReceiveMs": [
+              0.919677734375
+            ],
+            "workerWrites": [
+              {
+                "writes": 100000,
+                "callbacks": 100000,
+                "backpressure": 0,
+                "first": 1.404296875,
+                "last": 1043.509521484375,
+                "callbackLast": 3004.94970703125
+              }
+            ],
+            "lastClient": {
+              "worker": 0,
+              "writeMs": 868.004150390625,
+              "callbackMs": 2987.922119140625,
+              "parsedMs": 5742.304931640625
+            }
+          },
+          {
+            "total": {
+              "received": 100000,
+              "p50": 4737.192626953125,
+              "p95": 11732.219482421875,
+              "last": 12899.241455078125
+            },
+            "byWorker": [
+              {
+                "received": 100000,
+                "p50": 4737.192626953125,
+                "p95": 11732.219482421875,
+                "last": 12899.241455078125
+              }
+            ],
+            "publishAckMs": 0.851318359375,
+            "workerRedisReceiveMs": [
+              0.802978515625
+            ],
+            "workerWrites": [
+              {
+                "writes": 100000,
+                "callbacks": 100000,
+                "backpressure": 0,
+                "first": 0.90771484375,
+                "last": 892.889404296875,
+                "callbackLast": 11863.348388671875
+              }
+            ],
+            "lastClient": {
+              "worker": 0,
+              "writeMs": 596.4970703125,
+              "callbackMs": 11829.908447265625,
+              "parsedMs": 12899.241455078125
+            }
+          },
+          {
+            "total": {
+              "received": 100000,
+              "p50": 9412.455078125,
+              "p95": 13237.14208984375,
+              "last": 29446.879150390625
+            },
+            "byWorker": [
+              {
+                "received": 100000,
+                "p50": 9412.455078125,
+                "p95": 13237.14208984375,
+                "last": 29446.879150390625
+              }
+            ],
+            "publishAckMs": 0.53271484375,
+            "workerRedisReceiveMs": [
+              0.58984375
+            ],
+            "workerWrites": [
+              {
+                "writes": 100000,
+                "callbacks": 100000,
+                "backpressure": 0,
+                "first": 0.670166015625,
+                "last": 1113.782958984375,
+                "callbackLast": 13316.24951171875
+              }
+            ],
+            "lastClient": {
+              "worker": 0,
+              "writeMs": 112.803955078125,
+              "callbackMs": 13279.61279296875,
+              "parsedMs": 29446.879150390625
+            }
+          }
+        ],
+        "shards": [
+          {
+            "connected": 25000,
+            "elapsedMs": 7886.150146484375,
+            "failures": [],
+            "rss": 519618560
+          },
+          {
+            "connected": 25000,
+            "elapsedMs": 7872.978759765625,
+            "failures": [],
+            "rss": 514031616
+          },
+          {
+            "connected": 25000,
+            "elapsedMs": 7891.638916015625,
+            "failures": [],
+            "rss": 498204672
+          },
+          {
+            "connected": 25000,
+            "elapsedMs": 7881.852294921875,
+            "failures": [],
+            "rss": 514555904
+          }
+        ],
+        "kernelFiles": {
+          "allocated": 213129,
+          "systemLimit": 245760,
+          "processLimit": 122880
+        }
+      }
+    ]
+  },
+  {
+    "node": "v26.7.0",
+    "arch": "arm64",
+    "workerCount": 2,
+    "topology": "sse-workers",
+    "workerStartupMs": [
+      692.897216796875,
+      693.80078125
+    ],
+    "fileCountsAtStart": {
+      "allocated": 12841,
+      "systemLimit": 245760,
+      "processLimit": 122880
+    },
+    "stages": [
+      {
+        "target": 10000,
+        "open": 10000,
+        "rampMs": 491.548095703125,
+        "serverConnected": [
+          5000,
+          5000
+        ],
+        "errors": [],
+        "idle": [
+          [
+            {
+              "rss": 326729728,
+              "connected": 5000
+            },
+            {
+              "rss": 333611008,
+              "connected": 5000
+            }
+          ],
+          [
+            {
+              "rss": 326729728,
+              "connected": 5000
+            },
+            {
+              "rss": 333611008,
+              "connected": 5000
+            }
+          ],
+          [
+            {
+              "rss": 326729728,
+              "connected": 5000
+            },
+            {
+              "rss": 333611008,
+              "connected": 5000
+            }
+          ],
+          [
+            {
+              "rss": 326729728,
+              "connected": 5000
+            },
+            {
+              "rss": 333611008,
+              "connected": 5000
+            }
+          ],
+          [
+            {
+              "rss": 326729728,
+              "connected": 5000
+            },
+            {
+              "rss": 333611008,
+              "connected": 5000
+            }
+          ]
+        ],
+        "bursts": [
+          {
+            "total": {
+              "received": 10000,
+              "p50": 110.31689453125,
+              "p95": 140.67333984375,
+              "last": 143.259033203125
+            },
+            "byWorker": [
+              {
+                "received": 5000,
+                "p50": 128.80712890625,
+                "p95": 141.88037109375,
+                "last": 143.259033203125
+              },
+              {
+                "received": 5000,
+                "p50": 103.023193359375,
+                "p95": 124.09521484375,
+                "last": 127.631103515625
+              }
+            ],
+            "publishAckMs": 0.9521484375,
+            "workerRedisReceiveMs": [
+              1.56494140625,
+              1.563720703125
+            ],
+            "workerWrites": [
+              {
+                "writes": 5000,
+                "callbacks": 5000,
+                "backpressure": 0,
+                "first": 2.3759765625,
+                "last": 71.3134765625,
+                "callbackLast": 143.4072265625
+              },
+              {
+                "writes": 5000,
+                "callbacks": 5000,
+                "backpressure": 0,
+                "first": 2.451171875,
+                "last": 48.05615234375,
+                "callbackLast": 124.26904296875
+              }
+            ],
+            "lastClient": {
+              "worker": 0,
+              "writeMs": 71.3134765625,
+              "callbackMs": 143.4072265625,
+              "parsedMs": 143.259033203125
+            }
+          }
+        ],
+        "shards": [
+          {
+            "connected": 2500,
+            "elapsedMs": 479.025390625,
+            "discoveryMs": 19.75341796875,
+            "failures": [],
+            "rss": 146423808
+          },
+          {
+            "connected": 2500,
+            "elapsedMs": 482.925048828125,
+            "discoveryMs": 20.489501953125,
+            "failures": [],
+            "rss": 149094400
+          },
+          {
+            "connected": 2500,
+            "elapsedMs": 462.556396484375,
+            "discoveryMs": 20.322509765625,
+            "failures": [],
+            "rss": 153911296
+          },
+          {
+            "connected": 2500,
+            "elapsedMs": 491.051025390625,
+            "discoveryMs": 20.612060546875,
+            "failures": [],
+            "rss": 151896064
+          }
+        ],
+        "kernelFiles": {
+          "allocated": 32959,
+          "systemLimit": 245760,
+          "processLimit": 122880
+        }
+      },
+      {
+        "target": 100000,
+        "open": 100000,
+        "rampMs": 6587.2666015625,
+        "serverConnected": [
+          50000,
+          50000
+        ],
+        "errors": [],
+        "idle": [
+          [
+            {
+              "rss": 1412153344,
+              "connected": 50000,
+              "received": {
+                "sequence": 14,
+                "time": 1797270085249.527
+              },
+              "timing": {
+                "writes": 5000,
+                "callbacks": 5000,
+                "backpressure": 0,
+                "firstWrite": 1797270085250.3381,
+                "lastWrite": 1797270085319.2756,
+                "lastCallback": 1797270085391.3694
+              }
+            },
+            {
+              "rss": 1468203008,
+              "connected": 50000,
+              "received": {
+                "sequence": 14,
+                "time": 1797270085249.526
+              },
+              "timing": {
+                "writes": 5000,
+                "callbacks": 5000,
+                "backpressure": 0,
+                "firstWrite": 1797270085250.4133,
+                "lastWrite": 1797270085296.0183,
+                "lastCallback": 1797270085372.2312
+              }
+            }
+          ],
+          [
+            {
+              "rss": 1416019968,
+              "connected": 50000,
+              "received": {
+                "sequence": 14,
+                "time": 1797270085249.527
+              },
+              "timing": {
+                "writes": 5000,
+                "callbacks": 5000,
+                "backpressure": 0,
+                "firstWrite": 1797270085250.3381,
+                "lastWrite": 1797270085319.2756,
+                "lastCallback": 1797270085391.3694
+              }
+            },
+            {
+              "rss": 1475723264,
+              "connected": 50000,
+              "received": {
+                "sequence": 14,
+                "time": 1797270085249.526
+              },
+              "timing": {
+                "writes": 5000,
+                "callbacks": 5000,
+                "backpressure": 0,
+                "firstWrite": 1797270085250.4133,
+                "lastWrite": 1797270085296.0183,
+                "lastCallback": 1797270085372.2312
+              }
+            }
+          ],
+          [
+            {
+              "rss": 1419034624,
+              "connected": 50000,
+              "received": {
+                "sequence": 14,
+                "time": 1797270085249.527
+              },
+              "timing": {
+                "writes": 5000,
+                "callbacks": 5000,
+                "backpressure": 0,
+                "firstWrite": 1797270085250.3381,
+                "lastWrite": 1797270085319.2756,
+                "lastCallback": 1797270085391.3694
+              }
+            },
+            {
+              "rss": 1482539008,
+              "connected": 50000,
+              "received": {
+                "sequence": 14,
+                "time": 1797270085249.526
+              },
+              "timing": {
+                "writes": 5000,
+                "callbacks": 5000,
+                "backpressure": 0,
+                "firstWrite": 1797270085250.4133,
+                "lastWrite": 1797270085296.0183,
+                "lastCallback": 1797270085372.2312
+              }
+            }
+          ],
+          [
+            {
+              "rss": 1419493376,
+              "connected": 50000,
+              "received": {
+                "sequence": 14,
+                "time": 1797270085249.527
+              },
+              "timing": {
+                "writes": 5000,
+                "callbacks": 5000,
+                "backpressure": 0,
+                "firstWrite": 1797270085250.3381,
+                "lastWrite": 1797270085319.2756,
+                "lastCallback": 1797270085391.3694
+              }
+            },
+            {
+              "rss": 1487175680,
+              "connected": 50000,
+              "received": {
+                "sequence": 14,
+                "time": 1797270085249.526
+              },
+              "timing": {
+                "writes": 5000,
+                "callbacks": 5000,
+                "backpressure": 0,
+                "firstWrite": 1797270085250.4133,
+                "lastWrite": 1797270085296.0183,
+                "lastCallback": 1797270085372.2312
+              }
+            }
+          ],
+          [
+            {
+              "rss": 1421262848,
+              "connected": 50000,
+              "received": {
+                "sequence": 14,
+                "time": 1797270085249.527
+              },
+              "timing": {
+                "writes": 5000,
+                "callbacks": 5000,
+                "backpressure": 0,
+                "firstWrite": 1797270085250.3381,
+                "lastWrite": 1797270085319.2756,
+                "lastCallback": 1797270085391.3694
+              }
+            },
+            {
+              "rss": 1491746816,
+              "connected": 50000,
+              "received": {
+                "sequence": 14,
+                "time": 1797270085249.526
+              },
+              "timing": {
+                "writes": 5000,
+                "callbacks": 5000,
+                "backpressure": 0,
+                "firstWrite": 1797270085250.4133,
+                "lastWrite": 1797270085296.0183,
+                "lastCallback": 1797270085372.2312
+              }
+            }
+          ]
+        ],
+        "bursts": [
+          {
+            "total": {
+              "received": 100000,
+              "p50": 1494.382080078125,
+              "p95": 3554.67626953125,
+              "last": 6493.707275390625
+            },
+            "byWorker": [
+              {
+                "received": 50000,
+                "p50": 1431.3095703125,
+                "p95": 3076.9306640625,
+                "last": 6440.99755859375
+              },
+              {
+                "received": 50000,
+                "p50": 1545.869873046875,
+                "p95": 4504.890380859375,
+                "last": 6493.707275390625
+              }
+            ],
+            "publishAckMs": 1.181884765625,
+            "workerRedisReceiveMs": [
+              1.38818359375,
+              1.358642578125
+            ],
+            "workerWrites": [
+              {
+                "writes": 50000,
+                "callbacks": 50000,
+                "backpressure": 0,
+                "first": 1.713134765625,
+                "last": 412.145751953125,
+                "callbackLast": 1238.621337890625
+              },
+              {
+                "writes": 50000,
+                "callbacks": 50000,
+                "backpressure": 0,
+                "first": 1.71337890625,
+                "last": 383.041015625,
+                "callbackLast": 1184.2685546875
+              }
+            ],
+            "lastClient": {
+              "worker": 1,
+              "writeMs": 189.496337890625,
+              "callbackMs": 1174.18115234375,
+              "parsedMs": 6493.707275390625
+            }
+          },
+          {
+            "total": {
+              "received": 100000,
+              "p50": 1498.7236328125,
+              "p95": 7946.6591796875,
+              "last": 13380.742431640625
+            },
+            "byWorker": [
+              {
+                "received": 50000,
+                "p50": 1585.021240234375,
+                "p95": 7993.563720703125,
+                "last": 13380.742431640625
+              },
+              {
+                "received": 50000,
+                "p50": 1367.25341796875,
+                "p95": 7800.09912109375,
+                "last": 13379.61181640625
+              }
+            ],
+            "publishAckMs": 0.55224609375,
+            "workerRedisReceiveMs": [
+              0.764404296875,
+              0.826416015625
+            ],
+            "workerWrites": [
+              {
+                "writes": 50000,
+                "callbacks": 50000,
+                "backpressure": 0,
+                "first": 1.085205078125,
+                "last": 225.706298828125,
+                "callbackLast": 979.234375
+              },
+              {
+                "writes": 50000,
+                "callbacks": 50000,
+                "backpressure": 0,
+                "first": 1.064208984375,
+                "last": 231.83349609375,
+                "callbackLast": 989.4072265625
+              }
+            ],
+            "lastClient": {
+              "worker": 0,
+              "writeMs": 117.579345703125,
+              "callbackMs": 971.8740234375,
+              "parsedMs": 13380.742431640625
+            }
+          },
+          {
+            "total": {
+              "received": 100000,
+              "p50": 2989.93212890625,
+              "p95": 14256.14453125,
+              "last": 19673.447509765625
+            },
+            "byWorker": [
+              {
+                "received": 50000,
+                "p50": 3102.480712890625,
+                "p95": 13723.977294921875,
+                "last": 19673.447509765625
+              },
+              {
+                "received": 50000,
+                "p50": 2907.127197265625,
+                "p95": 14592.822998046875,
+                "last": 19645.20361328125
+              }
+            ],
+            "publishAckMs": 0.852294921875,
+            "workerRedisReceiveMs": [
+              1.1142578125,
+              1.218017578125
+            ],
+            "workerWrites": [
+              {
+                "writes": 50000,
+                "callbacks": 50000,
+                "backpressure": 0,
+                "first": 1.16552734375,
+                "last": 733.6865234375,
+                "callbackLast": 2267.151611328125
+              },
+              {
+                "writes": 50000,
+                "callbacks": 50000,
+                "backpressure": 0,
+                "first": 1.465576171875,
+                "last": 729.904052734375,
+                "callbackLast": 2267.23193359375
+              }
+            ],
+            "lastClient": {
+              "worker": 0,
+              "writeMs": 39.311767578125,
+              "callbackMs": 2248.522216796875,
+              "parsedMs": 19673.447509765625
+            }
+          }
+        ],
+        "shards": [
+          {
+            "connected": 25000,
+            "elapsedMs": 6389.585205078125,
+            "discoveryMs": 19.75341796875,
+            "failures": [],
+            "rss": 537411584
+          },
+          {
+            "connected": 25000,
+            "elapsedMs": 6533.5732421875,
+            "discoveryMs": 20.489501953125,
+            "failures": [],
+            "rss": 546914304
+          },
+          {
+            "connected": 25000,
+            "elapsedMs": 6391.697021484375,
+            "discoveryMs": 20.322509765625,
+            "failures": [],
+            "rss": 553336832
+          },
+          {
+            "connected": 25000,
+            "elapsedMs": 6587.0341796875,
+            "discoveryMs": 20.612060546875,
+            "failures": [],
+            "rss": 546799616
+          }
+        ],
+        "kernelFiles": {
+          "allocated": 212919,
+          "systemLimit": 245760,
+          "processLimit": 122880
+        }
+      }
+    ]
+  }
+]

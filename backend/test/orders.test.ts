@@ -10,7 +10,7 @@ import { NestFactory } from "@nestjs/core";
 import OpenAI from "openai";
 import { SqliteTestStore as Store } from "./support/sqlite-test-store";
 import { ORDERS_USE_CASES } from "../src/orders/application/orders.service";
-import { INVENTORY_USE_CASES } from "../src/inventory/application/inventory-use-cases";
+import { INVENTORY_USE_CASES } from "../src/inventory/supplier-inventory/application/inventory-use-cases";
 import { OpenAiAnalysisModel } from "../src/analysis/order-analysis/integrations/openai-analysis-model";
 import { AnalysisService } from "../src/analysis/order-analysis/application/analysis.service";
 import { MembersService } from "../src/members/application/members.service";

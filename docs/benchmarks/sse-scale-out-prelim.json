@@ -1,0 +1,1782 @@
+{
+  "kind": "onyu-sse-scale-out",
+  "mode": "prelim",
+  "startedAt": "2026-12-15T05:10:09.367Z",
+  "config": {
+    "targets": [
+      80000,
+      90000,
+      100000
+    ],
+    "settleMs": 30000,
+    "measureMs": 60000,
+    "rampRatePerSec": 1000,
+    "orderRatePerSec": 0,
+    "offers": 200,
+    "stockPerOffer": 400,
+    "mockTossMs": 300,
+    "loadGenerators": 4,
+    "sseOffer": "sse-scaleout-20261215-sse-offer",
+    "channel": "onyu:benchmark:sse-scale-out:dc05765c-636f-4cf3-964f-9a11bdf14aa4",
+    "heapMiB": {
+      "main": 6656,
+      "worker": 3328,
+      "loadShard": 2048,
+      "order": 512
+    },
+    "pgPoolPerServer": 30,
+    "note": "DB/Redis from project backend/.env via --env-file; experiment member/offers are identifiable; Toss fetch is mocked in-process, no real Toss call."
+  },
+  "environment": {
+    "node": "v24.22.3",
+    "arch": "arm64",
+    "platform": "linux",
+    "cgroup": {
+      "memoryMax": "15032385536",
+      "memoryCurrent": "37011456",
+      "cpuMax": "max 100000",
+      "nofileSoft": "Max open files            524288               524288               files"
+    },
+    "cpuCount": 10,
+    "totalMemBytes": 16818991104
+  },
+  "stages": [],
+  "events": [
+    {
+      "event": "main-ready",
+      "at": 1797311412694.786,
+      "startupMs": 979.742919921875,
+      "redisReadyAt": 1797311412694.168
+    },
+    {
+      "event": "benchmark-member-login",
+      "at": 1797311412848.0398
+    }
+  ],
+  "seed": {
+    "memberId": "5f4c771e-78e2-4b2c-a708-350f2e1c5fdb",
+    "memberEmail": "sse-scaleout-20261215@example.test",
+    "sseOffer": "sse-scaleout-20261215-sse-offer",
+    "offerIds": [
+      "sse-scaleout-20261215-offer-000",
+      "sse-scaleout-20261215-offer-001",
+      "sse-scaleout-20261215-offer-002",
+      "sse-scaleout-20261215-offer-003",
+      "sse-scaleout-20261215-offer-004",
+      "sse-scaleout-20261215-offer-005",
+      "sse-scaleout-20261215-offer-006",
+      "sse-scaleout-20261215-offer-007",
+      "sse-scaleout-20261215-offer-008",
+      "sse-scaleout-20261215-offer-009",
+      "sse-scaleout-20261215-offer-010",
+      "sse-scaleout-20261215-offer-011",
+      "sse-scaleout-20261215-offer-012",
+      "sse-scaleout-20261215-offer-013",
+      "sse-scaleout-20261215-offer-014",
+      "sse-scaleout-20261215-offer-015",
+      "sse-scaleout-20261215-offer-016",
+      "sse-scaleout-20261215-offer-017",
+      "sse-scaleout-20261215-offer-018",
+      "sse-scaleout-20261215-offer-019",
+      "sse-scaleout-20261215-offer-020",
+      "sse-scaleout-20261215-offer-021",
+      "sse-scaleout-20261215-offer-022",
+      "sse-scaleout-20261215-offer-023",
+      "sse-scaleout-20261215-offer-024",
+      "sse-scaleout-20261215-offer-025",
+      "sse-scaleout-20261215-offer-026",
+      "sse-scaleout-20261215-offer-027",
+      "sse-scaleout-20261215-offer-028",
+      "sse-scaleout-20261215-offer-029",
+      "sse-scaleout-20261215-offer-030",
+      "sse-scaleout-20261215-offer-031",
+      "sse-scaleout-20261215-offer-032",
+      "sse-scaleout-20261215-offer-033",
+      "sse-scaleout-20261215-offer-034",
+      "sse-scaleout-20261215-offer-035",
+      "sse-scaleout-20261215-offer-036",
+      "sse-scaleout-20261215-offer-037",
+      "sse-scaleout-20261215-offer-038",
+      "sse-scaleout-20261215-offer-039",
+      "sse-scaleout-20261215-offer-040",
+      "sse-scaleout-20261215-offer-041",
+      "sse-scaleout-20261215-offer-042",
+      "sse-scaleout-20261215-offer-043",
+      "sse-scaleout-20261215-offer-044",
+      "sse-scaleout-20261215-offer-045",
+      "sse-scaleout-20261215-offer-046",
+      "sse-scaleout-20261215-offer-047",
+      "sse-scaleout-20261215-offer-048",
+      "sse-scaleout-20261215-offer-049",
+      "sse-scaleout-20261215-offer-050",
+      "sse-scaleout-20261215-offer-051",
+      "sse-scaleout-20261215-offer-052",
+      "sse-scaleout-20261215-offer-053",
+      "sse-scaleout-20261215-offer-054",
+      "sse-scaleout-20261215-offer-055",
+      "sse-scaleout-20261215-offer-056",
+      "sse-scaleout-20261215-offer-057",
+      "sse-scaleout-20261215-offer-058",
+      "sse-scaleout-20261215-offer-059",
+      "sse-scaleout-20261215-offer-060",
+      "sse-scaleout-20261215-offer-061",
+      "sse-scaleout-20261215-offer-062",
+      "sse-scaleout-20261215-offer-063",
+      "sse-scaleout-20261215-offer-064",
+      "sse-scaleout-20261215-offer-065",
+      "sse-scaleout-20261215-offer-066",
+      "sse-scaleout-20261215-offer-067",
+      "sse-scaleout-20261215-offer-068",
+      "sse-scaleout-20261215-offer-069",
+      "sse-scaleout-20261215-offer-070",
+      "sse-scaleout-20261215-offer-071",
+      "sse-scaleout-20261215-offer-072",
+      "sse-scaleout-20261215-offer-073",
+      "sse-scaleout-20261215-offer-074",
+      "sse-scaleout-20261215-offer-075",
+      "sse-scaleout-20261215-offer-076",
+      "sse-scaleout-20261215-offer-077",
+      "sse-scaleout-20261215-offer-078",
+      "sse-scaleout-20261215-offer-079",
+      "sse-scaleout-20261215-offer-080",
+      "sse-scaleout-20261215-offer-081",
+      "sse-scaleout-20261215-offer-082",
+      "sse-scaleout-20261215-offer-083",
+      "sse-scaleout-20261215-offer-084",
+      "sse-scaleout-20261215-offer-085",
+      "sse-scaleout-20261215-offer-086",
+      "sse-scaleout-20261215-offer-087",
+      "sse-scaleout-20261215-offer-088",
+      "sse-scaleout-20261215-offer-089",
+      "sse-scaleout-20261215-offer-090",
+      "sse-scaleout-20261215-offer-091",
+      "sse-scaleout-20261215-offer-092",
+      "sse-scaleout-20261215-offer-093",
+      "sse-scaleout-20261215-offer-094",
+      "sse-scaleout-20261215-offer-095",
+      "sse-scaleout-20261215-offer-096",
+      "sse-scaleout-20261215-offer-097",
+      "sse-scaleout-20261215-offer-098",
+      "sse-scaleout-20261215-offer-099",
+      "sse-scaleout-20261215-offer-100",
+      "sse-scaleout-20261215-offer-101",
+      "sse-scaleout-20261215-offer-102",
+      "sse-scaleout-20261215-offer-103",
+      "sse-scaleout-20261215-offer-104",
+      "sse-scaleout-20261215-offer-105",
+      "sse-scaleout-20261215-offer-106",
+      "sse-scaleout-20261215-offer-107",
+      "sse-scaleout-20261215-offer-108",
+      "sse-scaleout-20261215-offer-109",
+      "sse-scaleout-20261215-offer-110",
+      "sse-scaleout-20261215-offer-111",
+      "sse-scaleout-20261215-offer-112",
+      "sse-scaleout-20261215-offer-113",
+      "sse-scaleout-20261215-offer-114",
+      "sse-scaleout-20261215-offer-115",
+      "sse-scaleout-20261215-offer-116",
+      "sse-scaleout-20261215-offer-117",
+      "sse-scaleout-20261215-offer-118",
+      "sse-scaleout-20261215-offer-119",
+      "sse-scaleout-20261215-offer-120",
+      "sse-scaleout-20261215-offer-121",
+      "sse-scaleout-20261215-offer-122",
+      "sse-scaleout-20261215-offer-123",
+      "sse-scaleout-20261215-offer-124",
+      "sse-scaleout-20261215-offer-125",
+      "sse-scaleout-20261215-offer-126",
+      "sse-scaleout-20261215-offer-127",
+      "sse-scaleout-20261215-offer-128",
+      "sse-scaleout-20261215-offer-129",
+      "sse-scaleout-20261215-offer-130",
+      "sse-scaleout-20261215-offer-131",
+      "sse-scaleout-20261215-offer-132",
+      "sse-scaleout-20261215-offer-133",
+      "sse-scaleout-20261215-offer-134",
+      "sse-scaleout-20261215-offer-135",
+      "sse-scaleout-20261215-offer-136",
+      "sse-scaleout-20261215-offer-137",
+      "sse-scaleout-20261215-offer-138",
+      "sse-scaleout-20261215-offer-139",
+      "sse-scaleout-20261215-offer-140",
+      "sse-scaleout-20261215-offer-141",
+      "sse-scaleout-20261215-offer-142",
+      "sse-scaleout-20261215-offer-143",
+      "sse-scaleout-20261215-offer-144",
+      "sse-scaleout-20261215-offer-145",
+      "sse-scaleout-20261215-offer-146",
+      "sse-scaleout-20261215-offer-147",
+      "sse-scaleout-20261215-offer-148",
+      "sse-scaleout-20261215-offer-149",
+      "sse-scaleout-20261215-offer-150",
+      "sse-scaleout-20261215-offer-151",
+      "sse-scaleout-20261215-offer-152",
+      "sse-scaleout-20261215-offer-153",
+      "sse-scaleout-20261215-offer-154",
+      "sse-scaleout-20261215-offer-155",
+      "sse-scaleout-20261215-offer-156",
+      "sse-scaleout-20261215-offer-157",
+      "sse-scaleout-20261215-offer-158",
+      "sse-scaleout-20261215-offer-159",
+      "sse-scaleout-20261215-offer-160",
+      "sse-scaleout-20261215-offer-161",
+      "sse-scaleout-20261215-offer-162",
+      "sse-scaleout-20261215-offer-163",
+      "sse-scaleout-20261215-offer-164",
+      "sse-scaleout-20261215-offer-165",
+      "sse-scaleout-20261215-offer-166",
+      "sse-scaleout-20261215-offer-167",
+      "sse-scaleout-20261215-offer-168",
+      "sse-scaleout-20261215-offer-169",
+      "sse-scaleout-20261215-offer-170",
+      "sse-scaleout-20261215-offer-171",
+      "sse-scaleout-20261215-offer-172",
+      "sse-scaleout-20261215-offer-173",
+      "sse-scaleout-20261215-offer-174",
+      "sse-scaleout-20261215-offer-175",
+      "sse-scaleout-20261215-offer-176",
+      "sse-scaleout-20261215-offer-177",
+      "sse-scaleout-20261215-offer-178",
+      "sse-scaleout-20261215-offer-179",
+      "sse-scaleout-20261215-offer-180",
+      "sse-scaleout-20261215-offer-181",
+      "sse-scaleout-20261215-offer-182",
+      "sse-scaleout-20261215-offer-183",
+      "sse-scaleout-20261215-offer-184",
+      "sse-scaleout-20261215-offer-185",
+      "sse-scaleout-20261215-offer-186",
+      "sse-scaleout-20261215-offer-187",
+      "sse-scaleout-20261215-offer-188",
+      "sse-scaleout-20261215-offer-189",
+      "sse-scaleout-20261215-offer-190",
+      "sse-scaleout-20261215-offer-191",
+      "sse-scaleout-20261215-offer-192",
+      "sse-scaleout-20261215-offer-193",
+      "sse-scaleout-20261215-offer-194",
+      "sse-scaleout-20261215-offer-195",
+      "sse-scaleout-20261215-offer-196",
+      "sse-scaleout-20261215-offer-197",
+      "sse-scaleout-20261215-offer-198",
+      "sse-scaleout-20261215-offer-199"
+    ],
+    "unitPriceKrw": 1000,
+    "stockPerOfferTarget": 400,
+    "insertedUnits": 22681,
+    "min_stock": 400,
+    "max_stock": 400,
+    "units": 80000,
+    "reserved": 6
+  },
+  "dbBefore": {
+    "orders": 2806,
+    "accepted_orders": 2806,
+    "payments": 2812,
+    "paid_payments": 2806,
+    "pending_payments": 6,
+    "refunded_payments": 0,
+    "min_stock": 400,
+    "max_stock": 400,
+    "stock_units": 80000,
+    "reserved_units": 6
+  },
+  "prelim": {
+    "rates": [
+      10,
+      20,
+      30,
+      40,
+      50,
+      60
+    ],
+    "warmupMs": 5000,
+    "measureMs": 20000,
+    "runs": [
+      {
+        "ratePerSec": 10,
+        "startAt": 1797311413445.4158,
+        "measureFrom": 1797311418445.4158,
+        "measureTo": 1797311438445.4158,
+        "scheduled": 200,
+        "started": 200,
+        "notStarted": 0,
+        "accepted": 200,
+        "failures": 0,
+        "totalMs": {
+          "count": 200,
+          "p50": 419.326904296875,
+          "p95": 519.388916015625,
+          "p99": 989.623046875,
+          "max": 1079.634521484375,
+          "mean": 445.4562072753906
+        },
+        "prepareMs": {
+          "count": 200,
+          "p50": 54.461669921875,
+          "p95": 103.242919921875,
+          "p99": 488.48193359375,
+          "max": 688.682861328125,
+          "mean": 69.21550415039063
+        },
+        "confirmMs": {
+          "count": 200,
+          "p50": 361.00732421875,
+          "p95": 401.957275390625,
+          "p99": 844.187744140625,
+          "max": 1012.935302734375,
+          "mean": 376.2394909667969
+        },
+        "startLagMs": {
+          "count": 200,
+          "p50": 0.5009765625,
+          "p95": 2.357421875,
+          "p99": 2.90576171875,
+          "max": 3.103759765625,
+          "mean": 0.63310546875
+        },
+        "firstHalfStartLagP95Ms": 2.653564453125,
+        "secondHalfStartLagP95Ms": 2.2470703125,
+        "mockApprovalMs": {
+          "count": 199,
+          "p50": 301.17919921875,
+          "p95": 303.265380859375,
+          "p99": 306.6494140625,
+          "max": 320.122314453125,
+          "mean": 301.4197292615421
+        },
+        "drainMs": 418.08642578125,
+        "errors": [],
+        "resources": {
+          "label": "prelim-10",
+          "at": 1797311438881.0593,
+          "cgroupMemoryCurrent": "426827776",
+          "main": {
+            "role": "main",
+            "at": 1797311438881.7092,
+            "sseCurrent": 0,
+            "sseAccepted": 0,
+            "sseClosed": 0,
+            "redirects": 0,
+            "redirectFailures": 0,
+            "assignEnabled": false,
+            "orderRequests": 502,
+            "rssBytes": 285958144,
+            "heapUsedBytes": 58196504,
+            "heapTotalBytes": 196882432,
+            "externalBytes": 4735329,
+            "cpuPercentSinceLastSample": 19.209105555624,
+            "eventLoopDelayMs": {
+              "mean": 21.216563034035655,
+              "p95": 23.298047,
+              "max": 38.109183
+            },
+            "mockCount": 251
+          },
+          "loadShards": [
+            {
+              "shard": 0,
+              "at": 1797311438882.8975,
+              "open": 0,
+              "totalClients": 0,
+              "byRole": {
+                "main": 0,
+                "worker": 0
+              },
+              "byKind": {},
+              "initialOnMain": 0,
+              "reconnects": 0,
+              "reconnectsScheduled": 0,
+              "closes": 0,
+              "failures": 0,
+              "rssBytes": 52228096,
+              "heapUsedBytes": 5607520,
+              "cpuPercentSinceLastSample": 0.2598192483919621,
+              "eventLoopDelayMs": {
+                "mean": 21.71543161904762,
+                "p95": 24.363007,
+                "max": 33.554431
+              }
+            },
+            {
+              "shard": 1,
+              "at": 1797311438884.4944,
+              "open": 0,
+              "totalClients": 0,
+              "byRole": {
+                "main": 0,
+                "worker": 0
+              },
+              "byKind": {},
+              "initialOnMain": 0,
+              "reconnects": 0,
+              "reconnectsScheduled": 0,
+              "closes": 0,
+              "failures": 0,
+              "rssBytes": 52445184,
+              "heapUsedBytes": 5618104,
+              "cpuPercentSinceLastSample": 0.26125930715638646,
+              "eventLoopDelayMs": {
+                "mean": 21.810206092359362,
+                "p95": 24.461311,
+                "max": 36.601855
+              }
+            },
+            {
+              "shard": 2,
+              "at": 1797311438884.4846,
+              "open": 0,
+              "totalClients": 0,
+              "byRole": {
+                "main": 0,
+                "worker": 0
+              },
+              "byKind": {},
+              "initialOnMain": 0,
+              "reconnects": 0,
+              "reconnectsScheduled": 0,
+              "closes": 0,
+              "failures": 0,
+              "rssBytes": 51953664,
+              "heapUsedBytes": 5618720,
+              "cpuPercentSinceLastSample": 0.25793637288422144,
+              "eventLoopDelayMs": {
+                "mean": 21.69221068671679,
+                "p95": 24.264703,
+                "max": 35.651583
+              }
+            },
+            {
+              "shard": 3,
+              "at": 1797311438884.4814,
+              "open": 0,
+              "totalClients": 0,
+              "byRole": {
+                "main": 0,
+                "worker": 0
+              },
+              "byKind": {},
+              "initialOnMain": 0,
+              "reconnects": 0,
+              "reconnectsScheduled": 0,
+              "closes": 0,
+              "failures": 0,
+              "rssBytes": 52174848,
+              "heapUsedBytes": 5617416,
+              "cpuPercentSinceLastSample": 0.25206230653492717,
+              "eventLoopDelayMs": {
+                "mean": 21.836837925925927,
+                "p95": 24.444927,
+                "max": 31.096831
+              }
+            }
+          ]
+        }
+      },
+      {
+        "ratePerSec": 20,
+        "startAt": 1797311441390.555,
+        "measureFrom": 1797311446390.555,
+        "measureTo": 1797311466390.555,
+        "scheduled": 400,
+        "started": 400,
+        "notStarted": 0,
+        "accepted": 400,
+        "failures": 0,
+        "totalMs": {
+          "count": 400,
+          "p50": 458.37548828125,
+          "p95": 638.380615234375,
+          "p99": 784.663818359375,
+          "max": 800.468505859375,
+          "mean": 477.0135186767578
+        },
+        "prepareMs": {
+          "count": 400,
+          "p50": 69.541748046875,
+          "p95": 197.917724609375,
+          "p99": 362.1982421875,
+          "max": 437.755859375,
+          "mean": 86.99360717773438
+        },
+        "confirmMs": {
+          "count": 400,
+          "p50": 381.3740234375,
+          "p95": 432.34716796875,
+          "p99": 591.255859375,
+          "max": 736.6630859375,
+          "mean": 390.0152252197266
+        },
+        "startLagMs": {
+          "count": 400,
+          "p50": 0.6337890625,
+          "p95": 2.45947265625,
+          "p99": 3.33154296875,
+          "max": 4.3486328125,
+          "mean": 0.6682269287109375
+        },
+        "firstHalfStartLagP95Ms": 2.1513671875,
+        "secondHalfStartLagP95Ms": 2.72265625,
+        "mockApprovalMs": {
+          "count": 401,
+          "p50": 300.936767578125,
+          "p95": 303.138916015625,
+          "p99": 304.221923828125,
+          "max": 313.880859375,
+          "mean": 301.1805940471088
+        },
+        "drainMs": 399.720458984375,
+        "errors": [],
+        "resources": {
+          "label": "prelim-20",
+          "at": 1797311466812.92,
+          "cgroupMemoryCurrent": "395661312",
+          "main": {
+            "role": "main",
+            "at": 1797311466813.5605,
+            "sseCurrent": 0,
+            "sseAccepted": 0,
+            "sseClosed": 0,
+            "redirects": 0,
+            "redirectFailures": 0,
+            "assignEnabled": false,
+            "orderRequests": 1504,
+            "rssBytes": 289058816,
+            "heapUsedBytes": 73136392,
+            "heapTotalBytes": 199503872,
+            "externalBytes": 5194660,
+            "cpuPercentSinceLastSample": 26.75086199921417,
+            "eventLoopDelayMs": {
+              "mean": 21.085954320241694,
+              "p95": 23.429119,
+              "max": 36.470783
+            },
+            "mockCount": 752
+          },
+          "loadShards": [
+            {
+              "shard": 0,
+              "at": 1797311466814.5596,
+              "open": 0,
+              "totalClients": 0,
+              "byRole": {
+                "main": 0,
+                "worker": 0
+              },
+              "byKind": {},
+              "initialOnMain": 0,
+              "reconnects": 0,
+              "reconnectsScheduled": 0,
+              "closes": 0,
+              "failures": 0,
+              "rssBytes": 53563392,
+              "heapUsedBytes": 5504576,
+              "cpuPercentSinceLastSample": 0.3263142724664711,
+              "eventLoopDelayMs": {
+                "mean": 21.68116472049689,
+                "p95": 24.264703,
+                "max": 34.471935
+              }
+            },
+            {
+              "shard": 1,
+              "at": 1797311466815.7532,
+              "open": 0,
+              "totalClients": 0,
+              "byRole": {
+                "main": 0,
+                "worker": 0
+              },
+              "byKind": {},
+              "initialOnMain": 0,
+              "reconnects": 0,
+              "reconnectsScheduled": 0,
+              "closes": 0,
+              "failures": 0,
+              "rssBytes": 53493760,
+              "heapUsedBytes": 5515040,
+              "cpuPercentSinceLastSample": 0.31543512115000244,
+              "eventLoopDelayMs": {
+                "mean": 21.56071773899614,
+                "p95": 24.215551,
+                "max": 25.591807
+              }
+            },
+            {
+              "shard": 2,
+              "at": 1797311466815.7437,
+              "open": 0,
+              "totalClients": 0,
+              "byRole": {
+                "main": 0,
+                "worker": 0
+              },
+              "byKind": {},
+              "initialOnMain": 0,
+              "reconnects": 0,
+              "reconnectsScheduled": 0,
+              "closes": 0,
+              "failures": 0,
+              "rssBytes": 53092352,
+              "heapUsedBytes": 5505400,
+              "cpuPercentSinceLastSample": 0.32575688726325774,
+              "eventLoopDelayMs": {
+                "mean": 21.701780105754278,
+                "p95": 24.330239,
+                "max": 31.293439
+              }
+            },
+            {
+              "shard": 3,
+              "at": 1797311466816.0923,
+              "open": 0,
+              "totalClients": 0,
+              "byRole": {
+                "main": 0,
+                "worker": 0
+              },
+              "byKind": {},
+              "initialOnMain": 0,
+              "reconnects": 0,
+              "reconnectsScheduled": 0,
+              "closes": 0,
+              "failures": 0,
+              "rssBytes": 53096448,
+              "heapUsedBytes": 5492528,
+              "cpuPercentSinceLastSample": 0.33631429472015906,
+              "eventLoopDelayMs": {
+                "mean": 21.357496703902065,
+                "p95": 23.822335,
+                "max": 27.394047
+              }
+            }
+          ]
+        }
+      },
+      {
+        "ratePerSec": 30,
+        "startAt": 1797311469322.187,
+        "measureFrom": 1797311474322.187,
+        "measureTo": 1797311494322.187,
+        "scheduled": 600,
+        "started": 600,
+        "notStarted": 0,
+        "accepted": 600,
+        "failures": 0,
+        "totalMs": {
+          "count": 600,
+          "p50": 6253.111572265625,
+          "p95": 9402.04345703125,
+          "p99": 9456.819580078125,
+          "max": 9525.313232421875,
+          "mean": 6340.467544352214
+        },
+        "prepareMs": {
+          "count": 600,
+          "p50": 3367.8984375,
+          "p95": 5308.56640625,
+          "p99": 5462.3349609375,
+          "max": 5607.050048828125,
+          "mean": 3411.3502486165366
+        },
+        "confirmMs": {
+          "count": 600,
+          "p50": 2888.22802734375,
+          "p95": 4099.228759765625,
+          "p99": 4294.06298828125,
+          "max": 4382.93017578125,
+          "mean": 2929.1158642578125
+        },
+        "startLagMs": {
+          "count": 600,
+          "p50": 0.42724609375,
+          "p95": 2.617431640625,
+          "p99": 3.4912109375,
+          "max": 5.52197265625,
+          "mean": 0.6376448567708334
+        },
+        "firstHalfStartLagP95Ms": 2.677734375,
+        "secondHalfStartLagP95Ms": 2.458984375,
+        "mockApprovalMs": {
+          "count": 428,
+          "p50": 300.9375,
+          "p95": 303.168212890625,
+          "p99": 303.93408203125,
+          "max": 306.04248046875,
+          "mean": 301.1458580516209
+        },
+        "drainMs": 9461.557373046875,
+        "errors": [],
+        "resources": {
+          "label": "prelim-30",
+          "at": 1797311503809.0105,
+          "cgroupMemoryCurrent": "407846912",
+          "main": {
+            "role": "main",
+            "at": 1797311503809.3284,
+            "sseCurrent": 0,
+            "sseAccepted": 0,
+            "sseClosed": 0,
+            "redirects": 0,
+            "redirectFailures": 0,
+            "assignEnabled": false,
+            "orderRequests": 3006,
+            "rssBytes": 288448512,
+            "heapUsedBytes": 113854560,
+            "heapTotalBytes": 217726976,
+            "externalBytes": 5977929,
+            "cpuPercentSinceLastSample": 23.748267753784255,
+            "eventLoopDelayMs": {
+              "mean": 21.08730151283514,
+              "p95": 23.461887,
+              "max": 33.587199
+            },
+            "mockCount": 1503
+          },
+          "loadShards": [
+            {
+              "shard": 0,
+              "at": 1797311503809.9272,
+              "open": 0,
+              "totalClients": 0,
+              "byRole": {
+                "main": 0,
+                "worker": 0
+              },
+              "byKind": {},
+              "initialOnMain": 0,
+              "reconnects": 0,
+              "reconnectsScheduled": 0,
+              "closes": 0,
+              "failures": 0,
+              "rssBytes": 53432320,
+              "heapUsedBytes": 5623760,
+              "cpuPercentSinceLastSample": 0.31830471596337023,
+              "eventLoopDelayMs": {
+                "mean": 21.819503225501773,
+                "p95": 24.444927,
+                "max": 27.394047
+              }
+            },
+            {
+              "shard": 1,
+              "at": 1797311503810.749,
+              "open": 0,
+              "totalClients": 0,
+              "byRole": {
+                "main": 0,
+                "worker": 0
+              },
+              "byKind": {},
+              "initialOnMain": 0,
+              "reconnects": 0,
+              "reconnectsScheduled": 0,
+              "closes": 0,
+              "failures": 0,
+              "rssBytes": 53362688,
+              "heapUsedBytes": 5635008,
+              "cpuPercentSinceLastSample": 0.2952074935863337,
+              "eventLoopDelayMs": {
+                "mean": 21.678573682111438,
+                "p95": 24.330239,
+                "max": 28.295167
+              }
+            },
+            {
+              "shard": 2,
+              "at": 1797311503811.0044,
+              "open": 0,
+              "totalClients": 0,
+              "byRole": {
+                "main": 0,
+                "worker": 0
+              },
+              "byKind": {},
+              "initialOnMain": 0,
+              "reconnects": 0,
+              "reconnectsScheduled": 0,
+              "closes": 0,
+              "failures": 0,
+              "rssBytes": 52961280,
+              "heapUsedBytes": 5625256,
+              "cpuPercentSinceLastSample": 0.2838444651918702,
+              "eventLoopDelayMs": {
+                "mean": 21.728620596944772,
+                "p95": 24.428543,
+                "max": 28.213247
+              }
+            },
+            {
+              "shard": 3,
+              "at": 1797311503811.5425,
+              "open": 0,
+              "totalClients": 0,
+              "byRole": {
+                "main": 0,
+                "worker": 0
+              },
+              "byKind": {},
+              "initialOnMain": 0,
+              "reconnects": 0,
+              "reconnectsScheduled": 0,
+              "closes": 0,
+              "failures": 0,
+              "rssBytes": 52965376,
+              "heapUsedBytes": 5612104,
+              "cpuPercentSinceLastSample": 0.29475246124675225,
+              "eventLoopDelayMs": {
+                "mean": 21.74363045647059,
+                "p95": 24.363007,
+                "max": 28.426239
+              }
+            }
+          ]
+        }
+      },
+      {
+        "ratePerSec": 40,
+        "startAt": 1797311506318.8225,
+        "measureFrom": 1797311511318.8225,
+        "measureTo": 1797311531318.8225,
+        "scheduled": 800,
+        "started": 800,
+        "notStarted": 0,
+        "accepted": 783,
+        "failures": 17,
+        "totalMs": {
+          "count": 783,
+          "p50": 14136.82763671875,
+          "p95": 19865.504150390625,
+          "p99": 20248.6640625,
+          "max": 20358.61767578125,
+          "mean": 13707.092575131705
+        },
+        "prepareMs": {
+          "count": 800,
+          "p50": 7386.319091796875,
+          "p95": 11368.906494140625,
+          "p99": 11768.20068359375,
+          "max": 12144.204345703125,
+          "mean": 7273.580138549804
+        },
+        "confirmMs": {
+          "count": 783,
+          "p50": 6812.88720703125,
+          "p95": 8683.339599609375,
+          "p99": 8824.8701171875,
+          "max": 8873.993408203125,
+          "mean": 6499.081639315434
+        },
+        "startLagMs": {
+          "count": 800,
+          "p50": 0.52392578125,
+          "p95": 2.450439453125,
+          "p99": 2.982177734375,
+          "max": 6.176025390625,
+          "mean": 0.6310003662109375
+        },
+        "firstHalfStartLagP95Ms": 2.45556640625,
+        "secondHalfStartLagP95Ms": 2.42919921875,
+        "mockApprovalMs": {
+          "count": 412,
+          "p50": 300.8046875,
+          "p95": 302.8466796875,
+          "p99": 303.740234375,
+          "max": 306.827880859375,
+          "mean": 300.9923700128944
+        },
+        "drainMs": 20397.227783203125,
+        "errors": [
+          {
+            "index": 822,
+            "offerId": "sse-scaleout-20261215-offer-022",
+            "scheduledAt": 1797311526868.8225,
+            "startedAt": 1797311526870.0986,
+            "prepareEndedAt": 1797311536926.0193,
+            "confirmStartedAt": 1797311536926.0205,
+            "endedAt": 1797311545195.5972,
+            "prepareStatus": 201,
+            "confirmStatus": 500,
+            "outcome": "confirm-failed",
+            "error": "{\"statusCode\":500,\"message\":\"Internal server error\"}"
+          },
+          {
+            "index": 823,
+            "offerId": "sse-scaleout-20261215-offer-023",
+            "scheduledAt": 1797311526893.8225,
+            "startedAt": 1797311526894.5925,
+            "prepareEndedAt": 1797311536957.7114,
+            "confirmStartedAt": 1797311536957.7122,
+            "endedAt": 1797311545221.5142,
+            "prepareStatus": 201,
+            "confirmStatus": 500,
+            "outcome": "confirm-failed",
+            "error": "{\"statusCode\":500,\"message\":\"Internal server error\"}"
+          },
+          {
+            "index": 824,
+            "offerId": "sse-scaleout-20261215-offer-024",
+            "scheduledAt": 1797311526918.8225,
+            "startedAt": 1797311526918.7434,
+            "prepareEndedAt": 1797311536956.9282,
+            "confirmStartedAt": 1797311536956.9292,
+            "endedAt": 1797311545221.4287,
+            "prepareStatus": 201,
+            "confirmStatus": 500,
+            "outcome": "confirm-failed",
+            "error": "{\"statusCode\":500,\"message\":\"Internal server error\"}"
+          },
+          {
+            "index": 826,
+            "offerId": "sse-scaleout-20261215-offer-026",
+            "scheduledAt": 1797311526968.8225,
+            "startedAt": 1797311526969.7437,
+            "prepareEndedAt": 1797311536985.5896,
+            "confirmStartedAt": 1797311536985.5898,
+            "endedAt": 1797311545222.3516,
+            "prepareStatus": 201,
+            "confirmStatus": 500,
+            "outcome": "confirm-failed",
+            "error": "{\"statusCode\":500,\"message\":\"Internal server error\"}"
+          },
+          {
+            "index": 827,
+            "offerId": "sse-scaleout-20261215-offer-027",
+            "scheduledAt": 1797311526993.8225,
+            "startedAt": 1797311526994.2087,
+            "prepareEndedAt": 1797311537016.617,
+            "confirmStartedAt": 1797311537016.6174,
+            "endedAt": 1797311545250.5676,
+            "prepareStatus": 201,
+            "confirmStatus": 500,
+            "outcome": "confirm-failed",
+            "error": "{\"statusCode\":500,\"message\":\"Internal server error\"}"
+          },
+          {
+            "index": 828,
+            "offerId": "sse-scaleout-20261215-offer-028",
+            "scheduledAt": 1797311527018.8225,
+            "startedAt": 1797311527020.0342,
+            "prepareEndedAt": 1797311536985.3157,
+            "confirmStartedAt": 1797311536985.3162,
+            "endedAt": 1797311545222.305,
+            "prepareStatus": 201,
+            "confirmStatus": 500,
+            "outcome": "confirm-failed",
+            "error": "{\"statusCode\":500,\"message\":\"Internal server error\"}"
+          },
+          {
+            "index": 829,
+            "offerId": "sse-scaleout-20261215-offer-029",
+            "scheduledAt": 1797311527043.8225,
+            "startedAt": 1797311527044.6802,
+            "prepareEndedAt": 1797311537015.9514,
+            "confirmStartedAt": 1797311537015.952,
+            "endedAt": 1797311545250.523,
+            "prepareStatus": 201,
+            "confirmStatus": 500,
+            "outcome": "confirm-failed",
+            "error": "{\"statusCode\":500,\"message\":\"Internal server error\"}"
+          },
+          {
+            "index": 831,
+            "offerId": "sse-scaleout-20261215-offer-031",
+            "scheduledAt": 1797311527093.8225,
+            "startedAt": 1797311527093.8867,
+            "prepareEndedAt": 1797311537046.615,
+            "confirmStartedAt": 1797311537046.6165,
+            "endedAt": 1797311545253.833,
+            "prepareStatus": 201,
+            "confirmStatus": 500,
+            "outcome": "confirm-failed",
+            "error": "{\"statusCode\":500,\"message\":\"Internal server error\"}"
+          },
+          {
+            "index": 832,
+            "offerId": "sse-scaleout-20261215-offer-032",
+            "scheduledAt": 1797311527118.8225,
+            "startedAt": 1797311527121.5415,
+            "prepareEndedAt": 1797311537122.1257,
+            "confirmStartedAt": 1797311537122.1262,
+            "endedAt": 1797311545278.2793,
+            "prepareStatus": 201,
+            "confirmStatus": 500,
+            "outcome": "confirm-failed",
+            "error": "{\"statusCode\":500,\"message\":\"Internal server error\"}"
+          },
+          {
+            "index": 833,
+            "offerId": "sse-scaleout-20261215-offer-033",
+            "scheduledAt": 1797311527143.8225,
+            "startedAt": 1797311527144.277,
+            "prepareEndedAt": 1797311537156.3281,
+            "confirmStartedAt": 1797311537156.3286,
+            "endedAt": 1797311545278.6938,
+            "prepareStatus": 201,
+            "confirmStatus": 500,
+            "outcome": "confirm-failed",
+            "error": "{\"statusCode\":500,\"message\":\"Internal server error\"}"
+          }
+        ],
+        "resources": {
+          "label": "prelim-40",
+          "at": 1797311551757.44,
+          "cgroupMemoryCurrent": "434102272",
+          "main": {
+            "role": "main",
+            "at": 1797311551757.9185,
+            "sseCurrent": 0,
+            "sseAccepted": 0,
+            "sseClosed": 0,
+            "redirects": 0,
+            "redirectFailures": 0,
+            "assignEnabled": false,
+            "orderRequests": 5008,
+            "rssBytes": 294887424,
+            "heapUsedBytes": 149693296,
+            "heapTotalBytes": 259674112,
+            "externalBytes": 5739862,
+            "cpuPercentSinceLastSample": 24.577010457239957,
+            "eventLoopDelayMs": {
+              "mean": 21.022694849122807,
+              "p95": 23.199743,
+              "max": 40.468479
+            },
+            "mockCount": 2487
+          },
+          "loadShards": [
+            {
+              "shard": 0,
+              "at": 1797311551758.4824,
+              "open": 0,
+              "totalClients": 0,
+              "byRole": {
+                "main": 0,
+                "worker": 0
+              },
+              "byKind": {},
+              "initialOnMain": 0,
+              "reconnects": 0,
+              "reconnectsScheduled": 0,
+              "closes": 0,
+              "failures": 0,
+              "rssBytes": 35438592,
+              "heapUsedBytes": 5757760,
+              "cpuPercentSinceLastSample": 0.3055253687268442,
+              "eventLoopDelayMs": {
+                "mean": 21.561789898335583,
+                "p95": 24.166399,
+                "max": 31.244287
+              }
+            },
+            {
+              "shard": 1,
+              "at": 1797311551758.8572,
+              "open": 0,
+              "totalClients": 0,
+              "byRole": {
+                "main": 0,
+                "worker": 0
+              },
+              "byKind": {},
+              "initialOnMain": 0,
+              "reconnects": 0,
+              "reconnectsScheduled": 0,
+              "closes": 0,
+              "failures": 0,
+              "rssBytes": 35368960,
+              "heapUsedBytes": 5769032,
+              "cpuPercentSinceLastSample": 0.2841676246360716,
+              "eventLoopDelayMs": {
+                "mean": 21.642261728216702,
+                "p95": 24.346623,
+                "max": 28.557311
+              }
+            },
+            {
+              "shard": 2,
+              "at": 1797311551759.392,
+              "open": 0,
+              "totalClients": 0,
+              "byRole": {
+                "main": 0,
+                "worker": 0
+              },
+              "byKind": {},
+              "initialOnMain": 0,
+              "reconnects": 0,
+              "reconnectsScheduled": 0,
+              "closes": 0,
+              "failures": 0,
+              "rssBytes": 34967552,
+              "heapUsedBytes": 5759704,
+              "cpuPercentSinceLastSample": 0.2837530239067891,
+              "eventLoopDelayMs": {
+                "mean": 21.556564412055778,
+                "p95": 24.166399,
+                "max": 40.566783
+              }
+            },
+            {
+              "shard": 3,
+              "at": 1797311551760.1008,
+              "open": 0,
+              "totalClients": 0,
+              "byRole": {
+                "main": 0,
+                "worker": 0
+              },
+              "byKind": {},
+              "initialOnMain": 0,
+              "reconnects": 0,
+              "reconnectsScheduled": 0,
+              "closes": 0,
+              "failures": 0,
+              "rssBytes": 34971648,
+              "heapUsedBytes": 5745968,
+              "cpuPercentSinceLastSample": 0.2957920005975642,
+              "eventLoopDelayMs": {
+                "mean": 21.577392504050405,
+                "p95": 24.346623,
+                "max": 34.504703
+              }
+            }
+          ]
+        }
+      },
+      {
+        "ratePerSec": 50,
+        "startAt": 1797311554263.788,
+        "measureFrom": 1797311559263.788,
+        "measureTo": 1797311579263.788,
+        "scheduled": 1000,
+        "started": 1000,
+        "notStarted": 0,
+        "accepted": 626,
+        "failures": 374,
+        "totalMs": {
+          "count": 626,
+          "p50": 17163.314208984375,
+          "p95": 18987.85400390625,
+          "p99": 19185.509521484375,
+          "max": 19249.673583984375,
+          "mean": 15706.368240112695
+        },
+        "prepareMs": {
+          "count": 1000,
+          "p50": 9334.2744140625,
+          "p95": 12962.891845703125,
+          "p99": 13094.016845703125,
+          "max": 13458.21337890625,
+          "mean": 9043.15232788086
+        },
+        "confirmMs": {
+          "count": 626,
+          "p50": 6870.5732421875,
+          "p95": 9171.923583984375,
+          "p99": 9515.033203125,
+          "max": 9614.135009765625,
+          "mean": 6903.110647573258
+        },
+        "startLagMs": {
+          "count": 1000,
+          "p50": 0.48193359375,
+          "p95": 2.739501953125,
+          "p99": 4.038818359375,
+          "max": 72.248291015625,
+          "mean": 0.833055419921875
+        },
+        "firstHalfStartLagP95Ms": 2.744140625,
+        "secondHalfStartLagP95Ms": 2.71484375,
+        "mockApprovalMs": {
+          "count": 404,
+          "p50": 300.95654296875,
+          "p95": 303.210205078125,
+          "p99": 308.7802734375,
+          "max": 361.5029296875,
+          "mean": 301.3311737362701
+        },
+        "drainMs": 18480.38037109375,
+        "errors": [
+          {
+            "index": 378,
+            "offerId": "sse-scaleout-20261215-offer-178",
+            "scheduledAt": 1797311561823.788,
+            "startedAt": 1797311561823.4326,
+            "prepareEndedAt": 1797311566712.7817,
+            "confirmStartedAt": 1797311566712.7825,
+            "endedAt": 1797311571716.703,
+            "prepareStatus": 201,
+            "confirmStatus": 500,
+            "outcome": "confirm-failed",
+            "error": "{\"statusCode\":500,\"message\":\"Internal server error\"}"
+          },
+          {
+            "index": 379,
+            "offerId": "sse-scaleout-20261215-offer-179",
+            "scheduledAt": 1797311561843.788,
+            "startedAt": 1797311561844.4563,
+            "prepareEndedAt": 1797311566744.4783,
+            "confirmStartedAt": 1797311566744.4797,
+            "endedAt": 1797311571750.917,
+            "prepareStatus": 201,
+            "confirmStatus": 500,
+            "outcome": "confirm-failed",
+            "error": "{\"statusCode\":500,\"message\":\"Internal server error\"}"
+          },
+          {
+            "index": 380,
+            "offerId": "sse-scaleout-20261215-offer-180",
+            "scheduledAt": 1797311561863.788,
+            "startedAt": 1797311561863.3767,
+            "prepareEndedAt": 1797311566745.13,
+            "confirmStartedAt": 1797311566745.1306,
+            "endedAt": 1797311571751.1047,
+            "prepareStatus": 201,
+            "confirmStatus": 500,
+            "outcome": "confirm-failed",
+            "error": "{\"statusCode\":500,\"message\":\"Internal server error\"}"
+          },
+          {
+            "index": 397,
+            "offerId": "sse-scaleout-20261215-offer-197",
+            "scheduledAt": 1797311562203.788,
+            "startedAt": 1797311562203.0942,
+            "prepareEndedAt": 1797311567177.9595,
+            "confirmStartedAt": 1797311567177.9604,
+            "endedAt": 1797311572183.943,
+            "prepareStatus": 201,
+            "confirmStatus": 500,
+            "outcome": "confirm-failed",
+            "error": "{\"statusCode\":500,\"message\":\"Internal server error\"}"
+          },
+          {
+            "index": 399,
+            "offerId": "sse-scaleout-20261215-offer-199",
+            "scheduledAt": 1797311562243.788,
+            "startedAt": 1797311562243.9084,
+            "prepareEndedAt": 1797311567176.1978,
+            "confirmStartedAt": 1797311567176.2,
+            "endedAt": 1797311572184.187,
+            "prepareStatus": 201,
+            "confirmStatus": 500,
+            "outcome": "confirm-failed",
+            "error": "{\"statusCode\":500,\"message\":\"Internal server error\"}"
+          },
+          {
+            "index": 400,
+            "offerId": "sse-scaleout-20261215-offer-000",
+            "scheduledAt": 1797311562263.788,
+            "startedAt": 1797311562264.0945,
+            "prepareEndedAt": 1797311567177.1052,
+            "confirmStartedAt": 1797311567177.1062,
+            "endedAt": 1797311572184.7354,
+            "prepareStatus": 201,
+            "confirmStatus": 500,
+            "outcome": "confirm-failed",
+            "error": "{\"statusCode\":500,\"message\":\"Internal server error\"}"
+          },
+          {
+            "index": 428,
+            "offerId": "sse-scaleout-20261215-offer-028",
+            "scheduledAt": 1797311562823.788,
+            "startedAt": 1797311562824.7136,
+            "prepareEndedAt": 1797311571698.3108,
+            "confirmStartedAt": null,
+            "endedAt": 1797311571698.3906,
+            "prepareStatus": 500,
+            "confirmStatus": null,
+            "outcome": "prepare-failed",
+            "error": "{\"statusCode\":500,\"message\":\"Internal server error\"}"
+          },
+          {
+            "index": 434,
+            "offerId": "sse-scaleout-20261215-offer-034",
+            "scheduledAt": 1797311562943.788,
+            "startedAt": 1797311562943.7612,
+            "prepareEndedAt": 1797311572033.6802,
+            "confirmStartedAt": null,
+            "endedAt": 1797311572033.6826,
+            "prepareStatus": 500,
+            "confirmStatus": null,
+            "outcome": "prepare-failed",
+            "error": "{\"statusCode\":500,\"message\":\"Internal server error\"}"
+          },
+          {
+            "index": 510,
+            "offerId": "sse-scaleout-20261215-offer-110",
+            "scheduledAt": 1797311564463.788,
+            "startedAt": 1797311564464.7163,
+            "prepareEndedAt": 1797311573322.4363,
+            "confirmStartedAt": 1797311573322.4368,
+            "endedAt": 1797311580469.5115,
+            "prepareStatus": 201,
+            "confirmStatus": 500,
+            "outcome": "confirm-failed",
+            "error": "{\"statusCode\":500,\"message\":\"Internal server error\"}"
+          },
+          {
+            "index": 511,
+            "offerId": "sse-scaleout-20261215-offer-111",
+            "scheduledAt": 1797311564483.788,
+            "startedAt": 1797311564483.5479,
+            "prepareEndedAt": 1797311573321.2722,
+            "confirmStartedAt": 1797311573321.2742,
+            "endedAt": 1797311580475.5964,
+            "prepareStatus": 201,
+            "confirmStatus": 500,
+            "outcome": "confirm-failed",
+            "error": "{\"statusCode\":500,\"message\":\"Internal server error\"}"
+          }
+        ],
+        "resources": {
+          "label": "prelim-50",
+          "at": 1797311597786.1501,
+          "cgroupMemoryCurrent": "420868096",
+          "main": {
+            "role": "main",
+            "at": 1797311597786.4587,
+            "sseCurrent": 0,
+            "sseAccepted": 0,
+            "sseClosed": 0,
+            "redirects": 0,
+            "redirectFailures": 0,
+            "assignEnabled": false,
+            "orderRequests": 7314,
+            "rssBytes": 266612736,
+            "heapUsedBytes": 103522272,
+            "heapTotalBytes": 232120320,
+            "externalBytes": 4959725,
+            "cpuPercentSinceLastSample": 27.096366565748646,
+            "eventLoopDelayMs": {
+              "mean": 21.148881508045978,
+              "p95": 23.330815,
+              "max": 97.910783
+            },
+            "mockCount": 3363
+          },
+          "loadShards": [
+            {
+              "shard": 0,
+              "at": 1797311597787.093,
+              "open": 0,
+              "totalClients": 0,
+              "byRole": {
+                "main": 0,
+                "worker": 0
+              },
+              "byKind": {},
+              "initialOnMain": 0,
+              "reconnects": 0,
+              "reconnectsScheduled": 0,
+              "closes": 0,
+              "failures": 0,
+              "rssBytes": 34545664,
+              "heapUsedBytes": 5884448,
+              "cpuPercentSinceLastSample": 0.35544414198605634,
+              "eventLoopDelayMs": {
+                "mean": 21.70562990089665,
+                "p95": 24.297471,
+                "max": 115.277823
+              }
+            },
+            {
+              "shard": 1,
+              "at": 1797311597787.7527,
+              "open": 0,
+              "totalClients": 0,
+              "byRole": {
+                "main": 0,
+                "worker": 0
+              },
+              "byKind": {},
+              "initialOnMain": 0,
+              "reconnects": 0,
+              "reconnectsScheduled": 0,
+              "closes": 0,
+              "failures": 0,
+              "rssBytes": 34476032,
+              "heapUsedBytes": 5895440,
+              "cpuPercentSinceLastSample": 0.3346788974631234,
+              "eventLoopDelayMs": {
+                "mean": 21.719275573182248,
+                "p95": 24.150015,
+                "max": 104.726527
+              }
+            },
+            {
+              "shard": 2,
+              "at": 1797311597787.6362,
+              "open": 0,
+              "totalClients": 0,
+              "byRole": {
+                "main": 0,
+                "worker": 0
+              },
+              "byKind": {},
+              "initialOnMain": 0,
+              "reconnects": 0,
+              "reconnectsScheduled": 0,
+              "closes": 0,
+              "failures": 0,
+              "rssBytes": 34074624,
+              "heapUsedBytes": 5884824,
+              "cpuPercentSinceLastSample": 0.3335538925424568,
+              "eventLoopDelayMs": {
+                "mean": 21.89323112422656,
+                "p95": 24.510463,
+                "max": 104.398847
+              }
+            },
+            {
+              "shard": 3,
+              "at": 1797311597787.6562,
+              "open": 0,
+              "totalClients": 0,
+              "byRole": {
+                "main": 0,
+                "worker": 0
+              },
+              "byKind": {},
+              "initialOnMain": 0,
+              "reconnects": 0,
+              "reconnectsScheduled": 0,
+              "closes": 0,
+              "failures": 0,
+              "rssBytes": 34078720,
+              "heapUsedBytes": 5872432,
+              "cpuPercentSinceLastSample": 0.2823221846445404,
+              "eventLoopDelayMs": {
+                "mean": 21.73662802268431,
+                "p95": 24.297471,
+                "max": 104.464383
+              }
+            }
+          ]
+        }
+      },
+      {
+        "ratePerSec": 60,
+        "startAt": 1797311600294.3303,
+        "measureFrom": 1797311605294.3303,
+        "measureTo": 1797311625294.3303,
+        "scheduled": 1200,
+        "started": 1200,
+        "notStarted": 0,
+        "accepted": 639,
+        "failures": 561,
+        "totalMs": {
+          "count": 639,
+          "p50": 19527.264404296875,
+          "p95": 22051.478515625,
+          "p99": 22370.919677734375,
+          "max": 22522.673583984375,
+          "mean": 18192.3681812555
+        },
+        "prepareMs": {
+          "count": 1200,
+          "p50": 11930.55322265625,
+          "p95": 13449.771728515625,
+          "p99": 13610.79638671875,
+          "max": 13698.018798828125,
+          "mean": 10243.299745279948
+        },
+        "confirmMs": {
+          "count": 639,
+          "p50": 8519.134033203125,
+          "p95": 9516.77587890625,
+          "p99": 9909.252685546875,
+          "max": 10088.092041015625,
+          "mean": 8343.951884429407
+        },
+        "startLagMs": {
+          "count": 1200,
+          "p50": 0.60595703125,
+          "p95": 2.668701171875,
+          "p99": 3.923828125,
+          "max": 8.42822265625,
+          "mean": 0.715245361328125
+        },
+        "firstHalfStartLagP95Ms": 2.704345703125,
+        "secondHalfStartLagP95Ms": 2.62158203125,
+        "mockApprovalMs": {
+          "count": 400,
+          "p50": 300.9931640625,
+          "p95": 303.388427734375,
+          "p99": 309.453125,
+          "max": 314.55419921875,
+          "mean": 301.18261779785155
+        },
+        "drainMs": 20238.18310546875,
+        "errors": [
+          {
+            "index": 477,
+            "offerId": "sse-scaleout-20261215-offer-077",
+            "scheduledAt": 1797311608244.3303,
+            "startedAt": 1797311608244.6733,
+            "prepareEndedAt": 1797311615580.849,
+            "confirmStartedAt": 1797311615580.8499,
+            "endedAt": 1797311624303.6423,
+            "prepareStatus": 201,
+            "confirmStatus": 500,
+            "outcome": "confirm-failed",
+            "error": "{\"statusCode\":500,\"message\":\"Internal server error\"}"
+          },
+          {
+            "index": 483,
+            "offerId": "sse-scaleout-20261215-offer-083",
+            "scheduledAt": 1797311608344.3303,
+            "startedAt": 1797311608345.243,
+            "prepareEndedAt": 1797311615612.2515,
+            "confirmStartedAt": 1797311615612.2522,
+            "endedAt": 1797311624309.1077,
+            "prepareStatus": 201,
+            "confirmStatus": 500,
+            "outcome": "confirm-failed",
+            "error": "{\"statusCode\":500,\"message\":\"Internal server error\"}"
+          },
+          {
+            "index": 484,
+            "offerId": "sse-scaleout-20261215-offer-084",
+            "scheduledAt": 1797311608360.997,
+            "startedAt": 1797311608361.5159,
+            "prepareEndedAt": 1797311615615.473,
+            "confirmStartedAt": 1797311615615.4736,
+            "endedAt": 1797311624316.688,
+            "prepareStatus": 201,
+            "confirmStatus": 500,
+            "outcome": "confirm-failed",
+            "error": "{\"statusCode\":500,\"message\":\"Internal server error\"}"
+          },
+          {
+            "index": 500,
+            "offerId": "sse-scaleout-20261215-offer-100",
+            "scheduledAt": 1797311608627.6636,
+            "startedAt": 1797311608629.8975,
+            "prepareEndedAt": 1797311616176.8684,
+            "confirmStartedAt": 1797311616176.8687,
+            "endedAt": 1797311624951.6975,
+            "prepareStatus": 201,
+            "confirmStatus": 500,
+            "outcome": "confirm-failed",
+            "error": "{\"statusCode\":500,\"message\":\"Internal server error\"}"
+          },
+          {
+            "index": 501,
+            "offerId": "sse-scaleout-20261215-offer-101",
+            "scheduledAt": 1797311608644.3303,
+            "startedAt": 1797311608645.232,
+            "prepareEndedAt": 1797311616173.748,
+            "confirmStartedAt": 1797311616173.8008,
+            "endedAt": 1797311624949.149,
+            "prepareStatus": 201,
+            "confirmStatus": 500,
+            "outcome": "confirm-failed",
+            "error": "{\"statusCode\":500,\"message\":\"Internal server error\"}"
+          },
+          {
+            "index": 502,
+            "offerId": "sse-scaleout-20261215-offer-102",
+            "scheduledAt": 1797311608660.997,
+            "startedAt": 1797311608661.1865,
+            "prepareEndedAt": 1797311616176.6553,
+            "confirmStartedAt": 1797311616176.6558,
+            "endedAt": 1797311624951.5806,
+            "prepareStatus": 201,
+            "confirmStatus": 500,
+            "outcome": "confirm-failed",
+            "error": "{\"statusCode\":500,\"message\":\"Internal server error\"}"
+          },
+          {
+            "index": 503,
+            "offerId": "sse-scaleout-20261215-offer-103",
+            "scheduledAt": 1797311608677.6636,
+            "startedAt": 1797311608677.2632,
+            "prepareEndedAt": 1797311616175.3425,
+            "confirmStartedAt": 1797311616175.3438,
+            "endedAt": 1797311624953.0305,
+            "prepareStatus": 201,
+            "confirmStatus": 500,
+            "outcome": "confirm-failed",
+            "error": "{\"statusCode\":500,\"message\":\"Internal server error\"}"
+          },
+          {
+            "index": 504,
+            "offerId": "sse-scaleout-20261215-offer-104",
+            "scheduledAt": 1797311608694.3303,
+            "startedAt": 1797311608695.358,
+            "prepareEndedAt": 1797311616172.461,
+            "confirmStartedAt": 1797311616172.462,
+            "endedAt": 1797311624947.8516,
+            "prepareStatus": 201,
+            "confirmStatus": 500,
+            "outcome": "confirm-failed",
+            "error": "{\"statusCode\":500,\"message\":\"Internal server error\"}"
+          },
+          {
+            "index": 505,
+            "offerId": "sse-scaleout-20261215-offer-105",
+            "scheduledAt": 1797311608710.997,
+            "startedAt": 1797311608712.657,
+            "prepareEndedAt": 1797311616233.9185,
+            "confirmStartedAt": 1797311616233.919,
+            "endedAt": 1797311624960.7322,
+            "prepareStatus": 201,
+            "confirmStatus": 500,
+            "outcome": "confirm-failed",
+            "error": "{\"statusCode\":500,\"message\":\"Internal server error\"}"
+          },
+          {
+            "index": 506,
+            "offerId": "sse-scaleout-20261215-offer-106",
+            "scheduledAt": 1797311608727.6636,
+            "startedAt": 1797311608727.2896,
+            "prepareEndedAt": 1797311616232.5886,
+            "confirmStartedAt": 1797311616232.59,
+            "endedAt": 1797311624959.9878,
+            "prepareStatus": 201,
+            "confirmStatus": 500,
+            "outcome": "confirm-failed",
+            "error": "{\"statusCode\":500,\"message\":\"Internal server error\"}"
+          }
+        ],
+        "resources": {
+          "label": "prelim-60",
+          "at": 1797311645578.6438,
+          "cgroupMemoryCurrent": "485941248",
+          "main": {
+            "role": "main",
+            "at": 1797311645578.9595,
+            "sseCurrent": 0,
+            "sseAccepted": 0,
+            "sseClosed": 0,
+            "redirects": 0,
+            "redirectFailures": 0,
+            "assignEnabled": false,
+            "orderRequests": 10010,
+            "rssBytes": 323534848,
+            "heapUsedBytes": 197587048,
+            "heapTotalBytes": 285597696,
+            "externalBytes": 6703500,
+            "cpuPercentSinceLastSample": 26.674475711942886,
+            "eventLoopDelayMs": {
+              "mean": 21.19246594498669,
+              "p95": 23.330815,
+              "max": 34.013183
+            },
+            "mockCount": 4302
+          },
+          "loadShards": [
+            {
+              "shard": 0,
+              "at": 1797311645580.1738,
+              "open": 0,
+              "totalClients": 0,
+              "byRole": {
+                "main": 0,
+                "worker": 0
+              },
+              "byKind": {},
+              "initialOnMain": 0,
+              "reconnects": 0,
+              "reconnectsScheduled": 0,
+              "closes": 0,
+              "failures": 0,
+              "rssBytes": 34070528,
+              "heapUsedBytes": 6030488,
+              "cpuPercentSinceLastSample": 0.295214281245632,
+              "eventLoopDelayMs": {
+                "mean": 21.75728798542805,
+                "p95": 24.346623,
+                "max": 31.817727
+              }
+            },
+            {
+              "shard": 1,
+              "at": 1797311645579.9883,
+              "open": 0,
+              "totalClients": 0,
+              "byRole": {
+                "main": 0,
+                "worker": 0
+              },
+              "byKind": {},
+              "initialOnMain": 0,
+              "reconnects": 0,
+              "reconnectsScheduled": 0,
+              "closes": 0,
+              "failures": 0,
+              "rssBytes": 34000896,
+              "heapUsedBytes": 6040888,
+              "cpuPercentSinceLastSample": 0.30127278668869245,
+              "eventLoopDelayMs": {
+                "mean": 21.77611329808569,
+                "p95": 24.313855,
+                "max": 32.407551
+              }
+            },
+            {
+              "shard": 2,
+              "at": 1797311645580.487,
+              "open": 0,
+              "totalClients": 0,
+              "byRole": {
+                "main": 0,
+                "worker": 0
+              },
+              "byKind": {},
+              "initialOnMain": 0,
+              "reconnects": 0,
+              "reconnectsScheduled": 0,
+              "closes": 0,
+              "failures": 0,
+              "rssBytes": 33599488,
+              "heapUsedBytes": 6030192,
+              "cpuPercentSinceLastSample": 0.3037902060209926,
+              "eventLoopDelayMs": {
+                "mean": 21.73487426387625,
+                "p95": 24.330239,
+                "max": 27.607039
+              }
+            },
+            {
+              "shard": 3,
+              "at": 1797311645579.6104,
+              "open": 0,
+              "totalClients": 0,
+              "byRole": {
+                "main": 0,
+                "worker": 0
+              },
+              "byKind": {},
+              "initialOnMain": 0,
+              "reconnects": 0,
+              "reconnectsScheduled": 0,
+              "closes": 0,
+              "failures": 0,
+              "rssBytes": 33603584,
+              "heapUsedBytes": 6016904,
+              "cpuPercentSinceLastSample": 0.29867161258286623,
+              "eventLoopDelayMs": {
+                "mean": 21.830624657834626,
+                "p95": 24.477695,
+                "max": 27.328511
+              }
+            }
+          ]
+        }
+      }
+    ]
+  },
+  "dbAfter": {
+    "orders": 7108,
+    "accepted_orders": 7108,
+    "payments": 7564,
+    "paid_payments": 7108,
+    "pending_payments": 456,
+    "refunded_payments": 0,
+    "min_stock": 373,
+    "max_stock": 384,
+    "stock_units": 75698,
+    "reserved_units": 456
+  },
+  "finishedAt": "2026-12-15T05:14:07.687Z"
+}

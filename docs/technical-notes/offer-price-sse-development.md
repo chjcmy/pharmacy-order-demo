@@ -65,7 +65,7 @@ Next.js의 `fetch()`에서는 브라우저 요청이 취소되거나 NestJS에�
 
 처음에는 제약사가 품목 하나의 단가를 고쳐도 `companyInventories()`로 그 제약사의 전체 판매 목록을 다시 읽어서 반환했다. 단가 수정에서 필요한 응답을 따져보니, 제약사 화면은 바뀐 한 행의 ID와 가격만으로 갱신할 수 있었다.
 
-PostgreSQL의 `UPDATE … RETURNING`으로 이전 단가 `previousPrice`, 새 단가 `newPrice`, 저장한 변경 시각 `changedAt`을 받는다. 서비스에서는 이전 단가와 새 단가를 비교해 실제로 달라졌을 때만 이벤트를 발행한다. HTTP 응답엔 `{ offerId, newPrice, changedAt }`를 보내고, Next.js 제약사 화면은 `offerId`가 일치하는 행을 갱신한다. [단가 수정 API](../api/suppliers.md#post-memberscompany-offer-price) · [레포지토리](../../backend/src/inventory/persistence/postgres-inventory.repository.ts)
+PostgreSQL의 `UPDATE … RETURNING`으로 이전 단가 `previousPrice`, 새 단가 `newPrice`, 저장한 변경 시각 `changedAt`을 받는다. 서비스에서는 이전 단가와 새 단가를 비교해 실제로 달라졌을 때만 이벤트를 발행한다. HTTP 응답엔 `{ offerId, newPrice, changedAt }`를 보내고, Next.js 제약사 화면은 `offerId`가 일치하는 행을 갱신한다. [단가 수정 API](../api/suppliers.md#post-memberscompany-offer-price) · [레포지토리](../../backend/src/inventory/company-offer-prices/persistence/company-offer-price.repository.ts)
 
 이 단계에서 실제로 막혔던 부분을 기록한다.
 
@@ -153,3 +153,38 @@ sequenceDiagram
 시연에서 확인한 것은 **이미 연결된 약국의 실시간 가격 갱신**이다. 캐시 `get()`은 작성했지만, 최초 연결·재연결에서 Redis를 먼저 조회하고 값이 없거나 실패하면 PostgreSQL을 읽는 흐름은 SSE에 붙이기 전이다. 단가 변경 이력도 테이블을 준비한 상태여서, 이전 단가와 새 단가를 현재 단가 수정과 같은 트랜잭션으로 저장하는 작업이 남았다. [설계와 시연 기록](../database.md#가격-구독의-redis-장애-대응-설계)
 
 구현 중에 이해한 SSE 연결 방식은 연결 그림과 가격 워크플로를 만들어 온유 개발기 9편에 기록했다. 당시 글은 실행 중인 코드와 설계 단계를 구분했고, 이 문서에는 그 뒤에 직접 확인한 로컬 시연 결과까지 이어서 남겼다. [온유 개발기 9편 원고](../velog/09-how-sse-delivers-price-changes.md)
+
+## 약국 화면이 SSE 전용 프로세스에 직접 연결하는 설계
+
+약국 화면은 메인 NestJS에 연결 정보를 요청한다. 메인은 로그인과 품목 조회 권한을 확인하고, 브라우저에서 접속할 수 있는 SSE 주소와 연결에 필요한 인증 정보를 알려준다. 약국 화면은 그 주소로 별도의 SSE 연결을 연다. SSE 전용 프로세스가 연결 권한을 확인하고, 열린 연결에 이벤트를 직접 전송한다. 이 흐름에서는 메인이 SSE 스트림을 중계하지 않는다. SSE 주소는 브라우저에서 접속할 수 있어야 하며, Nginx 없이 별도 주소로 연결할 수 있다.
+
+```mermaid
+sequenceDiagram
+    participant B as 약국 화면
+    participant M as 메인 NestJS
+    participant W as SSE 전용 프로세스
+    B->>M: 로그인 상태로 품목 SSE 연결 정보 요청
+    M->>M: 약국 인증과 조회 권한 확인
+    M-->>B: SSE 주소와 연결 권한 전달, HTTP 요청 종료
+    B->>W: SSE 주소로 직접 연결
+    W->>W: 연결 권한 확인
+    W-->>B: SSE 응답을 열고 테스트 이벤트 직접 전송
+    B->>W: 화면 종료 시 SSE 연결 닫기
+```
+
+### 로컬 직접 연결 검증
+
+테스트용 메인 HTTP 서버와 별도 NestJS SSE 프로세스를 다른 포트에서 실행했다. 브라우저가 메인에서 연결 정보를 받은 뒤 다른 포트의 SSE 전용 프로세스에 연결했다. 메인의 연결 안내 요청이 종료된 상태에서 브라우저가 기존 온유 SSE 서비스에서 발행한 테스트 재고 이벤트(16포장)를 수신했다. 브라우저에서 스트림을 닫자 SSE 프로세스의 구독 수가 1에서 0으로 줄었다.
+
+테스트 화면과 연결 정보 API는 임시로 만들었고 인증과 Redis 응답에는 대역을 사용했다. 실제 약국 로그인, 발주 화면, 재고 갱신과 연결하는 작업은 남아 있다.
+
+### 로컬 재고 변경과 재연결 검증
+
+실제 재고 추가 API와 PostgreSQL, Redis를 임시 검증 화면에 연결했다. 별도 NestJS 프로세스에 Redis Pub/Sub 구독과 SSE 엔드포인트를 붙이고, 메인의 주소 안내가 끝나면 브라우저가 SSE 프로세스에 직접 연결하게 했다. 검증 경로에는 SQS나 아웃박스가 없었다.
+
+- 최초 연결에서 Redis에 저장한 재고 13포장을 받았다. 재고 추가 API로 3포장을 추가하자 PostgreSQL과 Redis에 16포장이 저장됐고, 브라우저가 Pub/Sub을 거친 SSE 이벤트로 16포장을 받았다.
+- 브라우저 연결을 닫고 3포장을 더 추가해 19포장을 저장했다. 브라우저는 닫힌 연결에서 변경 이벤트를 받지 않았고, 다시 연결하자 SSE 프로세스가 Redis에서 읽은 19포장을 초기 값으로 전달했다.
+
+재고 API와 저장소는 실제 코드를 사용했다. Redis 발행, 구독, 연결 안내는 검증 환경에서 연결했고 인증에는 대역을 사용했다. 온유 서비스에 상시 적용하는 작업과 운영 환경 검증은 남아 있다.
+
+2026년 12월 14일에 재고 직접 연결 경로를 재검증했다. 최초 재고 13포장을 기준으로 3포장 추가 요청을 보냈고, PostgreSQL·Redis·SSE에서 16포장을 확인했다. 같은 요청을 기존 기준값 13으로 다시 보내자 API가 HTTP 409를 반환했다. 추가 Pub/Sub 발행은 없었고 재연결 시 Redis에서 16포장을 읽었다. 이어 화면 연결을 닫고 현재 값 16을 기준으로 새 요청을 보내 19포장으로 변경했으며, 재연결 때 초기 값으로 19포장을 받았다.

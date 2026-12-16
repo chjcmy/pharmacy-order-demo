@@ -23,8 +23,8 @@ type ApprovalRecord = {
 export class OrderPaymentRepository {
   constructor(private readonly db: DataSource) {}
 
-  async savePending({ id, memberId, input, amount, orderName }: PendingPaymentInput) {
-    const { rows: [payment] } = await query<{ orderName: string; amount: string }>(this.db, `
+  async savePending({ id, memberId, input, amount, orderName }: PendingPaymentInput, runner?: QueryRunner) {
+    const { rows: [payment] } = await query<{ orderName: string; amount: string }>(runner ?? this.db, `
       INSERT INTO order_payments (id, member_id, input, amount, order_name)
       VALUES ($1, $2, $3, $4, $5)
       ON CONFLICT (id) DO UPDATE SET id = excluded.id

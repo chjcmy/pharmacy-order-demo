@@ -1,5 +1,5 @@
 import { Injectable, Logger } from "@nestjs/common";
-import { PostgresInventoryRepository } from "../../persistence/postgres-inventory.repository";
+import { CompanyOfferPriceRepository } from "../persistence/company-offer-price.repository";
 import { OfferPriceCache } from "../integrations/offer-price-cache";
 import type { CompanyOfferPriceInput, CompanyOfferPriceResult } from "./company-offer-price.types";
 import { OfferPriceStreamService } from "./offer-price-stream.service";
@@ -9,13 +9,13 @@ export class CompanyOfferPriceService {
   private readonly logger = new Logger(CompanyOfferPriceService.name);
 
   constructor(
-    private readonly inventory: PostgresInventoryRepository,
+    private readonly prices: CompanyOfferPriceRepository,
     private readonly priceCache: OfferPriceCache,
     private readonly priceStream: OfferPriceStreamService,
   ) {}
 
   async setCompanyOfferPrice(input: CompanyOfferPriceInput): Promise<CompanyOfferPriceResult> {
-    const priceUpdate: CompanyOfferPriceResult = await this.inventory.setCompanyOfferPrice(input);
+    const priceUpdate: CompanyOfferPriceResult = await this.prices.setCompanyOfferPrice(input);
 
     try {
       await this.priceCache.save(priceUpdate);
