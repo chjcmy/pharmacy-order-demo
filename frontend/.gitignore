@@ -1,7 +1,10 @@
 node_modules/
 .next/
+.next-order-debug/
 dist/
 data/
 .env
 .env.local
 *.tsbuildinfo
+/.amplify/
+/.amplify-hosting/

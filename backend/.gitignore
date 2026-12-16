@@ -1,6 +1,8 @@
 node_modules/
 .next/
 dist/
+dist-order-debug/
+.env.order-debug
 data/
 .env
 .env.local

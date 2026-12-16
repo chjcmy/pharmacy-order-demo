@@ -1,0 +1,76 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="914" viewBox="0 0 1280 914" role="img" aria-labelledby="title desc">
+  <title id="title">온유 발주 트랜잭션과 재고 동시성</title>
+  <desc id="desc">같은 요청 키는 트랜잭션 수준 잠금과 기존 주문 조회로 중복 처리를 막습니다. 서로 다른 요청이 같은 판매 품목을 주문하면 판매 품목 행 잠금으로 순서대로 가격과 재고를 확인합니다. 가격이 다르면 409를 반환하고, 재고가 부족하면 실패 주문을 기록합니다. 접수 시 재고 차감, 변경 이력, 주문 저장을 한 트랜잭션으로 처리합니다.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M1 1 8 5 1 9" fill="none" stroke="#56816c" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+    <style>
+      text { font-family: "Apple SD Gothic Neo", "Noto Sans CJK KR", "Malgun Gothic", sans-serif; fill: #203c31; }
+      .mono { font-family: "SFMono-Regular", Consolas, "Liberation Mono", monospace; font-size: 15px; fill: #365f4d; }
+      .eyebrow { font-size: 14px; font-weight: 700; letter-spacing: 1px; fill: #287256; }
+      .title { font-size: 41px; font-weight: 750; }
+      .lead { font-size: 20px; fill: #52685d; }
+      .heading { font-size: 23px; font-weight: 750; }
+      .card-title { font-size: 20px; font-weight: 750; }
+      .copy { font-size: 17px; fill: #52685d; }
+      .small { font-size: 15px; fill: #52685d; }
+      .label { font-size: 15px; font-weight: 700; fill: #287256; }
+      .card { fill: #fff; stroke: #d6e4db; }
+      .edge { fill: none; stroke: #56816c; stroke-width: 2; marker-end: url(#arrow); }
+    </style>
+  </defs>
+  <rect width="1280" height="914" fill="#f5f8f6"/>
+  <text x="52" y="47" class="eyebrow">온유 · 발주 처리</text>
+  <text x="52" y="103" class="title">한 판매 품목에 주문이 동시에 들어오면</text>
+  <text x="54" y="138" class="lead">요청 키 잠금은 재전송을 처리하고, 판매 품목 행 잠금은 가격과 재고의 판정 순서를 보장합니다.</text>
+
+  <rect x="52" y="170" width="1176" height="284" rx="24" fill="#e9f3ed" stroke="#c9ddcf"/>
+  <text x="76" y="206" class="label">PostgreSQL 트랜잭션 · BEGIN → COMMIT 또는 ROLLBACK</text>
+  <rect x="76" y="230" width="262" height="188" rx="16" class="card"/>
+  <rect x="358" y="230" width="262" height="188" rx="16" class="card"/>
+  <rect x="640" y="230" width="262" height="188" rx="16" class="card"/>
+  <rect x="922" y="230" width="282" height="188" rx="16" class="card"/>
+  <path d="M338 324 H357" class="edge"/>
+  <path d="M620 324 H639" class="edge"/>
+  <path d="M902 324 H921" class="edge"/>
+  <text x="94" y="261" class="label">01</text>
+  <text x="94" y="293" class="card-title">요청 키 잠금</text>
+  <text x="94" y="324" class="mono">pg_advisory_xact_lock</text>
+  <text x="94" y="357" class="copy">같은 키로 저장된 주문과</text>
+  <text x="94" y="383" class="copy">요청 내용이 일치하는지 확인</text>
+  <text x="376" y="261" class="label">02</text>
+  <text x="376" y="293" class="card-title">판매 품목 행 잠금</text>
+  <text x="376" y="324" class="mono">FOR UPDATE OF o</text>
+  <text x="376" y="357" class="copy">신규 발주는 해당 판매 품목의</text>
+  <text x="376" y="383" class="copy">현재 상태·가격·재고를 읽음</text>
+  <text x="658" y="261" class="label">03</text>
+  <text x="658" y="293" class="card-title">단가 비교와 재고 판정</text>
+  <text x="658" y="324" class="mono">expectedUnitPriceKrw</text>
+  <text x="658" y="357" class="copy">가격이 다르면 현재 단가와 409</text>
+  <text x="658" y="383" class="copy">가격이 같으면 수량으로 판정</text>
+  <text x="940" y="261" class="label">04</text>
+  <text x="940" y="293" class="card-title">주문 저장과 재고 반영</text>
+  <text x="940" y="324" class="mono">orders · inventory_changes</text>
+  <text x="940" y="357" class="copy">접수는 재고 차감과 이력 기록</text>
+  <text x="940" y="383" class="copy">재고 부족은 실패 주문 저장</text>
+
+  <rect x="52" y="486" width="562" height="234" rx="20" class="card"/>
+  <rect x="636" y="486" width="592" height="234" rx="20" class="card"/>
+  <text x="76" y="532" class="heading">같은 요청 키가 다시 들어온 경우</text>
+  <text x="76" y="570" class="copy">같은 키를 쓰는 두 요청은 같은 잠금을 기다립니다.</text>
+  <rect x="76" y="595" width="514" height="94" rx="12" fill="#ecf5ef"/>
+  <text x="94" y="630" class="card-title">내용이 같으면 기존 주문 반환</text>
+  <text x="94" y="661" class="copy">내용이 다르면 409 · 두 경우 모두 추가 차감 없음</text>
+
+  <text x="660" y="532" class="heading">서로 다른 키로 같은 품목을 주문한 경우</text>
+  <text x="660" y="570" class="copy">재고가 1개일 때 두 약국이 각각 1개를 요청한 예시</text>
+  <rect x="660" y="595" width="544" height="94" rx="12" fill="#ecf5ef"/>
+  <text x="678" y="630" class="card-title">첫 요청 접수 · 재고 1개 → 0개</text>
+  <text x="678" y="661" class="copy">다음 요청은 잠금 해제 뒤 0개를 확인하고 실패 기록</text>
+
+  <path d="M52 760 H1228" stroke="#d6e4db"/>
+  <text x="54" y="797" class="label">검증 환경</text>
+  <text x="54" y="829" class="copy">PostgreSQL 잠금과 트랜잭션은 저장소 코드에 구현되어 있습니다.</text>
+  <text x="54" y="860" class="copy">NestJS HTTP 테스트는 메모리 SQLite로 재고 2개에 동시 요청 5건 중 2건 접수, 최종 재고 0개를 확인했습니다.</text>
+</svg>

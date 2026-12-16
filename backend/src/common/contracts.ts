@@ -4,6 +4,9 @@ export type Inventory = {
   specification: string;
   supplier: string;
   stock: number;
+  unitPriceKrw?: number | null;
+  salesPaused?: boolean;
+  photoVersion?: string | null;
   updatedAt: string;
   drugProduct?: {
     itemCode: string;
@@ -15,12 +18,23 @@ export type SupplierOfferComparison = Inventory & {
   isOriginalOffer: boolean;
   canFulfill: boolean;
 };
+export type OrderCancellation = {
+  status: "CANCELLED" | "RETURN_REQUESTED" | "RETURNING" | "REFUND_PENDING";
+  requestedBy?: "COMPANY";
+  reason: string;
+  requestedAt: string;
+  returningAt?: string;
+  updatedAt: string;
+};
+
 export type Order = {
   id: string;
   itemId: string;
   itemName: string;
   supplier: string;
   quantity: number;
+  unitPriceKrw?: number;
+  totalAmountKrw?: number;
   stockAtDecision: number;
   status: "FAILED" | "ACCEPTED";
   reasonCode: "INSUFFICIENT_STOCK" | null;
@@ -29,6 +43,7 @@ export type Order = {
   parentOrderId: string | null;
   shippedAt?: string;
   receivedAt?: string;
+  cancellation?: OrderCancellation;
 };
 export type OrderEvent = {
   type: "REQUESTED" | "FAILED" | "ACCEPTED";
@@ -58,3 +73,22 @@ export type PharmacyStock = {
 };
 
 export type PharmacyInventory = { items: PharmacyStock[]; ownsOrder: boolean; orderWithoutOwner: boolean };
+
+export type OrderReturn = {
+  id: string;
+  orderId: string;
+  quantity: number;
+  reason: string;
+  requestedAt: string;
+  carrier: string | null;
+  pickupDate: string | null;
+  pickupReference: string | null;
+  pickedUpAt: string | null;
+};
+
+export type CompanyOrderReturn = OrderReturn & {
+  itemName: string;
+  specification: string;
+  pharmacyName: string;
+  pharmacyAddress: string | null;
+};

@@ -1,7 +1,7 @@
 import { DatabaseSync } from "node:sqlite";
-import { appMigrations } from "../app-migrations";
 import { migrate } from "../database/migrate";
-import { createPostgresPool } from "../database/postgres-pool";
+import { createDataSource } from "../database/data-source";
+import { query } from "../database/query";
 import { inTransaction } from "../database/transaction";
 
 async function main() {
@@ -11,14 +11,14 @@ async function main() {
     const items = sqlite.prepare("SELECT * FROM inventory ORDER BY id").all();
     const orders = sqlite.prepare("SELECT * FROM orders ORDER BY rowid").all();
     const changes = sqlite.prepare("SELECT * FROM inventory_changes ORDER BY rowid").all();
-    const pool = createPostgresPool();
+    const db = await createDataSource().initialize();
     try {
-      await migrate(pool, appMigrations);
-      const imported = await inTransaction(pool, async (client) => {
+      await migrate(db);
+      const imported = await inTransaction(db, async (client) => {
         await client.query("LOCK TABLE supplier_offers, orders, inventory_changes, data_imports IN EXCLUSIVE MODE");
-        const marker = await client.query("SELECT 1 FROM data_imports WHERE name='sqlite-v1'");
+        const marker = await query(client, "SELECT 1 FROM data_imports WHERE name='sqlite-v1'");
         if (marker.rowCount) return false;
-        const existing = await client.query("SELECT 1 FROM orders UNION ALL SELECT 1 FROM inventory_changes LIMIT 1");
+        const existing = await query(client, "SELECT 1 FROM orders UNION ALL SELECT 1 FROM inventory_changes LIMIT 1");
         if (existing.rowCount) throw new Error("대상 DB에 발주 또는 재고 변경 기록이 있어 가져오기를 중단했습니다.");
         for (const item of items) {
           await client.query(
@@ -55,7 +55,7 @@ async function main() {
         ? `품목 ${items.length}건, 주문 ${orders.length}건, 재고 변경 ${changes.length}건을 가져왔습니다.`
         : "SQLite 기록을 이미 가져왔습니다.");
     } finally {
-      await pool.end();
+      await db.destroy();
     }
   } finally {
     sqlite.close();

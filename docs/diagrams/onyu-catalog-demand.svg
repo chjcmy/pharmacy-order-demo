@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="840" viewBox="0 0 1280 840" role="img" aria-labelledby="title desc">
+  <title id="title">의약품 검색과 관리자 수요 집계</title>
+  <desc id="desc">약국이 허가정보를 열거나 발주 준비를 누르면 품목 관심을 기록합니다. 판매처가 없는 품목에 등록 요청을 보내면 요청 행을 따로 저장합니다. 관리자는 두 지표 모두 품목별 서로 다른 약국 수를 보며, 등록 요청에는 최근 요청 시각도 표시됩니다.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+      <path d="M1 1 8 5 1 9" fill="none" stroke="#587e6b" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+    <style>
+      text { fill: #203c31; font-family: "Apple SD Gothic Neo", "Noto Sans CJK KR", "Malgun Gothic", sans-serif; }
+      .eyebrow { fill: #287256; font-size: 15px; font-weight: 700; }
+      .title { font-size: 42px; font-weight: 750; }
+      .lead { font-size: 21px; fill: #51675c; }
+      .heading { font-size: 24px; font-weight: 750; }
+      .body { font-size: 17px; fill: #455c50; }
+      .small { font-size: 15px; fill: #52685d; }
+      .mono { font: 14px "SFMono-Regular", Consolas, "Liberation Mono", monospace; fill: #246248; }
+      .edge { fill: none; stroke: #587e6b; stroke-width: 2; marker-end: url(#arrow); }
+      .card { fill: #fff; stroke: #d5e2da; }
+    </style>
+  </defs>
+  <rect width="1280" height="840" fill="#f5f8f6"/>
+  <text x="52" y="49" class="eyebrow">온유 · 품목 탐색과 영업</text>
+  <text x="52" y="103" class="title">어떤 약을 몇 곳의 약국이 찾았을까</text>
+  <text x="53" y="141" class="lead">품목을 살펴본 약국과 판매처 등록을 요청한 약국을 관리자 화면에서 확인합니다.</text>
+
+  <text x="72" y="197" class="eyebrow">약국 화면</text>
+  <text x="458" y="197" class="eyebrow">PostgreSQL</text>
+  <text x="862" y="197" class="eyebrow">관리자 화면</text>
+
+  <rect x="52" y="215" width="360" height="181" rx="18" class="card"/>
+  <rect x="438" y="215" width="378" height="181" rx="18" class="card"/>
+  <rect x="842" y="215" width="386" height="181" rx="18" fill="#e9f3ed" stroke="#c9ddcf"/>
+  <path d="M412 303 H436" class="edge"/>
+  <path d="M816 303 H840" class="edge"/>
+  <text x="72" y="255" class="eyebrow">품목 관심</text>
+  <text x="72" y="295" class="heading">허가정보 또는 발주 준비</text>
+  <text x="72" y="332" class="body">허가정보를 펼치거나 발주 준비를</text>
+  <text x="72" y="358" class="body">누르면 선택한 품목코드를 보냅니다.</text>
+  <text x="458" y="255" class="eyebrow">같은 약국과 품목은 하루 한 행</text>
+  <text x="458" y="291" class="mono">pharmacy_product_interest</text>
+  <text x="458" y="332" class="body">품목코드 + 약국 회원 + KST 날짜</text>
+  <text x="458" y="358" class="body">첫 선택 시각을 저장합니다.</text>
+  <text x="862" y="255" class="eyebrow">기간별 집계</text>
+  <text x="862" y="295" class="heading">품목 관심 현황</text>
+  <text x="862" y="332" class="body">7·30·90·365일 중 선택한 기간의</text>
+  <text x="862" y="358" class="body">서로 다른 약국 수와 발주 가능 여부</text>
+
+  <rect x="52" y="420" width="360" height="181" rx="18" class="card"/>
+  <rect x="438" y="420" width="378" height="181" rx="18" class="card"/>
+  <rect x="842" y="420" width="386" height="181" rx="18" fill="#e9f3ed" stroke="#c9ddcf"/>
+  <path d="M412 508 H436" class="edge"/>
+  <path d="M816 508 H840" class="edge"/>
+  <text x="72" y="460" class="eyebrow">명시적 등록 요청</text>
+  <text x="72" y="500" class="heading">판매처 없음 · 등록 요청</text>
+  <text x="72" y="537" class="body">식약처 결과에 등록 판매처가 없으면</text>
+  <text x="72" y="563" class="body">약국이 품목 등록을 요청할 수 있어요.</text>
+  <text x="458" y="460" class="eyebrow">접수된 요청마다 기록</text>
+  <text x="458" y="496" class="mono">pharmacy_product_registration_requests</text>
+  <text x="458" y="537" class="body">요청 ID, 품목코드, 약국 회원,</text>
+  <text x="458" y="563" class="body">요청 시각을 저장합니다.</text>
+  <text x="862" y="460" class="eyebrow">품목별 집계</text>
+  <text x="862" y="500" class="heading">제약사 요청</text>
+  <text x="862" y="537" class="body">서로 다른 요청 약국 수와</text>
+  <text x="862" y="563" class="body">가장 최근 요청 시각을 표시합니다.</text>
+
+  <rect x="52" y="637" width="1176" height="138" rx="18" fill="#eaf1ed" stroke="#d5e2da"/>
+  <text x="72" y="675" class="eyebrow">조회 범위 내 집계 예시</text>
+  <text x="72" y="722" class="heading">같은 품목에 A약국 기록 3건 · B약국 기록 1건 → 2곳</text>
+  <text x="73" y="751" class="small">두 화면 모두 품목별 회원 ID를 중복 없이 셉니다. 품목 관심은 선택한 조회 기간을 적용합니다.</text>
+  <text x="53" y="811" class="small">기준 코드 · 품목 관심 및 등록 요청 저장소 · 관리자 품목 관심 현황 및 제약사 요청 패널</text>
+</svg>

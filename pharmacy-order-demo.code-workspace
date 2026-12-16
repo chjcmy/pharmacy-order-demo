@@ -36,9 +36,47 @@
         "outFiles": ["${workspaceFolder:NestJS · 백엔드}/dist/**/*.js"],
         "skipFiles": ["<node_internals>/**"],
         "presentation": { "order": 3 }
+      },
+      {
+        "name": "발주 테스트 화면",
+        "type": "node",
+        "request": "launch",
+        "program": "${workspaceFolder:Next.js · 프론트엔드}/node_modules/next/dist/bin/next",
+        "args": ["dev", "--hostname", "127.0.0.1", "--port", "13100"],
+        "cwd": "${workspaceFolder:Next.js · 프론트엔드}",
+        "env": {
+          "API_ORIGIN": "http://127.0.0.1:14110",
+          "PHARMACY_ORDER_DEBUG": "1"
+        },
+        "console": "integratedTerminal",
+        "serverReadyAction": {
+          "pattern": "Ready in",
+          "uriFormat": "http://localhost:13100/account",
+          "action": "openExternally"
+        },
+        "presentation": { "order": 5 }
+      },
+      {
+        "name": "발주 테스트 백엔드",
+        "type": "node",
+        "request": "launch",
+        "program": "${workspaceFolder:NestJS · 백엔드}/dist-order-debug/src/main.js",
+        "cwd": "${workspaceFolder:NestJS · 백엔드}",
+        "envFile": "${workspaceFolder:NestJS · 백엔드}/.env.order-debug",
+        "console": "integratedTerminal",
+        "outFiles": ["${workspaceFolder:NestJS · 백엔드}/dist-order-debug/**/*.js"],
+        "skipFiles": ["<node_internals>/**"],
+        "presentation": { "order": 4 }
       }
     ],
     "compounds": [
+      {
+        "name": "발주 화면 + 백엔드 디버그",
+        "preLaunchTask": "발주 테스트 준비",
+        "configurations": ["발주 테스트 화면", "발주 테스트 백엔드"],
+        "stopAll": true,
+        "presentation": { "order": 0 }
+      },
       {
         "name": "프론트엔드 + 백엔드 디버그",
         "configurations": ["Next.js 디버그", "NestJS 디버그"],
@@ -50,6 +88,27 @@
   "tasks": {
     "version": "2.0.0",
     "tasks": [
+      {
+        "label": "발주 테스트 준비",
+        "dependsOn": ["발주 테스트 DB 준비", "발주 테스트 백엔드 빌드"],
+        "problemMatcher": []
+      },
+      {
+        "label": "발주 테스트 DB 준비",
+        "type": "process",
+        "command": "node",
+        "args": ["scripts/prepare-order-debug.mjs"],
+        "options": { "cwd": "${workspaceFolder:NestJS · 백엔드}" },
+        "problemMatcher": []
+      },
+      {
+        "label": "발주 테스트 백엔드 빌드",
+        "type": "process",
+        "command": "npm",
+        "args": ["run", "build", "--", "--outDir", "dist-order-debug"],
+        "options": { "cwd": "${workspaceFolder:NestJS · 백엔드}" },
+        "problemMatcher": ["$tsc"]
+      },
       {
         "label": "프론트엔드 + 백엔드 실행",
         "dependsOn": ["Next.js 실행", "NestJS 실행"],

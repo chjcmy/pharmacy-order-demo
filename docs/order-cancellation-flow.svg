@@ -1,0 +1,72 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 750" width="1120" height="750" role="img" aria-labelledby="title description">
+  <title id="title">발주 취소와 택배사 회송</title>
+  <desc id="description">접수된 발주에서 택배사 인계 전이면 취소 후 공급처 재고를 복구합니다. 인계 후에는 배송 중지와 공급처 회송을 요청하고 공급처 도착 후 환불 처리 대기로 바뀝니다. 약국 수령 이후는 방문 수거 반품입니다.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M1 1 8 5 1 9" fill="none" stroke="#69857b" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+    <style>
+      text { font-family: "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", sans-serif; fill: #183c32; }
+      .heading { font-size: 40px; font-weight: 700; }
+      .node-title { font-size: 21px; font-weight: 700; }
+      .lead { font-size: 17px; fill: #49695d; }
+      .note { font-size: 16px; fill: #49695d; }
+      .actor { font-size: 14px; font-weight: 700; letter-spacing: 1px; fill: #2d6f59; }
+      .center { text-anchor: middle; }
+      .node { fill: #fff; stroke: #d6e3dd; stroke-width: 1.5; }
+      .connector { fill: none; stroke: #69857b; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+      .arrow { marker-end: url(#arrow); }
+    </style>
+  </defs>
+
+  <rect width="1120" height="750" rx="24" fill="#f3f7f5"/>
+  <rect x="42" y="45" width="5" height="71" rx="2.5" fill="#328064"/>
+  <text x="64" y="75" class="heading">발주 취소와 택배사 회송</text>
+  <text x="66" y="108" class="lead">공급처가 접수한 발주에서 취소를 요청하면 현재 배송 상태에 따라 처리합니다.</text>
+
+  <rect x="350" y="146" width="420" height="78" rx="16" fill="#dceee6"/>
+  <text x="560" y="174" class="actor center">약국</text>
+  <text x="560" y="203" class="node-title center">주문 상세 → 취소·반품 확인</text>
+
+  <path d="M560 224v36M205 318v-44q0-14 14-14h682q14 0 14 14v44M560 260v58"
+        class="connector"/>
+  <path d="M205 318v12" class="connector arrow"/>
+  <path d="M560 318v12" class="connector arrow"/>
+  <path d="M915 318v12" class="connector arrow"/>
+
+  <rect x="112" y="275" width="186" height="31" rx="15.5" fill="#e0eee7"/>
+  <text x="205" y="296" class="actor center">택배사 인계 전</text>
+  <rect x="467" y="275" width="186" height="31" rx="15.5" fill="#e0eee7"/>
+  <text x="560" y="296" class="actor center">택배사 인계 후</text>
+  <rect x="822" y="275" width="186" height="31" rx="15.5" fill="#e7ecef"/>
+  <text x="915" y="296" class="actor center">약국 도착 후</text>
+
+  <rect x="53" y="336" width="304" height="100" rx="16" class="node"/>
+  <text x="77" y="367" class="actor">서버</text>
+  <text x="77" y="395" class="node-title">취소 완료</text>
+  <text x="77" y="419" class="note">공급처 재고를 한 번만 복구</text>
+
+  <rect x="408" y="336" width="304" height="100" rx="16" class="node"/>
+  <text x="432" y="367" class="actor">공급처</text>
+  <text x="432" y="395" class="node-title">환불 · 회송 요청</text>
+  <text x="432" y="419" class="note">택배사에 배송 중지와 회송 요청</text>
+  <path d="M560 436v20" class="connector arrow"/>
+
+  <rect x="408" y="464" width="304" height="85" rx="16" class="node"/>
+  <text x="432" y="493" class="actor">택배사</text>
+  <text x="432" y="522" class="node-title">배송 중지 → 공급처로 회송</text>
+  <path d="M560 549v20" class="connector arrow"/>
+
+  <rect x="408" y="577" width="304" height="95" rx="16" fill="#dceee6"/>
+  <text x="432" y="607" class="actor">공급처 도착 확인</text>
+  <text x="432" y="638" class="node-title">환불 처리 대기</text>
+  <text x="432" y="659" class="note">회송 상품은 자동 재입고하지 않음</text>
+
+  <rect x="763" y="336" width="304" height="100" rx="16" class="node"/>
+  <text x="787" y="367" class="actor">약국</text>
+  <text x="787" y="395" class="node-title">기존 반품 신청</text>
+  <text x="787" y="419" class="note">택배사가 약국에 방문해 수거</text>
+
+  <line x1="53" x2="1067" y1="698" y2="698" stroke="#d6e3dd"/>
+  <text x="53" y="725" class="note">회송 접수와 도착은 공급처가 기록합니다. 택배사 API와 결제 환불은 연동 전입니다.</text>
+</svg>

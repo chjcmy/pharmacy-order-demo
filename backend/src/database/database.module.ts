@@ -1,18 +1,21 @@
-import { Inject, Injectable, Module, type OnApplicationShutdown } from "@nestjs/common";
-import type { Pool } from "pg";
-import { createPostgresPool, POSTGRES_POOL } from "./postgres-pool";
+import { Injectable, Module, type OnApplicationShutdown } from "@nestjs/common";
+import { DataSource } from "typeorm";
+import { createDataSource } from "./data-source";
 
 @Injectable()
 class DatabaseShutdown implements OnApplicationShutdown {
-  constructor(@Inject(POSTGRES_POOL) private readonly pool: Pool) {}
+  constructor(private readonly db: DataSource) {}
 
-  onApplicationShutdown() {
-    return this.pool.end();
+  async onApplicationShutdown() {
+    if (this.db.isInitialized) await this.db.destroy();
   }
 }
 
 @Module({
-  providers: [{ provide: POSTGRES_POOL, useFactory: createPostgresPool }, DatabaseShutdown],
-  exports: [POSTGRES_POOL],
+  providers: [
+    { provide: DataSource, useFactory: () => createDataSource().initialize() },
+    DatabaseShutdown,
+  ],
+  exports: [DataSource],
 })
 export class DatabaseModule {}

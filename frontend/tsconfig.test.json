@@ -1,0 +1,14 @@
+{
+  "extends": "./tsconfig.json",
+  "compilerOptions": {
+    "target": "ES2022",
+    "module": "NodeNext",
+    "moduleResolution": "NodeNext",
+    "incremental": false,
+    "noEmit": false,
+    "rootDir": ".",
+    "outDir": "./dist/onyu-tests"
+  },
+  "include": ["tests/**/*.test.ts"],
+  "exclude": ["node_modules", "dist"]
+}

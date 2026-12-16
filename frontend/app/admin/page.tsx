@@ -3,6 +3,9 @@
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import type { Order } from "../../types/api";
+import OrderStatusBadge from "../../components/orders/order-status-badge";
+import ProductInterestPanel from "./product-interest-panel";
+import ProductRegistrationRequestsPanel from "./product-registration-requests-panel";
 
 type Overview = { pharmacies: number; companyAccounts: number; companies: number; orders: Order[] };
 
@@ -17,7 +20,8 @@ export default function AdminPage() {
     const controller = new AbortController();
     async function load() {
       const response = await fetch("/api/members/admin-overview", { signal: controller.signal, cache: "no-store" });
-      if (response.status === 401 || response.status === 403) return router.replace("/account");
+      if (controller.signal.aborted) return;
+      if (response.status === 401 || response.status === 403) return router.replace("/account?accountType=admin");
       if (!response.ok) throw new Error();
       const data: Overview = await response.json();
       if (!controller.signal.aborted) setOverview(data);
@@ -33,7 +37,7 @@ export default function AdminPage() {
     try {
       const response = await fetch("/api/members/logout", { method: "POST" });
       if (!response.ok) throw new Error();
-      router.replace("/account");
+      router.replace("/account?accountType=admin");
     } catch {
       setError("로그아웃하지 못했습니다.");
       setLoggingOut(false);
@@ -55,6 +59,8 @@ export default function AdminPage() {
         {!overview && !error && <p role="status">운영 현황을 불러오는 중입니다.</p>}
         {overview && (
           <>
+            <ProductRegistrationRequestsPanel revision={revision} />
+            <ProductInterestPanel revision={revision} />
             <section className="panel inventory-panel" aria-labelledby="accounts-heading">
               <div className="section-title"><h2 id="accounts-heading">계정과 제약사</h2></div>
               <dl className="item-drug-details">
@@ -72,7 +78,7 @@ export default function AdminPage() {
                     <tbody>{overview.orders.map((order) => (
                       <tr key={order.id}>
                         <td>#{order.id.slice(0, 8)}</td><td>{order.itemName}</td><td>{order.supplier}</td><td>{order.quantity}</td>
-                        <td>{order.status === "FAILED" ? "발주 실패" : order.receivedAt ? "도착 완료" : order.shippedAt ? "출고 완료" : "접수 완료"}</td>
+                        <td><OrderStatusBadge {...order} /></td>
                       </tr>
                     ))}</tbody>
                   </table>

@@ -1,0 +1,1012 @@
+2026-12-15T05:33:38.565Z seeded offers 200 stock/offer 400 - 400
+2026-12-15T05:33:39.822Z main ready in 939 ms
+2026-12-15T05:33:40.066Z ramping to 80000 at 1000 /s
+2026-12-15T05:34:58.860Z ramp done open 80000 failures 0
+2026-12-15T05:34:58.878Z settle 30000 ms at 80000
+2026-12-15T05:35:28.925Z measure 60000 ms at 80000
+2026-12-15T05:35:40.221Z burst 80000-initial seq 1046838 received 80000/80000 p95ms 2058 main p95 2058 worker p95 null
+[31m[Nest] 18  - [39m12/15/2026, 5:35:41 AM [31m  ERROR[39m [38;5;3m[ExceptionsHandler] [39mError: timeout exceeded when trying to connect
+    at Timeout._onTimeout [90m(/work/[39mbackend/node_modules/[4mpg-pool[24m/index.js:224:27[90m)[39m
+[90m    at listOnTimeout (node:internal/timers:685:17)[39m
+[90m    at process.processTimers (node:internal/timers:618:7)[39m
+[31m[Nest] 18  - [39m12/15/2026, 5:35:41 AM [31m  ERROR[39m [38;5;3m[ExceptionsHandler] [39mError: timeout exceeded when trying to connect
+    at Timeout._onTimeout [90m(/work/[39mbackend/node_modules/[4mpg-pool[24m/index.js:224:27[90m)[39m
+[90m    at listOnTimeout (node:internal/timers:685:17)[39m
+[90m    at process.processTimers (node:internal/timers:618:7)[39m
+[31m[Nest] 18  - [39m12/15/2026, 5:35:41 AM [31m  ERROR[39m [38;5;3m[ExceptionsHandler] [39mError: timeout exceeded when trying to connect
+    at Timeout._onTimeout [90m(/work/[39mbackend/node_modules/[4mpg-pool[24m/index.js:224:27[90m)[39m
+[90m    at listOnTimeout (node:internal/timers:685:17)[39m
+[90m    at process.processTimers (node:internal/timers:618:7)[39m
+[31m[Nest] 18  - [39m12/15/2026, 5:35:41 AM [31m  ERROR[39m [38;5;3m[ExceptionsHandler] [39mError: timeout exceeded when trying to connect
+    at Timeout._onTimeout [90m(/work/[39mbackend/node_modules/[4mpg-pool[24m/index.js:224:27[90m)[39m
+[90m    at listOnTimeout (node:internal/timers:685:17)[39m
+[90m    at process.processTimers (node:internal/timers:618:7)[39m
+[31m[Nest] 18  - [39m12/15/2026, 5:35:41 AM [31m  ERROR[39m [38;5;3m[ExceptionsHandler] [39mError: timeout exceeded when trying to connect
+    at Timeout._onTimeout [90m(/work/[39mbackend/node_modules/[4mpg-pool[24m/index.js:224:27[90m)[39m
+[90m    at listOnTimeout (node:internal/timers:685:17)[39m
+[90m    at process.processTimers (node:internal/timers:618:7)[39m
+[31m[Nest] 18  - [39m12/15/2026, 5:35:41 AM [31m  ERROR[39m [38;5;3m[ExceptionsHandler] [39mError: timeout exceeded when trying to connect
+    at Timeout._onTimeout [90m(/work/[39mbackend/node_modules/[4mpg-pool[24m/index.js:224:27[90m)[39m
+[90m    at listOnTimeout (node:internal/timers:685:17)[39m
+[90m    at process.processTimers (node:internal/timers:618:7)[39m
+[31m[Nest] 18  - [39m12/15/2026, 5:35:41 AM [31m  ERROR[39m [38;5;3m[ExceptionsHandler] [39mError: timeout exceeded when trying to connect
+    at Timeout._onTimeout [90m(/work/[39mbackend/node_modules/[4mpg-pool[24m/index.js:224:27[90m)[39m
+[90m    at listOnTimeout (node:internal/timers:685:17)[39m
+[90m    at process.processTimers (node:internal/timers:618:7)[39m
+[31m[Nest] 18  - [39m12/15/2026, 5:35:41 AM [31m  ERROR[39m [38;5;3m[ExceptionsHandler] [39mError: timeout exceeded when trying to connect
+    at Timeout._onTimeout [90m(/work/[39mbackend/node_modules/[4mpg-pool[24m/index.js:224:27[90m)[39m
+[90m    at listOnTimeout (node:internal/timers:685:17)[39m
+[90m    at process.processTimers (node:internal/timers:618:7)[39m
+[31m[Nest] 18  - [39m12/15/2026, 5:35:41 AM [31m  ERROR[39m [38;5;3m[ExceptionsHandler] [39mError: timeout exceeded when trying to connect
+    at Timeout._onTimeout [90m(/work/[39mbackend/node_modules/[4mpg-pool[24m/index.js:224:27[90m)[39m
+[90m    at listOnTimeout (node:internal/timers:685:17)[39m
+[90m    at process.processTimers (node:internal/timers:618:7)[39m
+[31m[Nest] 18  - [39m12/15/2026, 5:35:41 AM [31m  ERROR[39m [38;5;3m[ExceptionsHandler] [39mError: timeout exceeded when trying to connect
+    at Timeout._onTimeout [90m(/work/[39mbackend/node_modules/[4mpg-pool[24m/index.js:224:27[90m)[39m
+[90m    at listOnTimeout (node:internal/timers:685:17)[39m
+[90m    at process.processTimers (node:internal/timers:618:7)[39m
+[31m[Nest] 18  - [39m12/15/2026, 5:35:41 AM [31m  ERROR[39m [38;5;3m[ExceptionsHandler] [39mError: timeout exceeded when trying to connect
+    at Timeout._onTimeout [90m(/work/[39mbackend/node_modules/[4mpg-pool[24m/index.js:224:27[90m)[39m
+[90m    at listOnTimeout (node:internal/timers:685:17)[39m
+[90m    at process.processTimers (node:internal/timers:618:7)[39m
+[31m[Nest] 18  - [39m12/15/2026, 5:35:41 AM [31m  ERROR[39m [38;5;3m[ExceptionsHandler] [39mError: timeout exceeded when trying to connect
+    at Timeout._onTimeout [90m(/work/[39mbackend/node_modules/[4mpg-pool[24m/index.js:224:27[90m)[39m
+[90m    at listOnTimeout (node:internal/timers:685:17)[39m
+[90m    at process.processTimers (node:internal/timers:618:7)[39m
+[31m[Nest] 18  - [39m12/15/2026, 5:35:41 AM [31m  ERROR[39m [38;5;3m[ExceptionsHandler] [39mError: timeout exceeded when trying to connect
+    at Timeout._onTimeout [90m(/work/[39mbackend/node_modules/[4mpg-pool[24m/index.js:224:27[90m)[39m
+[90m    at listOnTimeout (node:internal/timers:685:17)[39m
+[90m    at process.processTimers (node:internal/timers:618:7)[39m
+[31m[Nest] 18  - [39m12/15/2026, 5:35:41 AM [31m  ERROR[39m [38;5;3m[ExceptionsHandler] [39mError: timeout exceeded when trying to connect
+    at Timeout._onTimeout [90m(/work/[39mbackend/node_modules/[4mpg-pool[24m/index.js:224:27[90m)[39m
+[90m    at listOnTimeout (node:internal/timers:685:17)[39m
+[90m    at process.processTimers (node:internal/timers:618:7)[39m
+[31m[Nest] 18  - [39m12/15/2026, 5:35:41 AM [31m  ERROR[39m [38;5;3m[ExceptionsHandler] [39mError: timeout exceeded when trying to connect
+    at Timeout._onTimeout [90m(/work/[39mbackend/node_modules/[4mpg-pool[24m/index.js:224:27[90m)[39m
+[90m    at listOnTimeout (node:internal/timers:685:17)[39m
+[90m    at process.processTimers (node:internal/timers:618:7)[39m
+[31m[Nest] 18  - [39m12/15/2026, 5:35:41 AM [31m  ERROR[39m [38;5;3m[ExceptionsHandler] [39mError: timeout exceeded when trying to connect
+    at Timeout._onTimeout [90m(/work/[39mbackend/node_modules/[4mpg-pool[24m/index.js:224:27[90m)[39m
+[90m    at listOnTimeout (node:internal/timers:685:17)[39m
+[90m    at process.processTimers (node:internal/timers:618:7)[39m
+[31m[Nest] 18  - [39m12/15/2026, 5:35:41 AM [31m  ERROR[39m [38;5;3m[ExceptionsHandler] [39mError: timeout exceeded when trying to connect
+    at Timeout._onTimeout [90m(/work/[39mbackend/node_modules/[4mpg-pool[24m/index.js:224:27[90m)[39m
+[90m    at listOnTimeout (node:internal/timers:685:17)[39m
+[90m    at process.processTimers (node:internal/timers:618:7)[39m
+[31m[Nest] 18  - [39m12/15/2026, 5:35:41 AM [31m  ERROR[39m [38;5;3m[ExceptionsHandler] [39mError: timeout exceeded when trying to connect
+    at Timeout._onTimeout [90m(/work/[39mbackend/node_modules/[4mpg-pool[24m/index.js:224:27[90m)[39m
+[90m    at listOnTimeout (node:internal/timers:685:17)[39m
+[90m    at process.processTimers (node:internal/timers:618:7)[39m
+[31m[Nest] 18  - [39m12/15/2026, 5:35:41 AM [31m  ERROR[39m [38;5;3m[ExceptionsHandler] [39mError: timeout exceeded when trying to connect
+    at Timeout._onTimeout [90m(/work/[39mbackend/node_modules/[4mpg-pool[24m/index.js:224:27[90m)[39m
+[90m    at listOnTimeout (node:internal/timers:685:17)[39m
+[90m    at process.processTimers (node:internal/timers:618:7)[39m
+2026-12-15T05:36:02.849Z burst 80000-initial seq 1046839 received 80000/80000 p95ms 1355 main p95 1355 worker p95 null
+2026-12-15T05:36:25.860Z burst 80000-initial seq 1046840 received 80000/80000 p95ms 1797 main p95 1797 worker p95 null
+2026-12-15T05:36:35.019Z stage done 80000-initial median total p95ms 1797 order p95ms 13371
+2026-12-15T05:36:35.020Z starting second worker at 80000 connections
+2026-12-15T05:36:36.415Z worker ready, assignment enabled
+2026-12-15T05:36:36.423Z settle 30000 ms at 80000
+2026-12-15T05:37:06.485Z measure 60000 ms at 80000
+2026-12-15T05:37:17.778Z burst 80000-after-worker seq 1046841 received 80000/80000 p95ms 2092 main p95 2092 worker p95 null
+2026-12-15T05:37:40.904Z burst 80000-after-worker seq 1046842 received 80000/80000 p95ms 1772 main p95 1772 worker p95 null
+2026-12-15T05:38:04.232Z burst 80000-after-worker seq 1046843 received 80000/80000 p95ms 2081 main p95 2081 worker p95 null
+[31m[Nest] 18  - [39m12/15/2026, 5:38:05 AM [31m  ERROR[39m [38;5;3m[ExceptionsHandler] [39mError: timeout exceeded when trying to connect
+    at Timeout._onTimeout [90m(/work/[39mbackend/node_modules/[4mpg-pool[24m/index.js:224:27[90m)[39m
+[90m    at listOnTimeout (node:internal/timers:685:17)[39m
+[90m    at process.processTimers (node:internal/timers:618:7)[39m
+[31m[Nest] 18  - [39m12/15/2026, 5:38:05 AM [31m  ERROR[39m [38;5;3m[ExceptionsHandler] [39mError: timeout exceeded when trying to connect
+    at Timeout._onTimeout [90m(/work/[39mbackend/node_modules/[4mpg-pool[24m/index.js:224:27[90m)[39m
+[90m    at listOnTimeout (node:internal/timers:685:17)[39m
+[90m    at process.processTimers (node:internal/timers:618:7)[39m
+[31m[Nest] 18  - [39m12/15/2026, 5:38:05 AM [31m  ERROR[39m [38;5;3m[ExceptionsHandler] [39mError: timeout exceeded when trying to connect
+    at Timeout._onTimeout [90m(/work/[39mbackend/node_modules/[4mpg-pool[24m/index.js:224:27[90m)[39m
+[90m    at listOnTimeout (node:internal/timers:685:17)[39m
+[90m    at process.processTimers (node:internal/timers:618:7)[39m
+[31m[Nest] 18  - [39m12/15/2026, 5:38:05 AM [31m  ERROR[39m [38;5;3m[ExceptionsHandler] [39mError: timeout exceeded when trying to connect
+    at Timeout._onTimeout [90m(/work/[39mbackend/node_modules/[4mpg-pool[24m/index.js:224:27[90m)[39m
+[90m    at listOnTimeout (node:internal/timers:685:17)[39m
+[90m    at process.processTimers (node:internal/timers:618:7)[39m
+[31m[Nest] 18  - [39m12/15/2026, 5:38:05 AM [31m  ERROR[39m [38;5;3m[ExceptionsHandler] [39mError: timeout exceeded when trying to connect
+    at Timeout._onTimeout [90m(/work/[39mbackend/node_modules/[4mpg-pool[24m/index.js:224:27[90m)[39m
+[90m    at listOnTimeout (node:internal/timers:685:17)[39m
+[90m    at process.processTimers (node:internal/timers:618:7)[39m
+[31m[Nest] 18  - [39m12/15/2026, 5:38:05 AM [31m  ERROR[39m [38;5;3m[ExceptionsHandler] [39mError: timeout exceeded when trying to connect
+    at Timeout._onTimeout [90m(/work/[39mbackend/node_modules/[4mpg-pool[24m/index.js:224:27[90m)[39m
+[90m    at listOnTimeout (node:internal/timers:685:17)[39m
+[90m    at process.processTimers (node:internal/timers:618:7)[39m
+[31m[Nest] 18  - [39m12/15/2026, 5:38:05 AM [31m  ERROR[39m [38;5;3m[ExceptionsHandler] [39mError: timeout exceeded when trying to connect
+    at Timeout._onTimeout [90m(/work/[39mbackend/node_modules/[4mpg-pool[24m/index.js:224:27[90m)[39m
+[90m    at listOnTimeout (node:internal/timers:685:17)[39m
+[90m    at process.processTimers (node:internal/timers:618:7)[39m
+[31m[Nest] 18  - [39m12/15/2026, 5:38:05 AM [31m  ERROR[39m [38;5;3m[ExceptionsHandler] [39mError: timeout exceeded when trying to connect
+    at Timeout._onTimeout [90m(/work/[39mbackend/node_modules/[4mpg-pool[24m/index.js:224:27[90m)[39m
+[90m    at listOnTimeout (node:internal/timers:685:17)[39m
+[90m    at process.processTimers (node:internal/timers:618:7)[39m
+[31m[Nest] 18  - [39m12/15/2026, 5:38:05 AM [31m  ERROR[39m [38;5;3m[ExceptionsHandler] [39mError: timeout exceeded when trying to connect
+    at Timeout._onTimeout [90m(/work/[39mbackend/node_modules/[4mpg-pool[24m/index.js:224:27[90m)[39m
+[90m    at listOnTimeout (node:internal/timers:685:17)[39m
+[90m    at process.processTimers (node:internal/timers:618:7)[39m
+[31m[Nest] 18  - [39m12/15/2026, 5:38:05 AM [31m  ERROR[39m [38;5;3m[ExceptionsHandler] [39mError: timeout exceeded when trying to connect
+    at Timeout._onTimeout [90m(/work/[39mbackend/node_modules/[4mpg-pool[24m/index.js:224:27[90m)[39m
+[90m    at listOnTimeout (node:internal/timers:685:17)[39m
+[90m    at process.processTimers (node:internal/timers:618:7)[39m
+[31m[Nest] 18  - [39m12/15/2026, 5:38:05 AM [31m  ERROR[39m [38;5;3m[ExceptionsHandler] [39mError: timeout exceeded when trying to connect
+    at Timeout._onTimeout [90m(/work/[39mbackend/node_modules/[4mpg-pool[24m/index.js:224:27[90m)[39m
+[90m    at listOnTimeout (node:internal/timers:685:17)[39m
+[90m    at process.processTimers (node:internal/timers:618:7)[39m
+[31m[Nest] 18  - [39m12/15/2026, 5:38:05 AM [31m  ERROR[39m [38;5;3m[ExceptionsHandler] [39mError: timeout exceeded when trying to connect
+    at Timeout._onTimeout [90m(/work/[39mbackend/node_modules/[4mpg-pool[24m/index.js:224:27[90m)[39m
+[90m    at listOnTimeout (node:internal/timers:685:17)[39m
+[90m    at process.processTimers (node:internal/timers:618:7)[39m
+[31m[Nest] 18  - [39m12/15/2026, 5:38:05 AM [31m  ERROR[39m [38;5;3m[ExceptionsHandler] [39mError: timeout exceeded when trying to connect
+    at Timeout._onTimeout [90m(/work/[39mbackend/node_modules/[4mpg-pool[24m/index.js:224:27[90m)[39m
+[90m    at listOnTimeout (node:internal/timers:685:17)[39m
+[90m    at process.processTimers (node:internal/timers:618:7)[39m
+[31m[Nest] 18  - [39m12/15/2026, 5:38:05 AM [31m  ERROR[39m [38;5;3m[ExceptionsHandler] [39mError: timeout exceeded when trying to connect
+    at Timeout._onTimeout [90m(/work/[39mbackend/node_modules/[4mpg-pool[24m/index.js:224:27[90m)[39m
+[90m    at listOnTimeout (node:internal/timers:685:17)[39m
+[90m    at process.processTimers (node:internal/timers:618:7)[39m
+[31m[Nest] 18  - [39m12/15/2026, 5:38:05 AM [31m  ERROR[39m [38;5;3m[ExceptionsHandler] [39mError: timeout exceeded when trying to connect
+    at Timeout._onTimeout [90m(/work/[39mbackend/node_modules/[4mpg-pool[24m/index.js:224:27[90m)[39m
+[90m    at listOnTimeout (node:internal/timers:685:17)[39m
+[90m    at process.processTimers (node:internal/timers:618:7)[39m
+[31m[Nest] 18  - [39m12/15/2026, 5:38:05 AM [31m  ERROR[39m [38;5;3m[ExceptionsHandler] [39mError: timeout exceeded when trying to connect
+    at Timeout._onTimeout [90m(/work/[39mbackend/node_modules/[4mpg-pool[24m/index.js:224:27[90m)[39m
+[90m    at listOnTimeout (node:internal/timers:685:17)[39m
+[90m    at process.processTimers (node:internal/timers:618:7)[39m
+[31m[Nest] 18  - [39m12/15/2026, 5:38:05 AM [31m  ERROR[39m [38;5;3m[ExceptionsHandler] [39mError: timeout exceeded when trying to connect
+    at Timeout._onTimeout [90m(/work/[39mbackend/node_modules/[4mpg-pool[24m/index.js:224:27[90m)[39m
+[90m    at listOnTimeout (node:internal/timers:685:17)[39m
+[90m    at process.processTimers (node:internal/timers:618:7)[39m
+[31m[Nest] 18  - [39m12/15/2026, 5:38:05 AM [31m  ERROR[39m [38;5;3m[ExceptionsHandler] [39mError: timeout exceeded when trying to connect
+    at Timeout._onTimeout [90m(/work/[39mbackend/node_modules/[4mpg-pool[24m/index.js:224:27[90m)[39m
+[90m    at listOnTimeout (node:internal/timers:685:17)[39m
+[90m    at process.processTimers (node:internal/timers:618:7)[39m
+[31m[Nest] 18  - [39m12/15/2026, 5:38:05 AM [31m  ERROR[39m [38;5;3m[ExceptionsHandler] [39mError: timeout exceeded when trying to connect
+    at Timeout._onTimeout [90m(/work/[39mbackend/node_modules/[4mpg-pool[24m/index.js:224:27[90m)[39m
+[90m    at listOnTimeout (node:internal/timers:685:17)[39m
+[90m    at process.processTimers (node:internal/timers:618:7)[39m
+[31m[Nest] 18  - [39m12/15/2026, 5:38:05 AM [31m  ERROR[39m [38;5;3m[ExceptionsHandler] [39mError: timeout exceeded when trying to connect
+    at Timeout._onTimeout [90m(/work/[39mbackend/node_modules/[4mpg-pool[24m/index.js:224:27[90m)[39m
+[90m    at listOnTimeout (node:internal/timers:685:17)[39m
+[90m    at process.processTimers (node:internal/timers:618:7)[39m
+[31m[Nest] 18  - [39m12/15/2026, 5:38:05 AM [31m  ERROR[39m [38;5;3m[ExceptionsHandler] [39mError: timeout exceeded when trying to connect
+    at Timeout._onTimeout [90m(/work/[39mbackend/node_modules/[4mpg-pool[24m/index.js:224:27[90m)[39m
+[90m    at listOnTimeout (node:internal/timers:685:17)[39m
+[90m    at process.processTimers (node:internal/timers:618:7)[39m
+[31m[Nest] 18  - [39m12/15/2026, 5:38:05 AM [31m  ERROR[39m [38;5;3m[ExceptionsHandler] [39mError: timeout exceeded when trying to connect
+    at Timeout._onTimeout [90m(/work/[39mbackend/node_modules/[4mpg-pool[24m/index.js:224:27[90m)[39m
+[90m    at listOnTimeout (node:internal/timers:685:17)[39m
+[90m    at process.processTimers (node:internal/timers:618:7)[39m
+[31m[Nest] 18  - [39m12/15/2026, 5:38:05 AM [31m  ERROR[39m [38;5;3m[ExceptionsHandler] [39mError: timeout exceeded when trying to connect
+    at Timeout._onTimeout [90m(/work/[39mbackend/node_modules/[4mpg-pool[24m/index.js:224:27[90m)[39m
+[90m    at listOnTimeout (node:internal/timers:685:17)[39m
+[90m    at process.processTimers (node:internal/timers:618:7)[39m
+[31m[Nest] 18  - [39m12/15/2026, 5:38:05 AM [31m  ERROR[39m [38;5;3m[ExceptionsHandler] [39mError: timeout exceeded when trying to connect
+    at Timeout._onTimeout [90m(/work/[39mbackend/node_modules/[4mpg-pool[24m/index.js:224:27[90m)[39m
+[90m    at listOnTimeout (node:internal/timers:685:17)[39m
+[90m    at process.processTimers (node:internal/timers:618:7)[39m
+[31m[Nest] 18  - [39m12/15/2026, 5:38:05 AM [31m  ERROR[39m [38;5;3m[ExceptionsHandler] [39mError: timeout exceeded when trying to connect
+    at Timeout._onTimeout [90m(/work/[39mbackend/node_modules/[4mpg-pool[24m/index.js:224:27[90m)[39m
+[90m    at listOnTimeout (node:internal/timers:685:17)[39m
+[90m    at process.processTimers (node:internal/timers:618:7)[39m
+[31m[Nest] 18  - [39m12/15/2026, 5:38:05 AM [31m  ERROR[39m [38;5;3m[ExceptionsHandler] [39mError: timeout exceeded when trying to connect
+    at Timeout._onTimeout [90m(/work/[39mbackend/node_modules/[4mpg-pool[24m/index.js:224:27[90m)[39m
+[90m    at listOnTimeout (node:internal/timers:685:17)[39m
+[90m    at process.processTimers (node:internal/timers:618:7)[39m
+[31m[Nest] 18  - [39m12/15/2026, 5:38:05 AM [31m  ERROR[39m [38;5;3m[ExceptionsHandler] [39mError: timeout exceeded when trying to connect
+    at Timeout._onTimeout [90m(/work/[39mbackend/node_modules/[4mpg-pool[24m/index.js:224:27[90m)[39m
+[90m    at listOnTimeout (node:internal/timers:685:17)[39m
+[90m    at process.processTimers (node:internal/timers:618:7)[39m
+[31m[Nest] 18  - [39m12/15/2026, 5:38:06 AM [31m  ERROR[39m [38;5;3m[ExceptionsHandler] [39mError: timeout exceeded when trying to connect
+    at Timeout._onTimeout [90m(/work/[39mbackend/node_modules/[4mpg-pool[24m/index.js:224:27[90m)[39m
+[90m    at listOnTimeout (node:internal/timers:685:17)[39m
+[90m    at process.processTimers (node:internal/timers:618:7)[39m
+[31m[Nest] 18  - [39m12/15/2026, 5:38:06 AM [31m  ERROR[39m [38;5;3m[ExceptionsHandler] [39mError: timeout exceeded when trying to connect
+    at Timeout._onTimeout [90m(/work/[39mbackend/node_modules/[4mpg-pool[24m/index.js:224:27[90m)[39m
+[90m    at listOnTimeout (node:internal/timers:685:17)[39m
+[90m    at process.processTimers (node:internal/timers:618:7)[39m
+[31m[Nest] 18  - [39m12/15/2026, 5:38:06 AM [31m  ERROR[39m [38;5;3m[ExceptionsHandler] [39mError: timeout exceeded when trying to connect
+    at Timeout._onTimeout [90m(/work/[39mbackend/node_modules/[4mpg-pool[24m/index.js:224:27[90m)[39m
+[90m    at listOnTimeout (node:internal/timers:685:17)[39m
+[90m    at process.processTimers (node:internal/timers:618:7)[39m
+[31m[Nest] 18  - [39m12/15/2026, 5:38:06 AM [31m  ERROR[39m [38;5;3m[ExceptionsHandler] [39mError: timeout exceeded when trying to connect
+    at Timeout._onTimeout [90m(/work/[39mbackend/node_modules/[4mpg-pool[24m/index.js:224:27[90m)[39m
+[90m    at listOnTimeout (node:internal/timers:685:17)[39m
+[90m    at process.processTimers (node:internal/timers:618:7)[39m
+[31m[Nest] 18  - [39m12/15/2026, 5:38:06 AM [31m  ERROR[39m [38;5;3m[ExceptionsHandler] [39mError: timeout exceeded when trying to connect
+    at Timeout._onTimeout [90m(/work/[39mbackend/node_modules/[4mpg-pool[24m/index.js:224:27[90m)[39m
+[90m    at listOnTimeout (node:internal/timers:685:17)[39m
+[90m    at process.processTimers (node:internal/timers:618:7)[39m
+[31m[Nest] 18  - [39m12/15/2026, 5:38:06 AM [31m  ERROR[39m [38;5;3m[ExceptionsHandler] [39mError: timeout exceeded when trying to connect
+    at Timeout._onTimeout [90m(/work/[39mbackend/node_modules/[4mpg-pool[24m/index.js:224:27[90m)[39m
+[90m    at listOnTimeout (node:internal/timers:685:17)[39m
+[90m    at process.processTimers (node:internal/timers:618:7)[39m
+[31m[Nest] 18  - [39m12/15/2026, 5:38:06 AM [31m  ERROR[39m [38;5;3m[ExceptionsHandler] [39mError: timeout exceeded when trying to connect
+    at Timeout._onTimeout [90m(/work/[39mbackend/node_modules/[4mpg-pool[24m/index.js:224:27[90m)[39m
+[90m    at listOnTimeout (node:internal/timers:685:17)[39m
+[90m    at process.processTimers (node:internal/timers:618:7)[39m
+[31m[Nest] 18  - [39m12/15/2026, 5:38:06 AM [31m  ERROR[39m [38;5;3m[ExceptionsHandler] [39mError: timeout exceeded when trying to connect
+    at Timeout._onTimeout [90m(/work/[39mbackend/node_modules/[4mpg-pool[24m/index.js:224:27[90m)[39m
+[90m    at listOnTimeout (node:internal/timers:685:17)[39m
+[90m    at process.processTimers (node:internal/timers:618:7)[39m
+[31m[Nest] 18  - [39m12/15/2026, 5:38:06 AM [31m  ERROR[39m [38;5;3m[ExceptionsHandler] [39mError: timeout exceeded when trying to connect
+    at Timeout._onTimeout [90m(/work/[39mbackend/node_modules/[4mpg-pool[24m/index.js:224:27[90m)[39m
+[90m    at listOnTimeout (node:internal/timers:685:17)[39m
+[90m    at process.processTimers (node:internal/timers:618:7)[39m
+[31m[Nest] 18  - [39m12/15/2026, 5:38:06 AM [31m  ERROR[39m [38;5;3m[ExceptionsHandler] [39mError: timeout exceeded when trying to connect
+    at Timeout._onTimeout [90m(/work/[39mbackend/node_modules/[4mpg-pool[24m/index.js:224:27[90m)[39m
+[90m    at listOnTimeout (node:internal/timers:685:17)[39m
+[90m    at process.processTimers (node:internal/timers:618:7)[39m
+[31m[Nest] 18  - [39m12/15/2026, 5:38:06 AM [31m  ERROR[39m [38;5;3m[ExceptionsHandler] [39mError: timeout exceeded when trying to connect
+    at Timeout._onTimeout [90m(/work/[39mbackend/node_modules/[4mpg-pool[24m/index.js:224:27[90m)[39m
+[90m    at listOnTimeout (node:internal/timers:685:17)[39m
+[90m    at process.processTimers (node:internal/timers:618:7)[39m
+[31m[Nest] 18  - [39m12/15/2026, 5:38:06 AM [31m  ERROR[39m [38;5;3m[ExceptionsHandler] [39mError: timeout exceeded when trying to connect
+    at Timeout._onTimeout [90m(/work/[39mbackend/node_modules/[4mpg-pool[24m/index.js:224:27[90m)[39m
+[90m    at listOnTimeout (node:internal/timers:685:17)[39m
+[90m    at process.processTimers (node:internal/timers:618:7)[39m
+[31m[Nest] 18  - [39m12/15/2026, 5:38:06 AM [31m  ERROR[39m [38;5;3m[ExceptionsHandler] [39mError: timeout exceeded when trying to connect
+    at Timeout._onTimeout [90m(/work/[39mbackend/node_modules/[4mpg-pool[24m/index.js:224:27[90m)[39m
+[90m    at listOnTimeout (node:internal/timers:685:17)[39m
+[90m    at process.processTimers (node:internal/timers:618:7)[39m
+[31m[Nest] 18  - [39m12/15/2026, 5:38:06 AM [31m  ERROR[39m [38;5;3m[ExceptionsHandler] [39mError: timeout exceeded when trying to connect
+    at Timeout._onTimeout [90m(/work/[39mbackend/node_modules/[4mpg-pool[24m/index.js:224:27[90m)[39m
+[90m    at listOnTimeout (node:internal/timers:685:17)[39m
+[90m    at process.processTimers (node:internal/timers:618:7)[39m
+[31m[Nest] 18  - [39m12/15/2026, 5:38:06 AM [31m  ERROR[39m [38;5;3m[ExceptionsHandler] [39mError: timeout exceeded when trying to connect
+    at Timeout._onTimeout [90m(/work/[39mbackend/node_modules/[4mpg-pool[24m/index.js:224:27[90m)[39m
+[90m    at listOnTimeout (node:internal/timers:685:17)[39m
+[90m    at process.processTimers (node:internal/timers:618:7)[39m
+[31m[Nest] 18  - [39m12/15/2026, 5:38:06 AM [31m  ERROR[39m [38;5;3m[ExceptionsHandler] [39mError: timeout exceeded when trying to connect
+    at Timeout._onTimeout [90m(/work/[39mbackend/node_modules/[4mpg-pool[24m/index.js:224:27[90m)[39m
+[90m    at listOnTimeout (node:internal/timers:685:17)[39m
+[90m    at process.processTimers (node:internal/timers:618:7)[39m
+[31m[Nest] 18  - [39m12/15/2026, 5:38:06 AM [31m  ERROR[39m [38;5;3m[ExceptionsHandler] [39mError: timeout exceeded when trying to connect
+    at Timeout._onTimeout [90m(/work/[39mbackend/node_modules/[4mpg-pool[24m/index.js:224:27[90m)[39m
+[90m    at listOnTimeout (node:internal/timers:685:17)[39m
+[90m    at process.processTimers (node:internal/timers:618:7)[39m
+[31m[Nest] 18  - [39m12/15/2026, 5:38:06 AM [31m  ERROR[39m [38;5;3m[ExceptionsHandler] [39mError: timeout exceeded when trying to connect
+    at Timeout._onTimeout [90m(/work/[39mbackend/node_modules/[4mpg-pool[24m/index.js:224:27[90m)[39m
+[90m    at listOnTimeout (node:internal/timers:685:17)[39m
+[90m    at process.processTimers (node:internal/timers:618:7)[39m
+[31m[Nest] 18  - [39m12/15/2026, 5:38:06 AM [31m  ERROR[39m [38;5;3m[ExceptionsHandler] [39mError: timeout exceeded when trying to connect
+    at Timeout._onTimeout [90m(/work/[39mbackend/node_modules/[4mpg-pool[24m/index.js:224:27[90m)[39m
+[90m    at listOnTimeout (node:internal/timers:685:17)[39m
+[90m    at process.processTimers (node:internal/timers:618:7)[39m
+[31m[Nest] 18  - [39m12/15/2026, 5:38:06 AM [31m  ERROR[39m [38;5;3m[ExceptionsHandler] [39mError: timeout exceeded when trying to connect
+    at Timeout._onTimeout [90m(/work/[39mbackend/node_modules/[4mpg-pool[24m/index.js:224:27[90m)[39m
+[90m    at listOnTimeout (node:internal/timers:685:17)[39m
+[90m    at process.processTimers (node:internal/timers:618:7)[39m
+[31m[Nest] 18  - [39m12/15/2026, 5:38:06 AM [31m  ERROR[39m [38;5;3m[ExceptionsHandler] [39mError: timeout exceeded when trying to connect
+    at Timeout._onTimeout [90m(/work/[39mbackend/node_modules/[4mpg-pool[24m/index.js:224:27[90m)[39m
+[90m    at listOnTimeout (node:internal/timers:685:17)[39m
+[90m    at process.processTimers (node:internal/timers:618:7)[39m
+[31m[Nest] 18  - [39m12/15/2026, 5:38:06 AM [31m  ERROR[39m [38;5;3m[ExceptionsHandler] [39mError: timeout exceeded when trying to connect
+    at Timeout._onTimeout [90m(/work/[39mbackend/node_modules/[4mpg-pool[24m/index.js:224:27[90m)[39m
+[90m    at listOnTimeout (node:internal/timers:685:17)[39m
+[90m    at process.processTimers (node:internal/timers:618:7)[39m
+[31m[Nest] 18  - [39m12/15/2026, 5:38:06 AM [31m  ERROR[39m [38;5;3m[ExceptionsHandler] [39mError: timeout exceeded when trying to connect
+    at Timeout._onTimeout [90m(/work/[39mbackend/node_modules/[4mpg-pool[24m/index.js:224:27[90m)[39m
+[90m    at listOnTimeout (node:internal/timers:685:17)[39m
+[90m    at process.processTimers (node:internal/timers:618:7)[39m
+[31m[Nest] 18  - [39m12/15/2026, 5:38:06 AM [31m  ERROR[39m [38;5;3m[ExceptionsHandler] [39mError: timeout exceeded when trying to connect
+    at Timeout._onTimeout [90m(/work/[39mbackend/node_modules/[4mpg-pool[24m/index.js:224:27[90m)[39m
+[90m    at listOnTimeout (node:internal/timers:685:17)[39m
+[90m    at process.processTimers (node:internal/timers:618:7)[39m
+[31m[Nest] 18  - [39m12/15/2026, 5:38:06 AM [31m  ERROR[39m [38;5;3m[ExceptionsHandler] [39mError: timeout exceeded when trying to connect
+    at Timeout._onTimeout [90m(/work/[39mbackend/node_modules/[4mpg-pool[24m/index.js:224:27[90m)[39m
+[90m    at listOnTimeout (node:internal/timers:685:17)[39m
+[90m    at process.processTimers (node:internal/timers:618:7)[39m
+[31m[Nest] 18  - [39m12/15/2026, 5:38:06 AM [31m  ERROR[39m [38;5;3m[ExceptionsHandler] [39mError: timeout exceeded when trying to connect
+    at Timeout._onTimeout [90m(/work/[39mbackend/node_modules/[4mpg-pool[24m/index.js:224:27[90m)[39m
+[90m    at listOnTimeout (node:internal/timers:685:17)[39m
+[90m    at process.processTimers (node:internal/timers:618:7)[39m
+[31m[Nest] 18  - [39m12/15/2026, 5:38:06 AM [31m  ERROR[39m [38;5;3m[ExceptionsHandler] [39mError: timeout exceeded when trying to connect
+    at Timeout._onTimeout [90m(/work/[39mbackend/node_modules/[4mpg-pool[24m/index.js:224:27[90m)[39m
+[90m    at listOnTimeout (node:internal/timers:685:17)[39m
+[90m    at process.processTimers (node:internal/timers:618:7)[39m
+[31m[Nest] 18  - [39m12/15/2026, 5:38:06 AM [31m  ERROR[39m [38;5;3m[ExceptionsHandler] [39mError: timeout exceeded when trying to connect
+    at Timeout._onTimeout [90m(/work/[39mbackend/node_modules/[4mpg-pool[24m/index.js:224:27[90m)[39m
+[90m    at listOnTimeout (node:internal/timers:685:17)[39m
+[90m    at process.processTimers (node:internal/timers:618:7)[39m
+[31m[Nest] 18  - [39m12/15/2026, 5:38:06 AM [31m  ERROR[39m [38;5;3m[ExceptionsHandler] [39mError: timeout exceeded when trying to connect
+    at Timeout._onTimeout [90m(/work/[39mbackend/node_modules/[4mpg-pool[24m/index.js:224:27[90m)[39m
+[90m    at listOnTimeout (node:internal/timers:685:17)[39m
+[90m    at process.processTimers (node:internal/timers:618:7)[39m
+[31m[Nest] 18  - [39m12/15/2026, 5:38:06 AM [31m  ERROR[39m [38;5;3m[ExceptionsHandler] [39mError: timeout exceeded when trying to connect
+    at Timeout._onTimeout [90m(/work/[39mbackend/node_modules/[4mpg-pool[24m/index.js:224:27[90m)[39m
+[90m    at listOnTimeout (node:internal/timers:685:17)[39m
+[90m    at process.processTimers (node:internal/timers:618:7)[39m
+[31m[Nest] 18  - [39m12/15/2026, 5:38:06 AM [31m  ERROR[39m [38;5;3m[ExceptionsHandler] [39mError: timeout exceeded when trying to connect
+    at Timeout._onTimeout [90m(/work/[39mbackend/node_modules/[4mpg-pool[24m/index.js:224:27[90m)[39m
+[90m    at listOnTimeout (node:internal/timers:685:17)[39m
+[90m    at process.processTimers (node:internal/timers:618:7)[39m
+[31m[Nest] 18  - [39m12/15/2026, 5:38:06 AM [31m  ERROR[39m [38;5;3m[ExceptionsHandler] [39mError: timeout exceeded when trying to connect
+    at Timeout._onTimeout [90m(/work/[39mbackend/node_modules/[4mpg-pool[24m/index.js:224:27[90m)[39m
+[90m    at listOnTimeout (node:internal/timers:685:17)[39m
+[90m    at process.processTimers (node:internal/timers:618:7)[39m
+[31m[Nest] 18  - [39m12/15/2026, 5:38:06 AM [31m  ERROR[39m [38;5;3m[ExceptionsHandler] [39mError: timeout exceeded when trying to connect
+    at Timeout._onTimeout [90m(/work/[39mbackend/node_modules/[4mpg-pool[24m/index.js:224:27[90m)[39m
+[90m    at listOnTimeout (node:internal/timers:685:17)[39m
+[90m    at process.processTimers (node:internal/timers:618:7)[39m
+[31m[Nest] 18  - [39m12/15/2026, 5:38:06 AM [31m  ERROR[39m [38;5;3m[ExceptionsHandler] [39mError: timeout exceeded when trying to connect
+    at Timeout._onTimeout [90m(/work/[39mbackend/node_modules/[4mpg-pool[24m/index.js:224:27[90m)[39m
+[90m    at listOnTimeout (node:internal/timers:685:17)[39m
+[90m    at process.processTimers (node:internal/timers:618:7)[39m
+[31m[Nest] 18  - [39m12/15/2026, 5:38:06 AM [31m  ERROR[39m [38;5;3m[ExceptionsHandler] [39mError: timeout exceeded when trying to connect
+    at Timeout._onTimeout [90m(/work/[39mbackend/node_modules/[4mpg-pool[24m/index.js:224:27[90m)[39m
+[90m    at listOnTimeout (node:internal/timers:685:17)[39m
+[90m    at process.processTimers (node:internal/timers:618:7)[39m
+[31m[Nest] 18  - [39m12/15/2026, 5:38:06 AM [31m  ERROR[39m [38;5;3m[ExceptionsHandler] [39mError: timeout exceeded when trying to connect
+    at Timeout._onTimeout [90m(/work/[39mbackend/node_modules/[4mpg-pool[24m/index.js:224:27[90m)[39m
+[90m    at listOnTimeout (node:internal/timers:685:17)[39m
+[90m    at process.processTimers (node:internal/timers:618:7)[39m
+[31m[Nest] 18  - [39m12/15/2026, 5:38:06 AM [31m  ERROR[39m [38;5;3m[ExceptionsHandler] [39mError: timeout exceeded when trying to connect
+    at Timeout._onTimeout [90m(/work/[39mbackend/node_modules/[4mpg-pool[24m/index.js:224:27[90m)[39m
+[90m    at listOnTimeout (node:internal/timers:685:17)[39m
+[90m    at process.processTimers (node:internal/timers:618:7)[39m
+[31m[Nest] 18  - [39m12/15/2026, 5:38:06 AM [31m  ERROR[39m [38;5;3m[ExceptionsHandler] [39mError: timeout exceeded when trying to connect
+    at Timeout._onTimeout [90m(/work/[39mbackend/node_modules/[4mpg-pool[24m/index.js:224:27[90m)[39m
+[90m    at listOnTimeout (node:internal/timers:685:17)[39m
+[90m    at process.processTimers (node:internal/timers:618:7)[39m
+[31m[Nest] 18  - [39m12/15/2026, 5:38:06 AM [31m  ERROR[39m [38;5;3m[ExceptionsHandler] [39mError: timeout exceeded when trying to connect
+    at Timeout._onTimeout [90m(/work/[39mbackend/node_modules/[4mpg-pool[24m/index.js:224:27[90m)[39m
+[90m    at listOnTimeout (node:internal/timers:685:17)[39m
+[90m    at process.processTimers (node:internal/timers:618:7)[39m
+[31m[Nest] 18  - [39m12/15/2026, 5:38:06 AM [31m  ERROR[39m [38;5;3m[ExceptionsHandler] [39mError: timeout exceeded when trying to connect
+    at Timeout._onTimeout [90m(/work/[39mbackend/node_modules/[4mpg-pool[24m/index.js:224:27[90m)[39m
+[90m    at listOnTimeout (node:internal/timers:685:17)[39m
+[90m    at process.processTimers (node:internal/timers:618:7)[39m
+[31m[Nest] 18  - [39m12/15/2026, 5:38:06 AM [31m  ERROR[39m [38;5;3m[ExceptionsHandler] [39mError: timeout exceeded when trying to connect
+    at Timeout._onTimeout [90m(/work/[39mbackend/node_modules/[4mpg-pool[24m/index.js:224:27[90m)[39m
+[90m    at listOnTimeout (node:internal/timers:685:17)[39m
+[90m    at process.processTimers (node:internal/timers:618:7)[39m
+[31m[Nest] 18  - [39m12/15/2026, 5:38:06 AM [31m  ERROR[39m [38;5;3m[ExceptionsHandler] [39mError: timeout exceeded when trying to connect
+    at Timeout._onTimeout [90m(/work/[39mbackend/node_modules/[4mpg-pool[24m/index.js:224:27[90m)[39m
+[90m    at listOnTimeout (node:internal/timers:685:17)[39m
+[90m    at process.processTimers (node:internal/timers:618:7)[39m
+[31m[Nest] 18  - [39m12/15/2026, 5:38:06 AM [31m  ERROR[39m [38;5;3m[ExceptionsHandler] [39mError: timeout exceeded when trying to connect
+    at Timeout._onTimeout [90m(/work/[39mbackend/node_modules/[4mpg-pool[24m/index.js:224:27[90m)[39m
+[90m    at listOnTimeout (node:internal/timers:685:17)[39m
+[90m    at process.processTimers (node:internal/timers:618:7)[39m
+[31m[Nest] 18  - [39m12/15/2026, 5:38:06 AM [31m  ERROR[39m [38;5;3m[ExceptionsHandler] [39mError: timeout exceeded when trying to connect
+    at Timeout._onTimeout [90m(/work/[39mbackend/node_modules/[4mpg-pool[24m/index.js:224:27[90m)[39m
+[90m    at listOnTimeout (node:internal/timers:685:17)[39m
+[90m    at process.processTimers (node:internal/timers:618:7)[39m
+[31m[Nest] 18  - [39m12/15/2026, 5:38:06 AM [31m  ERROR[39m [38;5;3m[ExceptionsHandler] [39mError: timeout exceeded when trying to connect
+    at Timeout._onTimeout [90m(/work/[39mbackend/node_modules/[4mpg-pool[24m/index.js:224:27[90m)[39m
+[90m    at listOnTimeout (node:internal/timers:685:17)[39m
+[90m    at process.processTimers (node:internal/timers:618:7)[39m
+[31m[Nest] 18  - [39m12/15/2026, 5:38:06 AM [31m  ERROR[39m [38;5;3m[ExceptionsHandler] [39mError: timeout exceeded when trying to connect
+    at Timeout._onTimeout [90m(/work/[39mbackend/node_modules/[4mpg-pool[24m/index.js:224:27[90m)[39m
+[90m    at listOnTimeout (node:internal/timers:685:17)[39m
+[90m    at process.processTimers (node:internal/timers:618:7)[39m
+[31m[Nest] 18  - [39m12/15/2026, 5:38:06 AM [31m  ERROR[39m [38;5;3m[ExceptionsHandler] [39mError: timeout exceeded when trying to connect
+    at Timeout._onTimeout [90m(/work/[39mbackend/node_modules/[4mpg-pool[24m/index.js:224:27[90m)[39m
+[90m    at listOnTimeout (node:internal/timers:685:17)[39m
+[90m    at process.processTimers (node:internal/timers:618:7)[39m
+[31m[Nest] 18  - [39m12/15/2026, 5:38:06 AM [31m  ERROR[39m [38;5;3m[ExceptionsHandler] [39mError: timeout exceeded when trying to connect
+    at Timeout._onTimeout [90m(/work/[39mbackend/node_modules/[4mpg-pool[24m/index.js:224:27[90m)[39m
+[90m    at listOnTimeout (node:internal/timers:685:17)[39m
+[90m    at process.processTimers (node:internal/timers:618:7)[39m
+[31m[Nest] 18  - [39m12/15/2026, 5:38:06 AM [31m  ERROR[39m [38;5;3m[ExceptionsHandler] [39mError: timeout exceeded when trying to connect
+    at Timeout._onTimeout [90m(/work/[39mbackend/node_modules/[4mpg-pool[24m/index.js:224:27[90m)[39m
+[90m    at listOnTimeout (node:internal/timers:685:17)[39m
+[90m    at process.processTimers (node:internal/timers:618:7)[39m
+[31m[Nest] 18  - [39m12/15/2026, 5:38:06 AM [31m  ERROR[39m [38;5;3m[ExceptionsHandler] [39mError: timeout exceeded when trying to connect
+    at Timeout._onTimeout [90m(/work/[39mbackend/node_modules/[4mpg-pool[24m/index.js:224:27[90m)[39m
+[90m    at listOnTimeout (node:internal/timers:685:17)[39m
+[90m    at process.processTimers (node:internal/timers:618:7)[39m
+[31m[Nest] 18  - [39m12/15/2026, 5:38:06 AM [31m  ERROR[39m [38;5;3m[ExceptionsHandler] [39mError: timeout exceeded when trying to connect
+    at Timeout._onTimeout [90m(/work/[39mbackend/node_modules/[4mpg-pool[24m/index.js:224:27[90m)[39m
+[90m    at listOnTimeout (node:internal/timers:685:17)[39m
+[90m    at process.processTimers (node:internal/timers:618:7)[39m
+[31m[Nest] 18  - [39m12/15/2026, 5:38:06 AM [31m  ERROR[39m [38;5;3m[ExceptionsHandler] [39mError: timeout exceeded when trying to connect
+    at Timeout._onTimeout [90m(/work/[39mbackend/node_modules/[4mpg-pool[24m/index.js:224:27[90m)[39m
+[90m    at listOnTimeout (node:internal/timers:685:17)[39m
+[90m    at process.processTimers (node:internal/timers:618:7)[39m
+[31m[Nest] 18  - [39m12/15/2026, 5:38:06 AM [31m  ERROR[39m [38;5;3m[ExceptionsHandler] [39mError: timeout exceeded when trying to connect
+    at Timeout._onTimeout [90m(/work/[39mbackend/node_modules/[4mpg-pool[24m/index.js:224:27[90m)[39m
+[90m    at listOnTimeout (node:internal/timers:685:17)[39m
+[90m    at process.processTimers (node:internal/timers:618:7)[39m
+[31m[Nest] 18  - [39m12/15/2026, 5:38:06 AM [31m  ERROR[39m [38;5;3m[ExceptionsHandler] [39mError: timeout exceeded when trying to connect
+    at Timeout._onTimeout [90m(/work/[39mbackend/node_modules/[4mpg-pool[24m/index.js:224:27[90m)[39m
+[90m    at listOnTimeout (node:internal/timers:685:17)[39m
+[90m    at process.processTimers (node:internal/timers:618:7)[39m
+[31m[Nest] 18  - [39m12/15/2026, 5:38:06 AM [31m  ERROR[39m [38;5;3m[ExceptionsHandler] [39mError: timeout exceeded when trying to connect
+    at Timeout._onTimeout [90m(/work/[39mbackend/node_modules/[4mpg-pool[24m/index.js:224:27[90m)[39m
+[90m    at listOnTimeout (node:internal/timers:685:17)[39m
+[90m    at process.processTimers (node:internal/timers:618:7)[39m
+[31m[Nest] 18  - [39m12/15/2026, 5:38:06 AM [31m  ERROR[39m [38;5;3m[ExceptionsHandler] [39mError: timeout exceeded when trying to connect
+    at Timeout._onTimeout [90m(/work/[39mbackend/node_modules/[4mpg-pool[24m/index.js:224:27[90m)[39m
+[90m    at listOnTimeout (node:internal/timers:685:17)[39m
+[90m    at process.processTimers (node:internal/timers:618:7)[39m
+[31m[Nest] 18  - [39m12/15/2026, 5:38:06 AM [31m  ERROR[39m [38;5;3m[ExceptionsHandler] [39mError: timeout exceeded when trying to connect
+    at Timeout._onTimeout [90m(/work/[39mbackend/node_modules/[4mpg-pool[24m/index.js:224:27[90m)[39m
+[90m    at listOnTimeout (node:internal/timers:685:17)[39m
+[90m    at process.processTimers (node:internal/timers:618:7)[39m
+[31m[Nest] 18  - [39m12/15/2026, 5:38:06 AM [31m  ERROR[39m [38;5;3m[ExceptionsHandler] [39mError: timeout exceeded when trying to connect
+    at Timeout._onTimeout [90m(/work/[39mbackend/node_modules/[4mpg-pool[24m/index.js:224:27[90m)[39m
+[90m    at listOnTimeout (node:internal/timers:685:17)[39m
+[90m    at process.processTimers (node:internal/timers:618:7)[39m
+[31m[Nest] 18  - [39m12/15/2026, 5:38:06 AM [31m  ERROR[39m [38;5;3m[ExceptionsHandler] [39mError: timeout exceeded when trying to connect
+    at Timeout._onTimeout [90m(/work/[39mbackend/node_modules/[4mpg-pool[24m/index.js:224:27[90m)[39m
+[90m    at listOnTimeout (node:internal/timers:685:17)[39m
+[90m    at process.processTimers (node:internal/timers:618:7)[39m
+[31m[Nest] 18  - [39m12/15/2026, 5:38:06 AM [31m  ERROR[39m [38;5;3m[ExceptionsHandler] [39mError: timeout exceeded when trying to connect
+    at Timeout._onTimeout [90m(/work/[39mbackend/node_modules/[4mpg-pool[24m/index.js:224:27[90m)[39m
+[90m    at listOnTimeout (node:internal/timers:685:17)[39m
+[90m    at process.processTimers (node:internal/timers:618:7)[39m
+[31m[Nest] 18  - [39m12/15/2026, 5:38:06 AM [31m  ERROR[39m [38;5;3m[ExceptionsHandler] [39mError: timeout exceeded when trying to connect
+    at Timeout._onTimeout [90m(/work/[39mbackend/node_modules/[4mpg-pool[24m/index.js:224:27[90m)[39m
+[90m    at listOnTimeout (node:internal/timers:685:17)[39m
+[90m    at process.processTimers (node:internal/timers:618:7)[39m
+[31m[Nest] 18  - [39m12/15/2026, 5:38:06 AM [31m  ERROR[39m [38;5;3m[ExceptionsHandler] [39mError: timeout exceeded when trying to connect
+    at Timeout._onTimeout [90m(/work/[39mbackend/node_modules/[4mpg-pool[24m/index.js:224:27[90m)[39m
+[90m    at listOnTimeout (node:internal/timers:685:17)[39m
+[90m    at process.processTimers (node:internal/timers:618:7)[39m
+[31m[Nest] 18  - [39m12/15/2026, 5:38:06 AM [31m  ERROR[39m [38;5;3m[ExceptionsHandler] [39mError: timeout exceeded when trying to connect
+    at Timeout._onTimeout [90m(/work/[39mbackend/node_modules/[4mpg-pool[24m/index.js:224:27[90m)[39m
+[90m    at listOnTimeout (node:internal/timers:685:17)[39m
+[90m    at process.processTimers (node:internal/timers:618:7)[39m
+[31m[Nest] 18  - [39m12/15/2026, 5:38:06 AM [31m  ERROR[39m [38;5;3m[ExceptionsHandler] [39mError: timeout exceeded when trying to connect
+    at Timeout._onTimeout [90m(/work/[39mbackend/node_modules/[4mpg-pool[24m/index.js:224:27[90m)[39m
+[90m    at listOnTimeout (node:internal/timers:685:17)[39m
+[90m    at process.processTimers (node:internal/timers:618:7)[39m
+[31m[Nest] 18  - [39m12/15/2026, 5:38:06 AM [31m  ERROR[39m [38;5;3m[ExceptionsHandler] [39mError: timeout exceeded when trying to connect
+    at Timeout._onTimeout [90m(/work/[39mbackend/node_modules/[4mpg-pool[24m/index.js:224:27[90m)[39m
+[90m    at listOnTimeout (node:internal/timers:685:17)[39m
+[90m    at process.processTimers (node:internal/timers:618:7)[39m
+[31m[Nest] 18  - [39m12/15/2026, 5:38:06 AM [31m  ERROR[39m [38;5;3m[ExceptionsHandler] [39mError: timeout exceeded when trying to connect
+    at Timeout._onTimeout [90m(/work/[39mbackend/node_modules/[4mpg-pool[24m/index.js:224:27[90m)[39m
+[90m    at listOnTimeout (node:internal/timers:685:17)[39m
+[90m    at process.processTimers (node:internal/timers:618:7)[39m
+[31m[Nest] 18  - [39m12/15/2026, 5:38:06 AM [31m  ERROR[39m [38;5;3m[ExceptionsHandler] [39mError: timeout exceeded when trying to connect
+    at Timeout._onTimeout [90m(/work/[39mbackend/node_modules/[4mpg-pool[24m/index.js:224:27[90m)[39m
+[90m    at listOnTimeout (node:internal/timers:685:17)[39m
+[90m    at process.processTimers (node:internal/timers:618:7)[39m
+[31m[Nest] 18  - [39m12/15/2026, 5:38:06 AM [31m  ERROR[39m [38;5;3m[ExceptionsHandler] [39mError: timeout exceeded when trying to connect
+    at Timeout._onTimeout [90m(/work/[39mbackend/node_modules/[4mpg-pool[24m/index.js:224:27[90m)[39m
+[90m    at listOnTimeout (node:internal/timers:685:17)[39m
+[90m    at process.processTimers (node:internal/timers:618:7)[39m
+[31m[Nest] 18  - [39m12/15/2026, 5:38:06 AM [31m  ERROR[39m [38;5;3m[ExceptionsHandler] [39mError: timeout exceeded when trying to connect
+    at Timeout._onTimeout [90m(/work/[39mbackend/node_modules/[4mpg-pool[24m/index.js:224:27[90m)[39m
+[90m    at listOnTimeout (node:internal/timers:685:17)[39m
+[90m    at process.processTimers (node:internal/timers:618:7)[39m
+[31m[Nest] 18  - [39m12/15/2026, 5:38:06 AM [31m  ERROR[39m [38;5;3m[ExceptionsHandler] [39mError: timeout exceeded when trying to connect
+    at Timeout._onTimeout [90m(/work/[39mbackend/node_modules/[4mpg-pool[24m/index.js:224:27[90m)[39m
+[90m    at listOnTimeout (node:internal/timers:685:17)[39m
+[90m    at process.processTimers (node:internal/timers:618:7)[39m
+[31m[Nest] 18  - [39m12/15/2026, 5:38:06 AM [31m  ERROR[39m [38;5;3m[ExceptionsHandler] [39mError: timeout exceeded when trying to connect
+    at Timeout._onTimeout [90m(/work/[39mbackend/node_modules/[4mpg-pool[24m/index.js:224:27[90m)[39m
+[90m    at listOnTimeout (node:internal/timers:685:17)[39m
+[90m    at process.processTimers (node:internal/timers:618:7)[39m
+[31m[Nest] 18  - [39m12/15/2026, 5:38:06 AM [31m  ERROR[39m [38;5;3m[ExceptionsHandler] [39mError: timeout exceeded when trying to connect
+    at Timeout._onTimeout [90m(/work/[39mbackend/node_modules/[4mpg-pool[24m/index.js:224:27[90m)[39m
+[90m    at listOnTimeout (node:internal/timers:685:17)[39m
+[90m    at process.processTimers (node:internal/timers:618:7)[39m
+[31m[Nest] 18  - [39m12/15/2026, 5:38:06 AM [31m  ERROR[39m [38;5;3m[ExceptionsHandler] [39mError: timeout exceeded when trying to connect
+    at Timeout._onTimeout [90m(/work/[39mbackend/node_modules/[4mpg-pool[24m/index.js:224:27[90m)[39m
+[90m    at listOnTimeout (node:internal/timers:685:17)[39m
+[90m    at process.processTimers (node:internal/timers:618:7)[39m
+[31m[Nest] 18  - [39m12/15/2026, 5:38:06 AM [31m  ERROR[39m [38;5;3m[ExceptionsHandler] [39mError: timeout exceeded when trying to connect
+    at Timeout._onTimeout [90m(/work/[39mbackend/node_modules/[4mpg-pool[24m/index.js:224:27[90m)[39m
+[90m    at listOnTimeout (node:internal/timers:685:17)[39m
+[90m    at process.processTimers (node:internal/timers:618:7)[39m
+[31m[Nest] 18  - [39m12/15/2026, 5:38:06 AM [31m  ERROR[39m [38;5;3m[ExceptionsHandler] [39mError: timeout exceeded when trying to connect
+    at Timeout._onTimeout [90m(/work/[39mbackend/node_modules/[4mpg-pool[24m/index.js:224:27[90m)[39m
+[90m    at listOnTimeout (node:internal/timers:685:17)[39m
+[90m    at process.processTimers (node:internal/timers:618:7)[39m
+[31m[Nest] 18  - [39m12/15/2026, 5:38:06 AM [31m  ERROR[39m [38;5;3m[ExceptionsHandler] [39mError: timeout exceeded when trying to connect
+    at Timeout._onTimeout [90m(/work/[39mbackend/node_modules/[4mpg-pool[24m/index.js:224:27[90m)[39m
+[90m    at listOnTimeout (node:internal/timers:685:17)[39m
+[90m    at process.processTimers (node:internal/timers:618:7)[39m
+[31m[Nest] 18  - [39m12/15/2026, 5:38:06 AM [31m  ERROR[39m [38;5;3m[ExceptionsHandler] [39mError: timeout exceeded when trying to connect
+    at Timeout._onTimeout [90m(/work/[39mbackend/node_modules/[4mpg-pool[24m/index.js:224:27[90m)[39m
+[90m    at listOnTimeout (node:internal/timers:685:17)[39m
+[90m    at process.processTimers (node:internal/timers:618:7)[39m
+[31m[Nest] 18  - [39m12/15/2026, 5:38:06 AM [31m  ERROR[39m [38;5;3m[ExceptionsHandler] [39mError: timeout exceeded when trying to connect
+    at Timeout._onTimeout [90m(/work/[39mbackend/node_modules/[4mpg-pool[24m/index.js:224:27[90m)[39m
+[90m    at listOnTimeout (node:internal/timers:685:17)[39m
+[90m    at process.processTimers (node:internal/timers:618:7)[39m
+[31m[Nest] 18  - [39m12/15/2026, 5:38:06 AM [31m  ERROR[39m [38;5;3m[ExceptionsHandler] [39mError: timeout exceeded when trying to connect
+    at Timeout._onTimeout [90m(/work/[39mbackend/node_modules/[4mpg-pool[24m/index.js:224:27[90m)[39m
+[90m    at listOnTimeout (node:internal/timers:685:17)[39m
+[90m    at process.processTimers (node:internal/timers:618:7)[39m
+[31m[Nest] 18  - [39m12/15/2026, 5:38:06 AM [31m  ERROR[39m [38;5;3m[ExceptionsHandler] [39mError: timeout exceeded when trying to connect
+    at Timeout._onTimeout [90m(/work/[39mbackend/node_modules/[4mpg-pool[24m/index.js:224:27[90m)[39m
+[90m    at listOnTimeout (node:internal/timers:685:17)[39m
+[90m    at process.processTimers (node:internal/timers:618:7)[39m
+[31m[Nest] 18  - [39m12/15/2026, 5:38:06 AM [31m  ERROR[39m [38;5;3m[ExceptionsHandler] [39mError: timeout exceeded when trying to connect
+    at Timeout._onTimeout [90m(/work/[39mbackend/node_modules/[4mpg-pool[24m/index.js:224:27[90m)[39m
+[90m    at listOnTimeout (node:internal/timers:685:17)[39m
+[90m    at process.processTimers (node:internal/timers:618:7)[39m
+[31m[Nest] 18  - [39m12/15/2026, 5:38:06 AM [31m  ERROR[39m [38;5;3m[ExceptionsHandler] [39mError: timeout exceeded when trying to connect
+    at Timeout._onTimeout [90m(/work/[39mbackend/node_modules/[4mpg-pool[24m/index.js:224:27[90m)[39m
+[90m    at listOnTimeout (node:internal/timers:685:17)[39m
+[90m    at process.processTimers (node:internal/timers:618:7)[39m
+[31m[Nest] 18  - [39m12/15/2026, 5:38:07 AM [31m  ERROR[39m [38;5;3m[ExceptionsHandler] [39mError: timeout exceeded when trying to connect
+    at Timeout._onTimeout [90m(/work/[39mbackend/node_modules/[4mpg-pool[24m/index.js:224:27[90m)[39m
+[90m    at listOnTimeout (node:internal/timers:685:17)[39m
+[90m    at process.processTimers (node:internal/timers:618:7)[39m
+[31m[Nest] 18  - [39m12/15/2026, 5:38:07 AM [31m  ERROR[39m [38;5;3m[ExceptionsHandler] [39mError: timeout exceeded when trying to connect
+    at Timeout._onTimeout [90m(/work/[39mbackend/node_modules/[4mpg-pool[24m/index.js:224:27[90m)[39m
+[90m    at listOnTimeout (node:internal/timers:685:17)[39m
+[90m    at process.processTimers (node:internal/timers:618:7)[39m
+2026-12-15T05:38:13.403Z stage done 80000-after-worker median total p95ms 2081 order p95ms 13218
+2026-12-15T05:38:13.416Z ramping to 90000 at 1000 /s
+[31m[Nest] 18  - [39m12/15/2026, 5:38:20 AM [31m  ERROR[39m [38;5;3m[ExceptionsHandler] [39mError: timeout exceeded when trying to connect
+    at Timeout._onTimeout [90m(/work/[39mbackend/node_modules/[4mpg-pool[24m/index.js:224:27[90m)[39m
+[90m    at listOnTimeout (node:internal/timers:685:17)[39m
+[90m    at process.processTimers (node:internal/timers:618:7)[39m
+[31m[Nest] 18  - [39m12/15/2026, 5:38:20 AM [31m  ERROR[39m [38;5;3m[ExceptionsHandler] [39mError: timeout exceeded when trying to connect
+    at Timeout._onTimeout [90m(/work/[39mbackend/node_modules/[4mpg-pool[24m/index.js:224:27[90m)[39m
+[90m    at listOnTimeout (node:internal/timers:685:17)[39m
+[90m    at process.processTimers (node:internal/timers:618:7)[39m
+[31m[Nest] 18  - [39m12/15/2026, 5:38:20 AM [31m  ERROR[39m [38;5;3m[ExceptionsHandler] [39mError: timeout exceeded when trying to connect
+    at Timeout._onTimeout [90m(/work/[39mbackend/node_modules/[4mpg-pool[24m/index.js:224:27[90m)[39m
+[90m    at listOnTimeout (node:internal/timers:685:17)[39m
+[90m    at process.processTimers (node:internal/timers:618:7)[39m
+[31m[Nest] 18  - [39m12/15/2026, 5:38:20 AM [31m  ERROR[39m [38;5;3m[ExceptionsHandler] [39mError: timeout exceeded when trying to connect
+    at Timeout._onTimeout [90m(/work/[39mbackend/node_modules/[4mpg-pool[24m/index.js:224:27[90m)[39m
+[90m    at listOnTimeout (node:internal/timers:685:17)[39m
+[90m    at process.processTimers (node:internal/timers:618:7)[39m
+[31m[Nest] 18  - [39m12/15/2026, 5:38:20 AM [31m  ERROR[39m [38;5;3m[ExceptionsHandler] [39mError: timeout exceeded when trying to connect
+    at Timeout._onTimeout [90m(/work/[39mbackend/node_modules/[4mpg-pool[24m/index.js:224:27[90m)[39m
+[90m    at listOnTimeout (node:internal/timers:685:17)[39m
+[90m    at process.processTimers (node:internal/timers:618:7)[39m
+[31m[Nest] 18  - [39m12/15/2026, 5:38:20 AM [31m  ERROR[39m [38;5;3m[ExceptionsHandler] [39mError: timeout exceeded when trying to connect
+    at Timeout._onTimeout [90m(/work/[39mbackend/node_modules/[4mpg-pool[24m/index.js:224:27[90m)[39m
+[90m    at listOnTimeout (node:internal/timers:685:17)[39m
+[90m    at process.processTimers (node:internal/timers:618:7)[39m
+[31m[Nest] 18  - [39m12/15/2026, 5:38:20 AM [31m  ERROR[39m [38;5;3m[ExceptionsHandler] [39mError: timeout exceeded when trying to connect
+    at Timeout._onTimeout [90m(/work/[39mbackend/node_modules/[4mpg-pool[24m/index.js:224:27[90m)[39m
+[90m    at listOnTimeout (node:internal/timers:685:17)[39m
+[90m    at process.processTimers (node:internal/timers:618:7)[39m
+[31m[Nest] 18  - [39m12/15/2026, 5:38:20 AM [31m  ERROR[39m [38;5;3m[ExceptionsHandler] [39mError: timeout exceeded when trying to connect
+    at Timeout._onTimeout [90m(/work/[39mbackend/node_modules/[4mpg-pool[24m/index.js:224:27[90m)[39m
+[90m    at listOnTimeout (node:internal/timers:685:17)[39m
+[90m    at process.processTimers (node:internal/timers:618:7)[39m
+[31m[Nest] 18  - [39m12/15/2026, 5:38:20 AM [31m  ERROR[39m [38;5;3m[ExceptionsHandler] [39mError: timeout exceeded when trying to connect
+    at Timeout._onTimeout [90m(/work/[39mbackend/node_modules/[4mpg-pool[24m/index.js:224:27[90m)[39m
+[90m    at listOnTimeout (node:internal/timers:685:17)[39m
+[90m    at process.processTimers (node:internal/timers:618:7)[39m
+[31m[Nest] 18  - [39m12/15/2026, 5:38:20 AM [31m  ERROR[39m [38;5;3m[ExceptionsHandler] [39mError: timeout exceeded when trying to connect
+    at Timeout._onTimeout [90m(/work/[39mbackend/node_modules/[4mpg-pool[24m/index.js:224:27[90m)[39m
+[90m    at listOnTimeout (node:internal/timers:685:17)[39m
+[90m    at process.processTimers (node:internal/timers:618:7)[39m
+[31m[Nest] 18  - [39m12/15/2026, 5:38:20 AM [31m  ERROR[39m [38;5;3m[ExceptionsHandler] [39mError: timeout exceeded when trying to connect
+    at Timeout._onTimeout [90m(/work/[39mbackend/node_modules/[4mpg-pool[24m/index.js:224:27[90m)[39m
+[90m    at listOnTimeout (node:internal/timers:685:17)[39m
+[90m    at process.processTimers (node:internal/timers:618:7)[39m
+[31m[Nest] 18  - [39m12/15/2026, 5:38:20 AM [31m  ERROR[39m [38;5;3m[ExceptionsHandler] [39mError: timeout exceeded when trying to connect
+    at Timeout._onTimeout [90m(/work/[39mbackend/node_modules/[4mpg-pool[24m/index.js:224:27[90m)[39m
+[90m    at listOnTimeout (node:internal/timers:685:17)[39m
+[90m    at process.processTimers (node:internal/timers:618:7)[39m
+[31m[Nest] 18  - [39m12/15/2026, 5:38:20 AM [31m  ERROR[39m [38;5;3m[ExceptionsHandler] [39mError: timeout exceeded when trying to connect
+    at Timeout._onTimeout [90m(/work/[39mbackend/node_modules/[4mpg-pool[24m/index.js:224:27[90m)[39m
+[90m    at listOnTimeout (node:internal/timers:685:17)[39m
+[90m    at process.processTimers (node:internal/timers:618:7)[39m
+[31m[Nest] 18  - [39m12/15/2026, 5:38:20 AM [31m  ERROR[39m [38;5;3m[ExceptionsHandler] [39mError: timeout exceeded when trying to connect
+    at Timeout._onTimeout [90m(/work/[39mbackend/node_modules/[4mpg-pool[24m/index.js:224:27[90m)[39m
+[90m    at listOnTimeout (node:internal/timers:685:17)[39m
+[90m    at process.processTimers (node:internal/timers:618:7)[39m
+[31m[Nest] 18  - [39m12/15/2026, 5:38:20 AM [31m  ERROR[39m [38;5;3m[ExceptionsHandler] [39mError: timeout exceeded when trying to connect
+    at Timeout._onTimeout [90m(/work/[39mbackend/node_modules/[4mpg-pool[24m/index.js:224:27[90m)[39m
+[90m    at listOnTimeout (node:internal/timers:685:17)[39m
+[90m    at process.processTimers (node:internal/timers:618:7)[39m
+[31m[Nest] 18  - [39m12/15/2026, 5:38:20 AM [31m  ERROR[39m [38;5;3m[ExceptionsHandler] [39mError: timeout exceeded when trying to connect
+    at Timeout._onTimeout [90m(/work/[39mbackend/node_modules/[4mpg-pool[24m/index.js:224:27[90m)[39m
+[90m    at listOnTimeout (node:internal/timers:685:17)[39m
+[90m    at process.processTimers (node:internal/timers:618:7)[39m
+[31m[Nest] 18  - [39m12/15/2026, 5:38:20 AM [31m  ERROR[39m [38;5;3m[ExceptionsHandler] [39mError: timeout exceeded when trying to connect
+    at Timeout._onTimeout [90m(/work/[39mbackend/node_modules/[4mpg-pool[24m/index.js:224:27[90m)[39m
+[90m    at listOnTimeout (node:internal/timers:685:17)[39m
+[90m    at process.processTimers (node:internal/timers:618:7)[39m
+[31m[Nest] 18  - [39m12/15/2026, 5:38:20 AM [31m  ERROR[39m [38;5;3m[ExceptionsHandler] [39mError: timeout exceeded when trying to connect
+    at Timeout._onTimeout [90m(/work/[39mbackend/node_modules/[4mpg-pool[24m/index.js:224:27[90m)[39m
+[90m    at listOnTimeout (node:internal/timers:685:17)[39m
+[90m    at process.processTimers (node:internal/timers:618:7)[39m
+[31m[Nest] 18  - [39m12/15/2026, 5:38:20 AM [31m  ERROR[39m [38;5;3m[ExceptionsHandler] [39mError: timeout exceeded when trying to connect
+    at Timeout._onTimeout [90m(/work/[39mbackend/node_modules/[4mpg-pool[24m/index.js:224:27[90m)[39m
+[90m    at listOnTimeout (node:internal/timers:685:17)[39m
+[90m    at process.processTimers (node:internal/timers:618:7)[39m
+[31m[Nest] 18  - [39m12/15/2026, 5:38:20 AM [31m  ERROR[39m [38;5;3m[ExceptionsHandler] [39mError: timeout exceeded when trying to connect
+    at Timeout._onTimeout [90m(/work/[39mbackend/node_modules/[4mpg-pool[24m/index.js:224:27[90m)[39m
+[90m    at listOnTimeout (node:internal/timers:685:17)[39m
+[90m    at process.processTimers (node:internal/timers:618:7)[39m
+[31m[Nest] 18  - [39m12/15/2026, 5:38:20 AM [31m  ERROR[39m [38;5;3m[ExceptionsHandler] [39mError: timeout exceeded when trying to connect
+    at Timeout._onTimeout [90m(/work/[39mbackend/node_modules/[4mpg-pool[24m/index.js:224:27[90m)[39m
+[90m    at listOnTimeout (node:internal/timers:685:17)[39m
+[90m    at process.processTimers (node:internal/timers:618:7)[39m
+[31m[Nest] 18  - [39m12/15/2026, 5:38:20 AM [31m  ERROR[39m [38;5;3m[ExceptionsHandler] [39mError: timeout exceeded when trying to connect
+    at Timeout._onTimeout [90m(/work/[39mbackend/node_modules/[4mpg-pool[24m/index.js:224:27[90m)[39m
+[90m    at listOnTimeout (node:internal/timers:685:17)[39m
+[90m    at process.processTimers (node:internal/timers:618:7)[39m
+[31m[Nest] 18  - [39m12/15/2026, 5:38:20 AM [31m  ERROR[39m [38;5;3m[ExceptionsHandler] [39mError: timeout exceeded when trying to connect
+    at Timeout._onTimeout [90m(/work/[39mbackend/node_modules/[4mpg-pool[24m/index.js:224:27[90m)[39m
+[90m    at listOnTimeout (node:internal/timers:685:17)[39m
+[90m    at process.processTimers (node:internal/timers:618:7)[39m
+[31m[Nest] 18  - [39m12/15/2026, 5:38:20 AM [31m  ERROR[39m [38;5;3m[ExceptionsHandler] [39mError: timeout exceeded when trying to connect
+    at Timeout._onTimeout [90m(/work/[39mbackend/node_modules/[4mpg-pool[24m/index.js:224:27[90m)[39m
+[90m    at listOnTimeout (node:internal/timers:685:17)[39m
+[90m    at process.processTimers (node:internal/timers:618:7)[39m
+[31m[Nest] 18  - [39m12/15/2026, 5:38:20 AM [31m  ERROR[39m [38;5;3m[ExceptionsHandler] [39mError: timeout exceeded when trying to connect
+    at Timeout._onTimeout [90m(/work/[39mbackend/node_modules/[4mpg-pool[24m/index.js:224:27[90m)[39m
+[90m    at listOnTimeout (node:internal/timers:685:17)[39m
+[90m    at process.processTimers (node:internal/timers:618:7)[39m
+[31m[Nest] 18  - [39m12/15/2026, 5:38:20 AM [31m  ERROR[39m [38;5;3m[ExceptionsHandler] [39mError: timeout exceeded when trying to connect
+    at Timeout._onTimeout [90m(/work/[39mbackend/node_modules/[4mpg-pool[24m/index.js:224:27[90m)[39m
+[90m    at listOnTimeout (node:internal/timers:685:17)[39m
+[90m    at process.processTimers (node:internal/timers:618:7)[39m
+[31m[Nest] 18  - [39m12/15/2026, 5:38:20 AM [31m  ERROR[39m [38;5;3m[ExceptionsHandler] [39mError: timeout exceeded when trying to connect
+    at Timeout._onTimeout [90m(/work/[39mbackend/node_modules/[4mpg-pool[24m/index.js:224:27[90m)[39m
+[90m    at listOnTimeout (node:internal/timers:685:17)[39m
+[90m    at process.processTimers (node:internal/timers:618:7)[39m
+[31m[Nest] 18  - [39m12/15/2026, 5:38:20 AM [31m  ERROR[39m [38;5;3m[ExceptionsHandler] [39mError: timeout exceeded when trying to connect
+    at Timeout._onTimeout [90m(/work/[39mbackend/node_modules/[4mpg-pool[24m/index.js:224:27[90m)[39m
+[90m    at listOnTimeout (node:internal/timers:685:17)[39m
+[90m    at process.processTimers (node:internal/timers:618:7)[39m
+[31m[Nest] 18  - [39m12/15/2026, 5:38:20 AM [31m  ERROR[39m [38;5;3m[ExceptionsHandler] [39mError: timeout exceeded when trying to connect
+    at Timeout._onTimeout [90m(/work/[39mbackend/node_modules/[4mpg-pool[24m/index.js:224:27[90m)[39m
+[90m    at listOnTimeout (node:internal/timers:685:17)[39m
+[90m    at process.processTimers (node:internal/timers:618:7)[39m
+[31m[Nest] 18  - [39m12/15/2026, 5:38:20 AM [31m  ERROR[39m [38;5;3m[ExceptionsHandler] [39mError: timeout exceeded when trying to connect
+    at Timeout._onTimeout [90m(/work/[39mbackend/node_modules/[4mpg-pool[24m/index.js:224:27[90m)[39m
+[90m    at listOnTimeout (node:internal/timers:685:17)[39m
+[90m    at process.processTimers (node:internal/timers:618:7)[39m
+[31m[Nest] 18  - [39m12/15/2026, 5:38:20 AM [31m  ERROR[39m [38;5;3m[ExceptionsHandler] [39mError: timeout exceeded when trying to connect
+    at Timeout._onTimeout [90m(/work/[39mbackend/node_modules/[4mpg-pool[24m/index.js:224:27[90m)[39m
+[90m    at listOnTimeout (node:internal/timers:685:17)[39m
+[90m    at process.processTimers (node:internal/timers:618:7)[39m
+[31m[Nest] 18  - [39m12/15/2026, 5:38:20 AM [31m  ERROR[39m [38;5;3m[ExceptionsHandler] [39mError: timeout exceeded when trying to connect
+    at Timeout._onTimeout [90m(/work/[39mbackend/node_modules/[4mpg-pool[24m/index.js:224:27[90m)[39m
+[90m    at listOnTimeout (node:internal/timers:685:17)[39m
+[90m    at process.processTimers (node:internal/timers:618:7)[39m
+[31m[Nest] 18  - [39m12/15/2026, 5:38:20 AM [31m  ERROR[39m [38;5;3m[ExceptionsHandler] [39mError: timeout exceeded when trying to connect
+    at Timeout._onTimeout [90m(/work/[39mbackend/node_modules/[4mpg-pool[24m/index.js:224:27[90m)[39m
+[90m    at listOnTimeout (node:internal/timers:685:17)[39m
+[90m    at process.processTimers (node:internal/timers:618:7)[39m
+[31m[Nest] 18  - [39m12/15/2026, 5:38:20 AM [31m  ERROR[39m [38;5;3m[ExceptionsHandler] [39mError: timeout exceeded when trying to connect
+    at Timeout._onTimeout [90m(/work/[39mbackend/node_modules/[4mpg-pool[24m/index.js:224:27[90m)[39m
+[90m    at listOnTimeout (node:internal/timers:685:17)[39m
+[90m    at process.processTimers (node:internal/timers:618:7)[39m
+[31m[Nest] 18  - [39m12/15/2026, 5:38:20 AM [31m  ERROR[39m [38;5;3m[ExceptionsHandler] [39mError: timeout exceeded when trying to connect
+    at Timeout._onTimeout [90m(/work/[39mbackend/node_modules/[4mpg-pool[24m/index.js:224:27[90m)[39m
+[90m    at listOnTimeout (node:internal/timers:685:17)[39m
+[90m    at process.processTimers (node:internal/timers:618:7)[39m
+[31m[Nest] 18  - [39m12/15/2026, 5:38:20 AM [31m  ERROR[39m [38;5;3m[ExceptionsHandler] [39mError: timeout exceeded when trying to connect
+    at Timeout._onTimeout [90m(/work/[39mbackend/node_modules/[4mpg-pool[24m/index.js:224:27[90m)[39m
+[90m    at listOnTimeout (node:internal/timers:685:17)[39m
+[90m    at process.processTimers (node:internal/timers:618:7)[39m
+[31m[Nest] 18  - [39m12/15/2026, 5:38:20 AM [31m  ERROR[39m [38;5;3m[ExceptionsHandler] [39mError: timeout exceeded when trying to connect
+    at Timeout._onTimeout [90m(/work/[39mbackend/node_modules/[4mpg-pool[24m/index.js:224:27[90m)[39m
+[90m    at listOnTimeout (node:internal/timers:685:17)[39m
+[90m    at process.processTimers (node:internal/timers:618:7)[39m
+[31m[Nest] 18  - [39m12/15/2026, 5:38:20 AM [31m  ERROR[39m [38;5;3m[ExceptionsHandler] [39mError: timeout exceeded when trying to connect
+    at Timeout._onTimeout [90m(/work/[39mbackend/node_modules/[4mpg-pool[24m/index.js:224:27[90m)[39m
+[90m    at listOnTimeout (node:internal/timers:685:17)[39m
+[90m    at process.processTimers (node:internal/timers:618:7)[39m
+[31m[Nest] 18  - [39m12/15/2026, 5:38:20 AM [31m  ERROR[39m [38;5;3m[ExceptionsHandler] [39mError: timeout exceeded when trying to connect
+    at Timeout._onTimeout [90m(/work/[39mbackend/node_modules/[4mpg-pool[24m/index.js:224:27[90m)[39m
+[90m    at listOnTimeout (node:internal/timers:685:17)[39m
+[90m    at process.processTimers (node:internal/timers:618:7)[39m
+[31m[Nest] 18  - [39m12/15/2026, 5:38:20 AM [31m  ERROR[39m [38;5;3m[ExceptionsHandler] [39mError: timeout exceeded when trying to connect
+    at Timeout._onTimeout [90m(/work/[39mbackend/node_modules/[4mpg-pool[24m/index.js:224:27[90m)[39m
+[90m    at listOnTimeout (node:internal/timers:685:17)[39m
+[90m    at process.processTimers (node:internal/timers:618:7)[39m
+[31m[Nest] 18  - [39m12/15/2026, 5:38:20 AM [31m  ERROR[39m [38;5;3m[ExceptionsHandler] [39mError: timeout exceeded when trying to connect
+    at Timeout._onTimeout [90m(/work/[39mbackend/node_modules/[4mpg-pool[24m/index.js:224:27[90m)[39m
+[90m    at listOnTimeout (node:internal/timers:685:17)[39m
+[90m    at process.processTimers (node:internal/timers:618:7)[39m
+[31m[Nest] 18  - [39m12/15/2026, 5:38:20 AM [31m  ERROR[39m [38;5;3m[ExceptionsHandler] [39mError: timeout exceeded when trying to connect
+    at Timeout._onTimeout [90m(/work/[39mbackend/node_modules/[4mpg-pool[24m/index.js:224:27[90m)[39m
+[90m    at listOnTimeout (node:internal/timers:685:17)[39m
+[90m    at process.processTimers (node:internal/timers:618:7)[39m
+[31m[Nest] 18  - [39m12/15/2026, 5:38:20 AM [31m  ERROR[39m [38;5;3m[ExceptionsHandler] [39mError: timeout exceeded when trying to connect
+    at Timeout._onTimeout [90m(/work/[39mbackend/node_modules/[4mpg-pool[24m/index.js:224:27[90m)[39m
+[90m    at listOnTimeout (node:internal/timers:685:17)[39m
+[90m    at process.processTimers (node:internal/timers:618:7)[39m
+[31m[Nest] 18  - [39m12/15/2026, 5:38:20 AM [31m  ERROR[39m [38;5;3m[ExceptionsHandler] [39mError: timeout exceeded when trying to connect
+    at Timeout._onTimeout [90m(/work/[39mbackend/node_modules/[4mpg-pool[24m/index.js:224:27[90m)[39m
+[90m    at listOnTimeout (node:internal/timers:685:17)[39m
+[90m    at process.processTimers (node:internal/timers:618:7)[39m
+[31m[Nest] 18  - [39m12/15/2026, 5:38:20 AM [31m  ERROR[39m [38;5;3m[ExceptionsHandler] [39mError: timeout exceeded when trying to connect
+    at Timeout._onTimeout [90m(/work/[39mbackend/node_modules/[4mpg-pool[24m/index.js:224:27[90m)[39m
+[90m    at listOnTimeout (node:internal/timers:685:17)[39m
+[90m    at process.processTimers (node:internal/timers:618:7)[39m
+[31m[Nest] 18  - [39m12/15/2026, 5:38:20 AM [31m  ERROR[39m [38;5;3m[ExceptionsHandler] [39mError: timeout exceeded when trying to connect
+    at Timeout._onTimeout [90m(/work/[39mbackend/node_modules/[4mpg-pool[24m/index.js:224:27[90m)[39m
+[90m    at listOnTimeout (node:internal/timers:685:17)[39m
+[90m    at process.processTimers (node:internal/timers:618:7)[39m
+[31m[Nest] 18  - [39m12/15/2026, 5:38:20 AM [31m  ERROR[39m [38;5;3m[ExceptionsHandler] [39mError: timeout exceeded when trying to connect
+    at Timeout._onTimeout [90m(/work/[39mbackend/node_modules/[4mpg-pool[24m/index.js:224:27[90m)[39m
+[90m    at listOnTimeout (node:internal/timers:685:17)[39m
+[90m    at process.processTimers (node:internal/timers:618:7)[39m
+[31m[Nest] 18  - [39m12/15/2026, 5:38:20 AM [31m  ERROR[39m [38;5;3m[ExceptionsHandler] [39mError: timeout exceeded when trying to connect
+    at Timeout._onTimeout [90m(/work/[39mbackend/node_modules/[4mpg-pool[24m/index.js:224:27[90m)[39m
+[90m    at listOnTimeout (node:internal/timers:685:17)[39m
+[90m    at process.processTimers (node:internal/timers:618:7)[39m
+[31m[Nest] 18  - [39m12/15/2026, 5:38:20 AM [31m  ERROR[39m [38;5;3m[ExceptionsHandler] [39mError: timeout exceeded when trying to connect
+    at Timeout._onTimeout [90m(/work/[39mbackend/node_modules/[4mpg-pool[24m/index.js:224:27[90m)[39m
+[90m    at listOnTimeout (node:internal/timers:685:17)[39m
+[90m    at process.processTimers (node:internal/timers:618:7)[39m
+[31m[Nest] 18  - [39m12/15/2026, 5:38:20 AM [31m  ERROR[39m [38;5;3m[ExceptionsHandler] [39mError: timeout exceeded when trying to connect
+    at Timeout._onTimeout [90m(/work/[39mbackend/node_modules/[4mpg-pool[24m/index.js:224:27[90m)[39m
+[90m    at listOnTimeout (node:internal/timers:685:17)[39m
+[90m    at process.processTimers (node:internal/timers:618:7)[39m
+[31m[Nest] 18  - [39m12/15/2026, 5:38:20 AM [31m  ERROR[39m [38;5;3m[ExceptionsHandler] [39mError: timeout exceeded when trying to connect
+    at Timeout._onTimeout [90m(/work/[39mbackend/node_modules/[4mpg-pool[24m/index.js:224:27[90m)[39m
+[90m    at listOnTimeout (node:internal/timers:685:17)[39m
+[90m    at process.processTimers (node:internal/timers:618:7)[39m
+[31m[Nest] 18  - [39m12/15/2026, 5:38:20 AM [31m  ERROR[39m [38;5;3m[ExceptionsHandler] [39mError: timeout exceeded when trying to connect
+    at Timeout._onTimeout [90m(/work/[39mbackend/node_modules/[4mpg-pool[24m/index.js:224:27[90m)[39m
+[90m    at listOnTimeout (node:internal/timers:685:17)[39m
+[90m    at process.processTimers (node:internal/timers:618:7)[39m
+[31m[Nest] 18  - [39m12/15/2026, 5:38:20 AM [31m  ERROR[39m [38;5;3m[ExceptionsHandler] [39mError: timeout exceeded when trying to connect
+    at Timeout._onTimeout [90m(/work/[39mbackend/node_modules/[4mpg-pool[24m/index.js:224:27[90m)[39m
+[90m    at listOnTimeout (node:internal/timers:685:17)[39m
+[90m    at process.processTimers (node:internal/timers:618:7)[39m
+[31m[Nest] 18  - [39m12/15/2026, 5:38:20 AM [31m  ERROR[39m [38;5;3m[ExceptionsHandler] [39mError: timeout exceeded when trying to connect
+    at Timeout._onTimeout [90m(/work/[39mbackend/node_modules/[4mpg-pool[24m/index.js:224:27[90m)[39m
+[90m    at listOnTimeout (node:internal/timers:685:17)[39m
+[90m    at process.processTimers (node:internal/timers:618:7)[39m
+[31m[Nest] 18  - [39m12/15/2026, 5:38:20 AM [31m  ERROR[39m [38;5;3m[ExceptionsHandler] [39mError: timeout exceeded when trying to connect
+    at Timeout._onTimeout [90m(/work/[39mbackend/node_modules/[4mpg-pool[24m/index.js:224:27[90m)[39m
+[90m    at listOnTimeout (node:internal/timers:685:17)[39m
+[90m    at process.processTimers (node:internal/timers:618:7)[39m
+[31m[Nest] 18  - [39m12/15/2026, 5:38:20 AM [31m  ERROR[39m [38;5;3m[ExceptionsHandler] [39mError: timeout exceeded when trying to connect
+    at Timeout._onTimeout [90m(/work/[39mbackend/node_modules/[4mpg-pool[24m/index.js:224:27[90m)[39m
+[90m    at listOnTimeout (node:internal/timers:685:17)[39m
+[90m    at process.processTimers (node:internal/timers:618:7)[39m
+[31m[Nest] 18  - [39m12/15/2026, 5:38:20 AM [31m  ERROR[39m [38;5;3m[ExceptionsHandler] [39mError: timeout exceeded when trying to connect
+    at Timeout._onTimeout [90m(/work/[39mbackend/node_modules/[4mpg-pool[24m/index.js:224:27[90m)[39m
+[90m    at listOnTimeout (node:internal/timers:685:17)[39m
+[90m    at process.processTimers (node:internal/timers:618:7)[39m
+[31m[Nest] 18  - [39m12/15/2026, 5:38:20 AM [31m  ERROR[39m [38;5;3m[ExceptionsHandler] [39mError: timeout exceeded when trying to connect
+    at Timeout._onTimeout [90m(/work/[39mbackend/node_modules/[4mpg-pool[24m/index.js:224:27[90m)[39m
+[90m    at listOnTimeout (node:internal/timers:685:17)[39m
+[90m    at process.processTimers (node:internal/timers:618:7)[39m
+[31m[Nest] 18  - [39m12/15/2026, 5:38:20 AM [31m  ERROR[39m [38;5;3m[ExceptionsHandler] [39mError: timeout exceeded when trying to connect
+    at Timeout._onTimeout [90m(/work/[39mbackend/node_modules/[4mpg-pool[24m/index.js:224:27[90m)[39m
+[90m    at listOnTimeout (node:internal/timers:685:17)[39m
+[90m    at process.processTimers (node:internal/timers:618:7)[39m
+[31m[Nest] 18  - [39m12/15/2026, 5:38:20 AM [31m  ERROR[39m [38;5;3m[ExceptionsHandler] [39mError: timeout exceeded when trying to connect
+    at Timeout._onTimeout [90m(/work/[39mbackend/node_modules/[4mpg-pool[24m/index.js:224:27[90m)[39m
+[90m    at listOnTimeout (node:internal/timers:685:17)[39m
+[90m    at process.processTimers (node:internal/timers:618:7)[39m
+[31m[Nest] 18  - [39m12/15/2026, 5:38:20 AM [31m  ERROR[39m [38;5;3m[ExceptionsHandler] [39mError: timeout exceeded when trying to connect
+    at Timeout._onTimeout [90m(/work/[39mbackend/node_modules/[4mpg-pool[24m/index.js:224:27[90m)[39m
+[90m    at listOnTimeout (node:internal/timers:685:17)[39m
+[90m    at process.processTimers (node:internal/timers:618:7)[39m
+[31m[Nest] 18  - [39m12/15/2026, 5:38:20 AM [31m  ERROR[39m [38;5;3m[ExceptionsHandler] [39mError: timeout exceeded when trying to connect
+    at Timeout._onTimeout [90m(/work/[39mbackend/node_modules/[4mpg-pool[24m/index.js:224:27[90m)[39m
+[90m    at listOnTimeout (node:internal/timers:685:17)[39m
+[90m    at process.processTimers (node:internal/timers:618:7)[39m
+[31m[Nest] 18  - [39m12/15/2026, 5:38:20 AM [31m  ERROR[39m [38;5;3m[ExceptionsHandler] [39mError: timeout exceeded when trying to connect
+    at Timeout._onTimeout [90m(/work/[39mbackend/node_modules/[4mpg-pool[24m/index.js:224:27[90m)[39m
+[90m    at listOnTimeout (node:internal/timers:685:17)[39m
+[90m    at process.processTimers (node:internal/timers:618:7)[39m
+[31m[Nest] 18  - [39m12/15/2026, 5:38:20 AM [31m  ERROR[39m [38;5;3m[ExceptionsHandler] [39mError: timeout exceeded when trying to connect
+    at Timeout._onTimeout [90m(/work/[39mbackend/node_modules/[4mpg-pool[24m/index.js:224:27[90m)[39m
+[90m    at listOnTimeout (node:internal/timers:685:17)[39m
+[90m    at process.processTimers (node:internal/timers:618:7)[39m
+[31m[Nest] 18  - [39m12/15/2026, 5:38:20 AM [31m  ERROR[39m [38;5;3m[ExceptionsHandler] [39mError: timeout exceeded when trying to connect
+    at Timeout._onTimeout [90m(/work/[39mbackend/node_modules/[4mpg-pool[24m/index.js:224:27[90m)[39m
+[90m    at listOnTimeout (node:internal/timers:685:17)[39m
+[90m    at process.processTimers (node:internal/timers:618:7)[39m
+[31m[Nest] 18  - [39m12/15/2026, 5:38:20 AM [31m  ERROR[39m [38;5;3m[ExceptionsHandler] [39mError: timeout exceeded when trying to connect
+    at Timeout._onTimeout [90m(/work/[39mbackend/node_modules/[4mpg-pool[24m/index.js:224:27[90m)[39m
+[90m    at listOnTimeout (node:internal/timers:685:17)[39m
+[90m    at process.processTimers (node:internal/timers:618:7)[39m
+[31m[Nest] 18  - [39m12/15/2026, 5:38:20 AM [31m  ERROR[39m [38;5;3m[ExceptionsHandler] [39mError: timeout exceeded when trying to connect
+    at Timeout._onTimeout [90m(/work/[39mbackend/node_modules/[4mpg-pool[24m/index.js:224:27[90m)[39m
+[90m    at listOnTimeout (node:internal/timers:685:17)[39m
+[90m    at process.processTimers (node:internal/timers:618:7)[39m
+[31m[Nest] 18  - [39m12/15/2026, 5:38:20 AM [31m  ERROR[39m [38;5;3m[ExceptionsHandler] [39mError: timeout exceeded when trying to connect
+    at Timeout._onTimeout [90m(/work/[39mbackend/node_modules/[4mpg-pool[24m/index.js:224:27[90m)[39m
+[90m    at listOnTimeout (node:internal/timers:685:17)[39m
+[90m    at process.processTimers (node:internal/timers:618:7)[39m
+[31m[Nest] 18  - [39m12/15/2026, 5:38:20 AM [31m  ERROR[39m [38;5;3m[ExceptionsHandler] [39mError: timeout exceeded when trying to connect
+    at Timeout._onTimeout [90m(/work/[39mbackend/node_modules/[4mpg-pool[24m/index.js:224:27[90m)[39m
+[90m    at listOnTimeout (node:internal/timers:685:17)[39m
+[90m    at process.processTimers (node:internal/timers:618:7)[39m
+[31m[Nest] 18  - [39m12/15/2026, 5:38:20 AM [31m  ERROR[39m [38;5;3m[ExceptionsHandler] [39mError: timeout exceeded when trying to connect
+    at Timeout._onTimeout [90m(/work/[39mbackend/node_modules/[4mpg-pool[24m/index.js:224:27[90m)[39m
+[90m    at listOnTimeout (node:internal/timers:685:17)[39m
+[90m    at process.processTimers (node:internal/timers:618:7)[39m
+[31m[Nest] 18  - [39m12/15/2026, 5:38:20 AM [31m  ERROR[39m [38;5;3m[ExceptionsHandler] [39mError: timeout exceeded when trying to connect
+    at Timeout._onTimeout [90m(/work/[39mbackend/node_modules/[4mpg-pool[24m/index.js:224:27[90m)[39m
+[90m    at listOnTimeout (node:internal/timers:685:17)[39m
+[90m    at process.processTimers (node:internal/timers:618:7)[39m
+[31m[Nest] 18  - [39m12/15/2026, 5:38:20 AM [31m  ERROR[39m [38;5;3m[ExceptionsHandler] [39mError: timeout exceeded when trying to connect
+    at Timeout._onTimeout [90m(/work/[39mbackend/node_modules/[4mpg-pool[24m/index.js:224:27[90m)[39m
+[90m    at listOnTimeout (node:internal/timers:685:17)[39m
+[90m    at process.processTimers (node:internal/timers:618:7)[39m
+[31m[Nest] 18  - [39m12/15/2026, 5:38:20 AM [31m  ERROR[39m [38;5;3m[ExceptionsHandler] [39mError: timeout exceeded when trying to connect
+    at Timeout._onTimeout [90m(/work/[39mbackend/node_modules/[4mpg-pool[24m/index.js:224:27[90m)[39m
+[90m    at listOnTimeout (node:internal/timers:685:17)[39m
+[90m    at process.processTimers (node:internal/timers:618:7)[39m
+[31m[Nest] 18  - [39m12/15/2026, 5:38:20 AM [31m  ERROR[39m [38;5;3m[ExceptionsHandler] [39mError: timeout exceeded when trying to connect
+    at Timeout._onTimeout [90m(/work/[39mbackend/node_modules/[4mpg-pool[24m/index.js:224:27[90m)[39m
+[90m    at listOnTimeout (node:internal/timers:685:17)[39m
+[90m    at process.processTimers (node:internal/timers:618:7)[39m
+[31m[Nest] 18  - [39m12/15/2026, 5:38:20 AM [31m  ERROR[39m [38;5;3m[ExceptionsHandler] [39mError: timeout exceeded when trying to connect
+    at Timeout._onTimeout [90m(/work/[39mbackend/node_modules/[4mpg-pool[24m/index.js:224:27[90m)[39m
+[90m    at listOnTimeout (node:internal/timers:685:17)[39m
+[90m    at process.processTimers (node:internal/timers:618:7)[39m
+[31m[Nest] 18  - [39m12/15/2026, 5:38:20 AM [31m  ERROR[39m [38;5;3m[ExceptionsHandler] [39mError: timeout exceeded when trying to connect
+    at Timeout._onTimeout [90m(/work/[39mbackend/node_modules/[4mpg-pool[24m/index.js:224:27[90m)[39m
+[90m    at listOnTimeout (node:internal/timers:685:17)[39m
+[90m    at process.processTimers (node:internal/timers:618:7)[39m
+[31m[Nest] 18  - [39m12/15/2026, 5:38:20 AM [31m  ERROR[39m [38;5;3m[ExceptionsHandler] [39mError: timeout exceeded when trying to connect
+    at Timeout._onTimeout [90m(/work/[39mbackend/node_modules/[4mpg-pool[24m/index.js:224:27[90m)[39m
+[90m    at listOnTimeout (node:internal/timers:685:17)[39m
+[90m    at process.processTimers (node:internal/timers:618:7)[39m
+[31m[Nest] 18  - [39m12/15/2026, 5:38:20 AM [31m  ERROR[39m [38;5;3m[ExceptionsHandler] [39mError: timeout exceeded when trying to connect
+    at Timeout._onTimeout [90m(/work/[39mbackend/node_modules/[4mpg-pool[24m/index.js:224:27[90m)[39m
+[90m    at listOnTimeout (node:internal/timers:685:17)[39m
+[90m    at process.processTimers (node:internal/timers:618:7)[39m
+[31m[Nest] 18  - [39m12/15/2026, 5:38:20 AM [31m  ERROR[39m [38;5;3m[ExceptionsHandler] [39mError: timeout exceeded when trying to connect
+    at Timeout._onTimeout [90m(/work/[39mbackend/node_modules/[4mpg-pool[24m/index.js:224:27[90m)[39m
+[90m    at listOnTimeout (node:internal/timers:685:17)[39m
+[90m    at process.processTimers (node:internal/timers:618:7)[39m
+[31m[Nest] 18  - [39m12/15/2026, 5:38:20 AM [31m  ERROR[39m [38;5;3m[ExceptionsHandler] [39mError: timeout exceeded when trying to connect
+    at Timeout._onTimeout [90m(/work/[39mbackend/node_modules/[4mpg-pool[24m/index.js:224:27[90m)[39m
+[90m    at listOnTimeout (node:internal/timers:685:17)[39m
+[90m    at process.processTimers (node:internal/timers:618:7)[39m
+[31m[Nest] 18  - [39m12/15/2026, 5:38:20 AM [31m  ERROR[39m [38;5;3m[ExceptionsHandler] [39mError: timeout exceeded when trying to connect
+    at Timeout._onTimeout [90m(/work/[39mbackend/node_modules/[4mpg-pool[24m/index.js:224:27[90m)[39m
+[90m    at listOnTimeout (node:internal/timers:685:17)[39m
+[90m    at process.processTimers (node:internal/timers:618:7)[39m
+[31m[Nest] 18  - [39m12/15/2026, 5:38:20 AM [31m  ERROR[39m [38;5;3m[ExceptionsHandler] [39mError: timeout exceeded when trying to connect
+    at Timeout._onTimeout [90m(/work/[39mbackend/node_modules/[4mpg-pool[24m/index.js:224:27[90m)[39m
+[90m    at listOnTimeout (node:internal/timers:685:17)[39m
+[90m    at process.processTimers (node:internal/timers:618:7)[39m
+[31m[Nest] 18  - [39m12/15/2026, 5:38:20 AM [31m  ERROR[39m [38;5;3m[ExceptionsHandler] [39mError: timeout exceeded when trying to connect
+    at Timeout._onTimeout [90m(/work/[39mbackend/node_modules/[4mpg-pool[24m/index.js:224:27[90m)[39m
+[90m    at listOnTimeout (node:internal/timers:685:17)[39m
+[90m    at process.processTimers (node:internal/timers:618:7)[39m
+[31m[Nest] 18  - [39m12/15/2026, 5:38:20 AM [31m  ERROR[39m [38;5;3m[ExceptionsHandler] [39mError: timeout exceeded when trying to connect
+    at Timeout._onTimeout [90m(/work/[39mbackend/node_modules/[4mpg-pool[24m/index.js:224:27[90m)[39m
+[90m    at listOnTimeout (node:internal/timers:685:17)[39m
+[90m    at process.processTimers (node:internal/timers:618:7)[39m
+[31m[Nest] 18  - [39m12/15/2026, 5:38:20 AM [31m  ERROR[39m [38;5;3m[ExceptionsHandler] [39mError: timeout exceeded when trying to connect
+    at Timeout._onTimeout [90m(/work/[39mbackend/node_modules/[4mpg-pool[24m/index.js:224:27[90m)[39m
+[90m    at listOnTimeout (node:internal/timers:685:17)[39m
+[90m    at process.processTimers (node:internal/timers:618:7)[39m
+[31m[Nest] 18  - [39m12/15/2026, 5:38:20 AM [31m  ERROR[39m [38;5;3m[ExceptionsHandler] [39mError: timeout exceeded when trying to connect
+    at Timeout._onTimeout [90m(/work/[39mbackend/node_modules/[4mpg-pool[24m/index.js:224:27[90m)[39m
+[90m    at listOnTimeout (node:internal/timers:685:17)[39m
+[90m    at process.processTimers (node:internal/timers:618:7)[39m
+[31m[Nest] 18  - [39m12/15/2026, 5:38:20 AM [31m  ERROR[39m [38;5;3m[ExceptionsHandler] [39mError: timeout exceeded when trying to connect
+    at Timeout._onTimeout [90m(/work/[39mbackend/node_modules/[4mpg-pool[24m/index.js:224:27[90m)[39m
+[90m    at listOnTimeout (node:internal/timers:685:17)[39m
+[90m    at process.processTimers (node:internal/timers:618:7)[39m
+[31m[Nest] 18  - [39m12/15/2026, 5:38:20 AM [31m  ERROR[39m [38;5;3m[ExceptionsHandler] [39mError: timeout exceeded when trying to connect
+    at Timeout._onTimeout [90m(/work/[39mbackend/node_modules/[4mpg-pool[24m/index.js:224:27[90m)[39m
+[90m    at listOnTimeout (node:internal/timers:685:17)[39m
+[90m    at process.processTimers (node:internal/timers:618:7)[39m
+[31m[Nest] 18  - [39m12/15/2026, 5:38:20 AM [31m  ERROR[39m [38;5;3m[ExceptionsHandler] [39mError: timeout exceeded when trying to connect
+    at Timeout._onTimeout [90m(/work/[39mbackend/node_modules/[4mpg-pool[24m/index.js:224:27[90m)[39m
+[90m    at listOnTimeout (node:internal/timers:685:17)[39m
+[90m    at process.processTimers (node:internal/timers:618:7)[39m
+[31m[Nest] 18  - [39m12/15/2026, 5:38:20 AM [31m  ERROR[39m [38;5;3m[ExceptionsHandler] [39mError: timeout exceeded when trying to connect
+    at Timeout._onTimeout [90m(/work/[39mbackend/node_modules/[4mpg-pool[24m/index.js:224:27[90m)[39m
+[90m    at listOnTimeout (node:internal/timers:685:17)[39m
+[90m    at process.processTimers (node:internal/timers:618:7)[39m
+[31m[Nest] 18  - [39m12/15/2026, 5:38:20 AM [31m  ERROR[39m [38;5;3m[ExceptionsHandler] [39mError: timeout exceeded when trying to connect
+    at Timeout._onTimeout [90m(/work/[39mbackend/node_modules/[4mpg-pool[24m/index.js:224:27[90m)[39m
+[90m    at listOnTimeout (node:internal/timers:685:17)[39m
+[90m    at process.processTimers (node:internal/timers:618:7)[39m
+[31m[Nest] 18  - [39m12/15/2026, 5:38:20 AM [31m  ERROR[39m [38;5;3m[ExceptionsHandler] [39mError: timeout exceeded when trying to connect
+    at Timeout._onTimeout [90m(/work/[39mbackend/node_modules/[4mpg-pool[24m/index.js:224:27[90m)[39m
+[90m    at listOnTimeout (node:internal/timers:685:17)[39m
+[90m    at process.processTimers (node:internal/timers:618:7)[39m
+[31m[Nest] 18  - [39m12/15/2026, 5:38:20 AM [31m  ERROR[39m [38;5;3m[ExceptionsHandler] [39mError: timeout exceeded when trying to connect
+    at Timeout._onTimeout [90m(/work/[39mbackend/node_modules/[4mpg-pool[24m/index.js:224:27[90m)[39m
+[90m    at listOnTimeout (node:internal/timers:685:17)[39m
+[90m    at process.processTimers (node:internal/timers:618:7)[39m
+[31m[Nest] 18  - [39m12/15/2026, 5:38:20 AM [31m  ERROR[39m [38;5;3m[ExceptionsHandler] [39mError: timeout exceeded when trying to connect
+    at Timeout._onTimeout [90m(/work/[39mbackend/node_modules/[4mpg-pool[24m/index.js:224:27[90m)[39m
+[90m    at listOnTimeout (node:internal/timers:685:17)[39m
+[90m    at process.processTimers (node:internal/timers:618:7)[39m
+[31m[Nest] 18  - [39m12/15/2026, 5:38:20 AM [31m  ERROR[39m [38;5;3m[ExceptionsHandler] [39mError: timeout exceeded when trying to connect
+    at Timeout._onTimeout [90m(/work/[39mbackend/node_modules/[4mpg-pool[24m/index.js:224:27[90m)[39m
+[90m    at listOnTimeout (node:internal/timers:685:17)[39m
+[90m    at process.processTimers (node:internal/timers:618:7)[39m
+[31m[Nest] 18  - [39m12/15/2026, 5:38:20 AM [31m  ERROR[39m [38;5;3m[ExceptionsHandler] [39mError: timeout exceeded when trying to connect
+    at Timeout._onTimeout [90m(/work/[39mbackend/node_modules/[4mpg-pool[24m/index.js:224:27[90m)[39m
+[90m    at listOnTimeout (node:internal/timers:685:17)[39m
+[90m    at process.processTimers (node:internal/timers:618:7)[39m
+[31m[Nest] 18  - [39m12/15/2026, 5:38:20 AM [31m  ERROR[39m [38;5;3m[ExceptionsHandler] [39mError: timeout exceeded when trying to connect
+    at Timeout._onTimeout [90m(/work/[39mbackend/node_modules/[4mpg-pool[24m/index.js:224:27[90m)[39m
+[90m    at listOnTimeout (node:internal/timers:685:17)[39m
+[90m    at process.processTimers (node:internal/timers:618:7)[39m
+[31m[Nest] 18  - [39m12/15/2026, 5:38:20 AM [31m  ERROR[39m [38;5;3m[ExceptionsHandler] [39mError: timeout exceeded when trying to connect
+    at Timeout._onTimeout [90m(/work/[39mbackend/node_modules/[4mpg-pool[24m/index.js:224:27[90m)[39m
+[90m    at listOnTimeout (node:internal/timers:685:17)[39m
+[90m    at process.processTimers (node:internal/timers:618:7)[39m
+[31m[Nest] 18  - [39m12/15/2026, 5:38:20 AM [31m  ERROR[39m [38;5;3m[ExceptionsHandler] [39mError: timeout exceeded when trying to connect
+    at Timeout._onTimeout [90m(/work/[39mbackend/node_modules/[4mpg-pool[24m/index.js:224:27[90m)[39m
+[90m    at listOnTimeout (node:internal/timers:685:17)[39m
+[90m    at process.processTimers (node:internal/timers:618:7)[39m
+[31m[Nest] 18  - [39m12/15/2026, 5:38:20 AM [31m  ERROR[39m [38;5;3m[ExceptionsHandler] [39mError: timeout exceeded when trying to connect
+    at Timeout._onTimeout [90m(/work/[39mbackend/node_modules/[4mpg-pool[24m/index.js:224:27[90m)[39m
+[90m    at listOnTimeout (node:internal/timers:685:17)[39m
+[90m    at process.processTimers (node:internal/timers:618:7)[39m
+[31m[Nest] 18  - [39m12/15/2026, 5:38:20 AM [31m  ERROR[39m [38;5;3m[ExceptionsHandler] [39mError: timeout exceeded when trying to connect
+    at Timeout._onTimeout [90m(/work/[39mbackend/node_modules/[4mpg-pool[24m/index.js:224:27[90m)[39m
+[90m    at listOnTimeout (node:internal/timers:685:17)[39m
+[90m    at process.processTimers (node:internal/timers:618:7)[39m
+[31m[Nest] 18  - [39m12/15/2026, 5:38:20 AM [31m  ERROR[39m [38;5;3m[ExceptionsHandler] [39mError: timeout exceeded when trying to connect
+    at Timeout._onTimeout [90m(/work/[39mbackend/node_modules/[4mpg-pool[24m/index.js:224:27[90m)[39m
+[90m    at listOnTimeout (node:internal/timers:685:17)[39m
+[90m    at process.processTimers (node:internal/timers:618:7)[39m
+[31m[Nest] 18  - [39m12/15/2026, 5:38:20 AM [31m  ERROR[39m [38;5;3m[ExceptionsHandler] [39mError: timeout exceeded when trying to connect
+    at Timeout._onTimeout [90m(/work/[39mbackend/node_modules/[4mpg-pool[24m/index.js:224:27[90m)[39m
+[90m    at listOnTimeout (node:internal/timers:685:17)[39m
+[90m    at process.processTimers (node:internal/timers:618:7)[39m
+[31m[Nest] 18  - [39m12/15/2026, 5:38:20 AM [31m  ERROR[39m [38;5;3m[ExceptionsHandler] [39mError: timeout exceeded when trying to connect
+    at Timeout._onTimeout [90m(/work/[39mbackend/node_modules/[4mpg-pool[24m/index.js:224:27[90m)[39m
+[90m    at listOnTimeout (node:internal/timers:685:17)[39m
+[90m    at process.processTimers (node:internal/timers:618:7)[39m
+[31m[Nest] 18  - [39m12/15/2026, 5:38:20 AM [31m  ERROR[39m [38;5;3m[ExceptionsHandler] [39mError: timeout exceeded when trying to connect
+    at Timeout._onTimeout [90m(/work/[39mbackend/node_modules/[4mpg-pool[24m/index.js:224:27[90m)[39m
+[90m    at listOnTimeout (node:internal/timers:685:17)[39m
+[90m    at process.processTimers (node:internal/timers:618:7)[39m
+[31m[Nest] 18  - [39m12/15/2026, 5:38:20 AM [31m  ERROR[39m [38;5;3m[ExceptionsHandler] [39mError: timeout exceeded when trying to connect
+    at Timeout._onTimeout [90m(/work/[39mbackend/node_modules/[4mpg-pool[24m/index.js:224:27[90m)[39m
+[90m    at listOnTimeout (node:internal/timers:685:17)[39m
+[90m    at process.processTimers (node:internal/timers:618:7)[39m
+[31m[Nest] 18  - [39m12/15/2026, 5:38:20 AM [31m  ERROR[39m [38;5;3m[ExceptionsHandler] [39mError: timeout exceeded when trying to connect
+    at Timeout._onTimeout [90m(/work/[39mbackend/node_modules/[4mpg-pool[24m/index.js:224:27[90m)[39m
+[90m    at listOnTimeout (node:internal/timers:685:17)[39m
+[90m    at process.processTimers (node:internal/timers:618:7)[39m
+[31m[Nest] 18  - [39m12/15/2026, 5:38:20 AM [31m  ERROR[39m [38;5;3m[ExceptionsHandler] [39mError: timeout exceeded when trying to connect
+    at Timeout._onTimeout [90m(/work/[39mbackend/node_modules/[4mpg-pool[24m/index.js:224:27[90m)[39m
+[90m    at listOnTimeout (node:internal/timers:685:17)[39m
+[90m    at process.processTimers (node:internal/timers:618:7)[39m
+[31m[Nest] 18  - [39m12/15/2026, 5:38:20 AM [31m  ERROR[39m [38;5;3m[ExceptionsHandler] [39mError: timeout exceeded when trying to connect
+    at Timeout._onTimeout [90m(/work/[39mbackend/node_modules/[4mpg-pool[24m/index.js:224:27[90m)[39m
+[90m    at listOnTimeout (node:internal/timers:685:17)[39m
+[90m    at process.processTimers (node:internal/timers:618:7)[39m
+[31m[Nest] 18  - [39m12/15/2026, 5:38:20 AM [31m  ERROR[39m [38;5;3m[ExceptionsHandler] [39mError: timeout exceeded when trying to connect
+    at Timeout._onTimeout [90m(/work/[39mbackend/node_modules/[4mpg-pool[24m/index.js:224:27[90m)[39m
+[90m    at listOnTimeout (node:internal/timers:685:17)[39m
+[90m    at process.processTimers (node:internal/timers:618:7)[39m
+[31m[Nest] 18  - [39m12/15/2026, 5:38:20 AM [31m  ERROR[39m [38;5;3m[ExceptionsHandler] [39mError: timeout exceeded when trying to connect
+    at Timeout._onTimeout [90m(/work/[39mbackend/node_modules/[4mpg-pool[24m/index.js:224:27[90m)[39m
+[90m    at listOnTimeout (node:internal/timers:685:17)[39m
+[90m    at process.processTimers (node:internal/timers:618:7)[39m
+[31m[Nest] 18  - [39m12/15/2026, 5:38:20 AM [31m  ERROR[39m [38;5;3m[ExceptionsHandler] [39mError: timeout exceeded when trying to connect
+    at Timeout._onTimeout [90m(/work/[39mbackend/node_modules/[4mpg-pool[24m/index.js:224:27[90m)[39m
+[90m    at listOnTimeout (node:internal/timers:685:17)[39m
+[90m    at process.processTimers (node:internal/timers:618:7)[39m
+[31m[Nest] 18  - [39m12/15/2026, 5:38:21 AM [31m  ERROR[39m [38;5;3m[ExceptionsHandler] [39mError: timeout exceeded when trying to connect
+    at Timeout._onTimeout [90m(/work/[39mbackend/node_modules/[4mpg-pool[24m/index.js:224:27[90m)[39m
+[90m    at listOnTimeout (node:internal/timers:685:17)[39m
+[90m    at process.processTimers (node:internal/timers:618:7)[39m
+[31m[Nest] 18  - [39m12/15/2026, 5:38:21 AM [31m  ERROR[39m [38;5;3m[ExceptionsHandler] [39mError: timeout exceeded when trying to connect
+    at Timeout._onTimeout [90m(/work/[39mbackend/node_modules/[4mpg-pool[24m/index.js:224:27[90m)[39m
+[90m    at listOnTimeout (node:internal/timers:685:17)[39m
+[90m    at process.processTimers (node:internal/timers:618:7)[39m
+2026-12-15T05:38:23.329Z ramp done open 90000 failures 0
+2026-12-15T05:38:23.336Z settle 30000 ms at 90000
+2026-12-15T05:38:53.382Z measure 60000 ms at 90000
+2026-12-15T05:39:05.490Z burst 90000 seq 1046844 received 90000/90000 p95ms 2856 main p95 2865 worker p95 343
+2026-12-15T05:39:28.778Z burst 90000 seq 1046845 received 90000/90000 p95ms 1942 main p95 1949 worker p95 555
+2026-12-15T05:39:52.684Z burst 90000 seq 1046846 received 90000/90000 p95ms 2575 main p95 2583 worker p95 399
+2026-12-15T05:40:01.815Z stage done 90000 median total p95ms 2575 order p95ms 3943
+2026-12-15T05:40:01.821Z ramping to 100000 at 1000 /s
+2026-12-15T05:40:11.726Z ramp done open 100000 failures 0
+2026-12-15T05:40:11.739Z settle 30000 ms at 100000
+2026-12-15T05:40:41.778Z measure 60000 ms at 100000
+2026-12-15T05:40:53.975Z burst 100000 seq 1046847 received 100000/100000 p95ms 2908 main p95 2926 worker p95 893
+2026-12-15T05:41:17.408Z burst 100000 seq 1046848 received 100000/100000 p95ms 2111 main p95 2126 worker p95 618
+2026-12-15T05:41:40.855Z burst 100000 seq 1046849 received 100000/100000 p95ms 2128 main p95 2143 worker p95 665
+2026-12-15T05:41:49.957Z stage done 100000 median total p95ms 2128 order p95ms 3561
+2026-12-15T05:41:50.751Z order load stopped accepted 6585 / 6851
+{"mode":"scale-out","out":"/work/results/scale-out-2.json","stages":[{"label":"80000-initial","target":80000,"burstMedian":{"totalP95Ms":1796.95263671875,"totalP95RangeMs":[1354.710205078125,2057.7744140625],"mainP95Ms":1796.95263671875,"workerP95Ms":null,"lastReceivedMs":1854.045166015625}},{"label":"80000-after-worker","target":80000,"burstMedian":{"totalP95Ms":2080.655029296875,"totalP95RangeMs":[1772.276611328125,2092.310791015625],"mainP95Ms":2080.655029296875,"workerP95Ms":null,"lastReceivedMs":2140.675537109375}},{"label":"90000","target":90000,"burstMedian":{"totalP95Ms":2574.60888671875,"totalP95RangeMs":[1942.352294921875,2855.92578125],"mainP95Ms":2582.733642578125,"workerP95Ms":399.419189453125,"lastReceivedMs":2648.57568359375}},{"label":"100000","target":100000,"burstMedian":{"totalP95Ms":2128.41162109375,"totalP95RangeMs":[2111.1396484375,2908.1474609375],"mainP95Ms":2143.187744140625,"workerP95Ms":665.480224609375,"lastReceivedMs":2200.021240234375}}]}

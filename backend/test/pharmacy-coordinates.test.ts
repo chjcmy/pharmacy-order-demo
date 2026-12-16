@@ -4,18 +4,20 @@ import { test } from "node:test";
 import { z } from "zod";
 import { pharmacyCoordinates } from "../src/members/domain/pharmacy-coordinates";
 import { NestFactory } from "@nestjs/core";
-import { KakaoPharmacySearch } from "../src/members/infrastructure/kakao-pharmacy-search";
+import { KakaoPharmacySearch } from "../src/members/pharmacy-search/integrations/kakao-pharmacy-search";
 import { MembersService } from "../src/members/application/members.service";
 import { MEMBER_STORE, type MemberStore } from "../src/members/application/member-store";
-import { BUSINESS_DOCUMENT_STORE } from "../src/members/application/business-document-store";
-import { PHARMACY_GEOCODER } from "../src/members/application/pharmacy-geocoder";
-import { MembersController } from "../src/members/presentation/members.controller";
-import { BusinessRegistrationOcr } from "../src/members/infrastructure/business-registration-ocr";
-import { NtsBusinessRegistration } from "../src/members/infrastructure/nts-business-registration";
-import { MembersRepository } from "../src/members/infrastructure/members.repository";
-import { PostgresInventoryRepository } from "../src/inventory/infrastructure/postgres-inventory.repository";
-import { PostgresOrderRepository } from "../src/orders/infrastructure/postgres-order.repository";
+import { BUSINESS_DOCUMENT_STORE } from "../src/members/pharmacy-signup/application/business-document-store";
+import { PHARMACY_GEOCODER } from "../src/members/pharmacy-search/application/pharmacy-geocoder";
+import { PharmacySearchController } from "../src/members/pharmacy-search/presentation/pharmacy-search.controller";
+import { PharmacySignupController } from "../src/members/pharmacy-signup/presentation/pharmacy-signup.controller";
+import { BusinessRegistrationOcr } from "../src/members/pharmacy-signup/integrations/business-registration-ocr";
+import { NtsBusinessRegistration } from "../src/members/pharmacy-signup/integrations/nts-business-registration";
+import { MembersRepository } from "../src/members/persistence/members.repository";
+import { PostgresInventoryRepository } from "../src/inventory/shared/persistence/postgres-inventory.repository";
+import { PostgresOrderRepository } from "../src/orders/persistence/postgres-order.repository";
 import { ORDERS_USE_CASES } from "../src/orders/application/orders.service";
+import { ProductInterestRepository } from "../src/catalog/product-interest/persistence/product-interest.repository";
 
 async function readCoordinates(response: Response) {
   return z.object({ pharmacyCoordinates: pharmacyCoordinates.nullable() }).parse(await response.json()).pharmacyCoordinates;
@@ -60,13 +62,14 @@ test("약국 가입: 검색 좌표·직접 입력·기존 요청·좌표 오류�
     async deleteSession() {},
   };
   const app = await NestFactory.create({
-    module: class CoordinatesTestModule {}, controllers: [MembersController],
+    module: class CoordinatesTestModule {}, controllers: [PharmacySearchController, PharmacySignupController],
     providers: [MembersService, KakaoPharmacySearch,
       { provide: MEMBER_STORE, useValue: repository },
       { provide: PHARMACY_GEOCODER, useExisting: KakaoPharmacySearch },
       { provide: BUSINESS_DOCUMENT_STORE, useValue: { async save() {}, async remove() {} } },
       { provide: NtsBusinessRegistration, useValue: { async verify() {} } },
-      ...[BusinessRegistrationOcr, MembersRepository, PostgresInventoryRepository, PostgresOrderRepository, ORDERS_USE_CASES]
+      ...[BusinessRegistrationOcr, MembersRepository, PostgresInventoryRepository, PostgresOrderRepository, ORDERS_USE_CASES,
+        ProductInterestRepository]
         .map((provide) => ({ provide, useValue: {} })),
     ],
   }, { logger: false });

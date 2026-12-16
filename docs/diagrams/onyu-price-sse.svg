@@ -1,0 +1,119 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="1130" viewBox="0 0 1440 1130" role="img" aria-labelledby="diagram-title diagram-desc">
+  <title id="diagram-title">온유 발주 판매가 실시간 갱신</title>
+  <desc id="diagram-desc">약국 브라우저가 판매 항목 ID를 담아 Next.js에 구독을 요청합니다. Next.js는 로그인 쿠키를 Bearer 토큰으로 바꿔 상위 API에 전달하고, 가격 이벤트를 브라우저로 중계합니다. 실제 브라우저와 모의 API의 연결을 확인했습니다. 실제 로컬 NestJS는 해당 경로에서 404를 반환했고 Redis 연동은 설계입니다. 재고 응답을 기다리던 중 6,000원 이벤트를 받으면 기존 5,000원 재고 응답이 도착해도 새 재고와 6,000원을 합칩니다.</desc>
+  <defs>
+    <marker id="green-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse">
+      <path d="M0 0L10 5L0 10Z" fill="#267360"/>
+    </marker>
+    <marker id="amber-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse">
+      <path d="M0 0L10 5L0 10Z" fill="#a47134"/>
+    </marker>
+    <style>
+      text { font-family: "Apple SD Gothic Neo", "Noto Sans CJK KR", "Malgun Gothic", sans-serif; fill: #18382f; }
+      .title { font-size: 48px; font-weight: 750; letter-spacing: -1px; }
+      .section { font-size: 27px; font-weight: 700; letter-spacing: -.35px; }
+      .label { font-size: 20px; font-weight: 700; }
+      .body { font-size: 18px; }
+      .small { font-size: 16px; }
+      .micro { font-size: 15px; }
+      .amount { font-size: 32px; font-weight: 750; }
+      .muted { fill: #4e655d; }
+      .green { fill: #21614e; }
+      .amber { fill: #7a501d; }
+      .mono { font-family: "SFMono-Regular", Menlo, Consolas, monospace; font-size: 15px; }
+      .card { fill: #fff; stroke: #d5e3dd; stroke-width: 1.5; }
+      .track { fill: none; stroke: #267360; stroke-width: 2; marker-end: url(#green-arrow); }
+      .planned { fill: none; stroke: #a47134; stroke-width: 2; stroke-dasharray: 5 5; marker-end: url(#amber-arrow); }
+    </style>
+  </defs>
+
+  <rect width="1440" height="1130" fill="#f4f8f5"/>
+  <path d="M48 59h38" stroke="#267360" stroke-width="4" stroke-linecap="round"/>
+  <text x="101" y="65" class="label green">온유 · 발주 화면</text>
+  <text x="48" y="121" class="title">판매가 실시간 갱신</text>
+  <text x="49" y="153" class="body muted">가격 이벤트가 브라우저에 도달하는 경로와 늦게 도착한 재고 응답의 처리</text>
+
+  <rect x="48" y="183" width="1344" height="411" rx="18" class="card"/>
+  <text x="76" y="224" class="section">가격 구독의 요청과 응답</text>
+  <rect x="1004" y="202" width="360" height="34" rx="17" fill="#e2f1e8"/>
+  <circle cx="1027" cy="219" r="5" fill="#267360"/>
+  <text x="1043" y="225" class="small green" font-weight="700">브라우저 + 모의 API로 스트림 검증</text>
+
+  <g text-anchor="middle">
+    <rect x="125" y="255" width="278" height="60" rx="11" fill="#e4f2e9"/>
+    <text x="264" y="282" class="label">약국 브라우저</text>
+    <text x="264" y="302" class="micro muted">EventSource · Zustand</text>
+    <rect x="581" y="255" width="278" height="60" rx="11" fill="#e4f2e9"/>
+    <text x="720" y="282" class="label">Next.js</text>
+    <text x="720" y="302" class="micro muted">회원 SSE 프록시</text>
+    <rect x="1037" y="255" width="278" height="60" rx="11" fill="#f0f4f1" stroke="#c6d6cd" stroke-width="1.4"/>
+    <text x="1176" y="282" class="label">연결 대상 API</text>
+    <text x="1176" y="302" class="micro muted">모의 API 검증 · NestJS 연동 대기</text>
+  </g>
+  <g stroke="#cfdbd4" stroke-width="1.5" stroke-dasharray="4 6">
+    <path d="M264 315V523"/><path d="M720 315V523"/><path d="M1176 315V523"/>
+  </g>
+
+  <g text-anchor="middle">
+    <path d="M264 356H716" class="track"/>
+    <text x="492" y="345" class="mono">GET /api/members/pharmacy-offer-prices</text>
+    <text x="492" y="377" class="small muted">offerIds 쿼리 · 회원 쿠키</text>
+
+    <path d="M720 403H1172" class="track"/>
+    <text x="948" y="392" class="mono">GET /members/pharmacy-offer-prices</text>
+    <text x="948" y="424" class="small muted">같은 offerIds · Authorization: Bearer</text>
+
+    <path d="M1176 456H724" class="track"/>
+    <text x="948" y="445" class="mono">200 text/event-stream · offer-price</text>
+    <text x="948" y="477" class="small muted">offerId · unitPriceKrw</text>
+
+    <path d="M720 500H268" class="track"/>
+    <text x="492" y="489" class="small green" font-weight="700">스트림 본문 전달</text>
+    <text x="492" y="521" class="small muted">해당 품목의 단가 갱신 · 확인 화면의 총액 반영</text>
+  </g>
+  <path d="M76 541H1364" stroke="#e1eae4"/>
+  <text x="76" y="572" class="small muted">목록은 현재 페이지의 카드에 표시된 판매 항목, 발주 확인은 선택한 한 건을 구독합니다. 대상이 바뀌거나 화면을 떠나면 기존 연결을 닫습니다.</text>
+
+  <rect x="48" y="616" width="1344" height="287" rx="18" class="card"/>
+  <text x="76" y="657" class="section">재고 새로고침과 가격 이벤트가 겹칠 때</text>
+  <rect x="1069" y="634" width="295" height="34" rx="17" fill="#e2f1e8"/>
+  <circle cx="1092" cy="651" r="5" fill="#267360"/>
+  <text x="1108" y="657" class="small green" font-weight="700">지연 응답을 브라우저에서 재현</text>
+
+  <rect x="76" y="689" width="395" height="138" rx="12" fill="#f4f7f5" stroke="#e0e8e2"/>
+  <text x="97" y="720" class="small muted">재고 새로고침 시작</text>
+  <text x="97" y="765" class="amount">5,000원</text>
+  <text x="98" y="799" class="small muted">단가가 5,000원인 재고 응답을 기다립니다.</text>
+
+  <path d="M481 758H507" class="track"/>
+  <rect x="518" y="689" width="395" height="138" rx="12" fill="#e4f2e9" stroke="#cddfd3"/>
+  <text x="539" y="720" class="small green">가격 이벤트가 먼저 도착</text>
+  <text x="539" y="765" class="amount green">6,000원</text>
+  <text x="540" y="799" class="small muted">새 단가를 표시하고 판매 항목 ID별로 기록합니다.</text>
+
+  <path d="M923 758H949" class="track"/>
+  <rect x="960" y="689" width="404" height="138" rx="12" fill="#e4f2e9" stroke="#cddfd3"/>
+  <text x="981" y="720" class="small green">늦게 재고 응답 도착</text>
+  <text x="981" y="765" class="amount green">6,000원 유지</text>
+  <text x="982" y="799" class="small muted">응답의 재고 수량에 수신한 새 단가를 합칩니다.</text>
+
+  <text x="76" y="871" class="small muted">더 최근에 재고 조회를 시작했거나 로그아웃했다면 이전 재고 응답은 무시합니다.</text>
+
+  <rect x="48" y="925" width="1344" height="165" rx="18" fill="#fbf4e7" stroke="#ead9bd" stroke-width="1.5"/>
+  <text x="76" y="964" class="section">실제 서버 연동</text>
+  <rect x="276" y="938" width="234" height="34" rx="17" fill="#f1e2c8"/>
+  <text x="294" y="960" class="small amber" font-weight="700">로컬 NestJS 경로 404</text>
+  <g text-anchor="middle">
+    <rect x="76" y="984" width="387" height="42" rx="8" fill="#fffaf1" stroke="#e3d0ae"/>
+    <text x="269.5" y="1011" class="small amber">PostgreSQL 현재 단가와 이력 커밋</text>
+    <path d="M474 1005H503" class="planned"/>
+    <rect x="514" y="984" width="387" height="42" rx="8" fill="#fffaf1" stroke="#e3d0ae"/>
+    <text x="707.5" y="1011" class="small amber">Redis 최신 단가 갱신 및 변경 전달</text>
+    <path d="M912 1005H941" class="planned"/>
+    <rect x="952" y="984" width="412" height="42" rx="8" fill="#fffaf1" stroke="#e3d0ae"/>
+    <text x="1158" y="1011" class="small amber">NestJS가 구독한 약국에 새 단가 전송</text>
+  </g>
+  <text x="76" y="1064" class="small muted">가격 변경 발행은 후속 설계입니다. 최초 연결과 재연결 때도 현재 단가를 같은 이벤트로 보냅니다.</text>
+
+  <text x="48" y="1114" class="micro muted">2026.12.02 검증 기록 기준</text>
+</svg>

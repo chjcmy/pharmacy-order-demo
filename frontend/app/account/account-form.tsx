@@ -10,10 +10,15 @@ const emptyBusiness = { registrationNumber: "", openingDate: "", representativeN
 const accountLabels = { pharmacy: "약국", company: "제약사", admin: "관리자" } as const;
 const accountPaths = { pharmacy: "/", company: "/company", admin: "/admin" } as const;
 
-export default function AccountForm() {
+export default function AccountForm({ orderDebug, initialAccountType, adminDemoEnabled, demoLoginEnabled }: {
+  orderDebug: boolean;
+  initialAccountType: Member["accountType"];
+  adminDemoEnabled: boolean;
+  demoLoginEnabled: boolean;
+}) {
   const router = useRouter();
   const [mode, setMode] = useState<"login" | "signup">("login");
-  const [accountType, setAccountType] = useState<Member["accountType"]>("pharmacy");
+  const [accountType, setAccountType] = useState<Member["accountType"]>(initialAccountType);
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [pharmacyName, setPharmacyName] = useState("");
@@ -32,6 +37,7 @@ export default function AccountForm() {
   const [documentNotice, setDocumentNotice] = useState("");
   const [documentError, setDocumentError] = useState("");
   const signup = mode === "signup";
+  const demoLabel = orderDebug ? "디버깅" : "테스트";
 
   function toggleMode() {
     setMode(signup ? "login" : "signup");
@@ -166,20 +172,20 @@ export default function AccountForm() {
     }
   }
 
-  async function loginDemo() {
-    if (busy) return;
+  async function loginDemo(role: Member["accountType"]) {
+    if (busy || (role === "admin" && !adminDemoEnabled)) return;
     setBusy(true);
     setError("");
     setNotice("");
     try {
-      const query = new URLSearchParams({ accountType });
+      const query = new URLSearchParams({ accountType: role });
       const response = await fetch(`/api/members/demo-login?${query}`, { method: "POST" });
       if (!response.ok) {
         const body = await response.json().catch(() => null);
         setError(typeof body?.message === "string" ? body.message : "테스트 계정으로 로그인하지 못했어요.");
         return;
       }
-      router.replace(accountType === "company" ? "/company" : "/");
+      router.replace(accountPaths[role]);
     } catch {
       setError("연결을 확인한 뒤 다시 시도해 주세요.");
     } finally {
@@ -325,14 +331,17 @@ export default function AccountForm() {
         </label>
         {notice && <p className={styles.notice} role="status">{notice}</p>}
         {error && <p className={styles.error} role="alert">{error}</p>}
-        <button className="button primary" type="submit" disabled={busy || searching || readingDocument}>
+        {!signup && (process.env.NODE_ENV === "development" || demoLoginEnabled) && (accountType !== "admin" || adminDemoEnabled) && (
+          <>
+            <p className={styles.notice}>포트폴리오 데모입니다. 테스트 계정으로 바로 둘러보세요. 가상 계정·테스트 결제만 사용합니다.</p>
+            <button className="button primary" type="button" onClick={() => loginDemo(accountType)} disabled={busy}>
+              {`${accountLabels[accountType]} ${accountType === "admin" ? "테스트" : demoLabel} 계정으로 바로 로그인`}
+            </button>
+          </>
+        )}
+        <button className={signup ? "button primary" : "button"} type="submit" disabled={busy || searching || readingDocument}>
           {busy ? "처리 중…" : signup ? "가입하기" : "로그인"}
         </button>
-        {!signup && accountType !== "admin" && process.env.NODE_ENV === "development" && (
-          <button className="button" type="button" onClick={loginDemo} disabled={busy}>
-            테스트 계정으로 로그인
-          </button>
-        )}
       </form>
       {accountType === "pharmacy" ? <div className={styles.switch}>
         <span>{signup ? "이미 계정이 있나요?" : "약국 계정이 없나요?"}</span>

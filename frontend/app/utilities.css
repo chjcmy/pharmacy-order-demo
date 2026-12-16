@@ -1,0 +1,17 @@
+@layer theme, utilities;
+@import "tailwindcss/theme.css" layer(theme);
+@import "tailwindcss/utilities.css" layer(utilities);
+
+@theme inline {
+  --color-primary: var(--green);
+  --color-primary-foreground: var(--surface);
+  --color-ring: var(--green);
+  --color-destructive: var(--red);
+  --color-border: var(--line);
+  --color-input: var(--line);
+  --color-background: var(--surface);
+  --color-accent: var(--green-light);
+  --color-accent-foreground: var(--ink);
+  --color-secondary: var(--bg);
+  --color-secondary-foreground: var(--ink);
+}

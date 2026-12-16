@@ -1,0 +1,208 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1400" height="1240" viewBox="0 0 1400 1240" role="img" aria-labelledby="title desc">
+  <title id="title">온유 발주 데이터 ERD</title>
+  <desc id="desc">식약처 허가 품목과 제품, 공급처가 판매 항목에 연결된다. 판매 항목의 현재 단가와 주문 당시 저장 가격을 각각 표시한다. 공급처 재고 변경과 약국 입고 재고는 별도 테이블에 기록한다. 가격 변경 이력은 설계 단계다.</desc>
+  <style>
+    text { font-family: "Apple SD Gothic Neo", "Noto Sans KR", "Malgun Gothic", sans-serif; fill: #173329; }
+    .mono { font-family: Menlo, Consolas, monospace; }
+    .muted { fill: #50675d; }
+    .green { fill: #16553f; }
+    .white { fill: #fff; }
+    .pale { fill: #d7ebdf; }
+    .weight { font-weight: 700; }
+    .relation { fill: none; stroke: #5e8376; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+    .card { fill: #fff; stroke: #bed0c5; stroke-width: 1.25; }
+    .rule { stroke: #dfebe3; stroke-width: 1; }
+  </style>
+  <rect x="0" y="0" width="1400" height="1240" rx="20" fill="#f4f8f4"/>
+  <text x="48" y="68" font-size="44" class="weight">온유 발주 데이터 ERD</text>
+  <text x="50" y="103" font-size="20" class="muted">제품·공급처부터 주문 당시 가격과 입고 재고까지</text>
+  <rect x="1044" y="36" width="307" height="78" rx="12" fill="#e7f1e9"/>
+  <text x="1061" y="63" font-size="15" class="green weight">외래 키 관계 · 끝점 기준</text>
+  <text x="1061" y="88" font-size="14" class="muted">1 필수 · 0..1 선택 · 0..N 여러 행</text>
+  <path d="M438 276H505" class="relation"/>
+  <circle cx="438" cy="276" r="3.5" fill="#5e8376"/>
+  <circle cx="505" cy="276" r="3.5" fill="#5e8376"/>
+  <text x="444" y="267" font-size="12" class="mono muted weight">0..1</text>
+  <text x="499" y="294" font-size="12" class="mono muted weight" text-anchor="end">0..N</text>
+  <path d="M675 402V469" class="relation"/>
+  <circle cx="675" cy="402" r="3.5" fill="#5e8376"/>
+  <circle cx="675" cy="469" r="3.5" fill="#5e8376"/>
+  <text x="684" y="418" font-size="12" class="mono muted weight">1</text>
+  <text x="684" y="460" font-size="12" class="mono muted weight">0..N</text>
+  <path d="M1157 402V422H825V469" class="relation"/>
+  <circle cx="1157" cy="402" r="3.5" fill="#5e8376"/>
+  <circle cx="825" cy="469" r="3.5" fill="#5e8376"/>
+  <text x="1166" y="419" font-size="12" class="mono muted weight">1</text>
+  <text x="834" y="459" font-size="12" class="mono muted weight">0..N</text>
+  <path d="M438 620H505" class="relation"/>
+  <circle cx="438" cy="620" r="3.5" fill="#5e8376"/>
+  <circle cx="505" cy="620" r="3.5" fill="#5e8376"/>
+  <text x="444" y="611" font-size="12" class="mono muted weight">0..N</text>
+  <text x="499" y="611" font-size="12" class="mono muted weight" text-anchor="end">1</text>
+  <path d="M895 620H962" class="relation"/>
+  <circle cx="895" cy="620" r="3.5" fill="#5e8376"/>
+  <circle cx="962" cy="620" r="3.5" fill="#5e8376"/>
+  <text x="901" y="611" font-size="12" class="mono muted weight">1</text>
+  <text x="956" y="611" font-size="12" class="mono muted weight" text-anchor="end">0..N</text>
+  <path d="M1157 811V882" class="relation"/>
+  <circle cx="1157" cy="811" r="3.5" fill="#5e8376"/>
+  <circle cx="1157" cy="882" r="3.5" fill="#5e8376"/>
+  <text x="1166" y="827" font-size="12" class="mono muted weight">0..N</text>
+  <text x="1166" y="873" font-size="12" class="mono muted weight">0..1</text>
+  <path d="M695 193V150H24V854H103V882" class="relation"/>
+  <circle cx="695" cy="193" r="3.5" fill="#5e8376"/>
+  <circle cx="103" cy="882" r="3.5" fill="#5e8376"/>
+  <text x="704" y="180" font-size="12" class="mono muted weight">1</text>
+  <text x="113" y="873" font-size="12" class="mono muted weight">0..N</text>
+  <path d="M1157 1085V1113H243V1085" class="relation"/>
+  <circle cx="1157" cy="1085" r="3.5" fill="#5e8376"/>
+  <circle cx="243" cy="1085" r="3.5" fill="#5e8376"/>
+  <text x="1166" y="1103" font-size="12" class="mono muted weight">1</text>
+  <text x="251" y="1104" font-size="12" class="mono muted weight">0..N</text>
+  <rect x="48" y="193" width="390" height="209" rx="14" class="card"/>
+  <path d="M62 193H424Q438 193 438 207V257H48V207Q48 193 62 193Z" fill="#244638"/>
+  <text x="65" y="215" font-size="14" class="pale">식약처 허가 품목</text>
+  <text x="65" y="241" font-size="22" class="mono white weight">drug_products</text>
+  <text x="65" y="287" font-size="15" class="mono">item_code</text>
+  <text x="421" y="287" font-size="14" class="muted" text-anchor="end">PK · 품목코드</text>
+  <path d="M64 299H422" class="rule"/>
+  <text x="65" y="321" font-size="15" class="mono">item_name</text>
+  <text x="421" y="321" font-size="14" class="muted" text-anchor="end">허가 제품명</text>
+  <path d="M64 333H422" class="rule"/>
+  <text x="65" y="355" font-size="15" class="mono">main_ingredient</text>
+  <text x="421" y="355" font-size="14" class="muted" text-anchor="end">주성분</text>
+  <path d="M64 367H422" class="rule"/>
+  <text x="65" y="389" font-size="15" class="mono">package_unit</text>
+  <text x="421" y="389" font-size="14" class="muted" text-anchor="end">허가 포장 단위</text>
+  <rect x="505" y="193" width="390" height="209" rx="14" class="card"/>
+  <path d="M519 193H881Q895 193 895 207V257H505V207Q505 193 519 193Z" fill="#244638"/>
+  <text x="522" y="215" font-size="14" class="pale">포장 규격별 제품</text>
+  <text x="522" y="241" font-size="22" class="mono white weight">products</text>
+  <text x="522" y="287" font-size="15" class="mono">id</text>
+  <text x="878" y="287" font-size="14" class="muted" text-anchor="end">PK · 제품 ID</text>
+  <path d="M521 299H879" class="rule"/>
+  <text x="522" y="321" font-size="15" class="mono">name</text>
+  <text x="878" y="321" font-size="14" class="muted" text-anchor="end">제품명</text>
+  <path d="M521 333H879" class="rule"/>
+  <text x="522" y="355" font-size="15" class="mono">specification</text>
+  <text x="878" y="355" font-size="14" class="muted" text-anchor="end">포장 규격</text>
+  <path d="M521 367H879" class="rule"/>
+  <text x="522" y="389" font-size="15" class="mono">drug_item_code</text>
+  <text x="878" y="389" font-size="14" class="muted" text-anchor="end">FK · 허가 품목 선택값</text>
+  <rect x="962" y="193" width="390" height="209" rx="14" class="card"/>
+  <path d="M976 193H1338Q1352 193 1352 207V257H962V207Q962 193 976 193Z" fill="#244638"/>
+  <text x="979" y="215" font-size="14" class="pale">공급처</text>
+  <text x="979" y="241" font-size="22" class="mono white weight">suppliers</text>
+  <text x="979" y="287" font-size="15" class="mono">id</text>
+  <text x="1335" y="287" font-size="14" class="muted" text-anchor="end">PK · 공급처 ID</text>
+  <path d="M978 299H1336" class="rule"/>
+  <text x="979" y="321" font-size="15" class="mono">name</text>
+  <text x="1335" y="321" font-size="14" class="muted" text-anchor="end">UNIQUE · 공급처명</text>
+  <text x="979" y="388" font-size="13" class="muted">한 공급처가 여러 제품을 판매할 수 있습니다.</text>
+  <rect x="48" y="469" width="390" height="342" rx="14" class="card"/>
+  <path d="M62 469H424Q438 469 438 483V533H48V483Q48 469 62 469Z" fill="#244638"/>
+  <text x="65" y="491" font-size="14" class="pale">공급처 재고 변경 기록</text>
+  <text x="65" y="517" font-size="22" class="mono white weight">inventory_changes</text>
+  <text x="65" y="563" font-size="15" class="mono">id</text>
+  <text x="421" y="563" font-size="14" class="muted" text-anchor="end">PK · 변경 ID</text>
+  <path d="M64 575H422" class="rule"/>
+  <text x="65" y="597" font-size="15" class="mono">&quot;itemId&quot;</text>
+  <text x="421" y="597" font-size="14" class="muted" text-anchor="end">FK · 판매 항목</text>
+  <path d="M64 609H422" class="rule"/>
+  <text x="65" y="631" font-size="15" class="mono">&quot;beforeStock&quot;</text>
+  <text x="421" y="631" font-size="14" class="muted" text-anchor="end">변경 전 수량</text>
+  <path d="M64 643H422" class="rule"/>
+  <text x="65" y="665" font-size="15" class="mono">&quot;afterStock&quot;</text>
+  <text x="421" y="665" font-size="14" class="muted" text-anchor="end">변경 후 수량</text>
+  <path d="M64 677H422" class="rule"/>
+  <text x="65" y="699" font-size="15" class="mono">reason</text>
+  <text x="421" y="699" font-size="14" class="muted" text-anchor="end">변경 사유</text>
+  <path d="M64 711H422" class="rule"/>
+  <text x="65" y="733" font-size="15" class="mono">at</text>
+  <text x="421" y="733" font-size="14" class="muted" text-anchor="end">변경 시각</text>
+  <text x="65" y="797" font-size="13" class="muted">주문 차감의 사유는 ORDER:&lt;주문 ID&gt;로 기록합니다.</text>
+  <rect x="505" y="469" width="390" height="342" rx="14" class="card"/>
+  <path d="M519 469H881Q895 469 895 483V533H505V483Q505 469 519 469Z" fill="#18533d"/>
+  <text x="522" y="491" font-size="14" class="pale">판매 항목 · 현재 재고와 단가</text>
+  <text x="522" y="517" font-size="22" class="mono white weight">supplier_offers</text>
+  <text x="522" y="563" font-size="15" class="mono">id</text>
+  <text x="878" y="563" font-size="14" class="muted" text-anchor="end">PK · 판매 항목 ID</text>
+  <path d="M521 575H879" class="rule"/>
+  <text x="522" y="597" font-size="15" class="mono">product_id</text>
+  <text x="878" y="597" font-size="14" class="muted" text-anchor="end">FK · 제품</text>
+  <path d="M521 609H879" class="rule"/>
+  <text x="522" y="631" font-size="15" class="mono">supplier_id</text>
+  <text x="878" y="631" font-size="14" class="muted" text-anchor="end">FK · 공급처</text>
+  <path d="M521 643H879" class="rule"/>
+  <text x="522" y="665" font-size="15" class="mono">stock</text>
+  <text x="878" y="665" font-size="14" class="muted" text-anchor="end">현재 공급처 재고</text>
+  <rect x="513" y="677" width="374" height="33" rx="6" fill="#e4f2e8"/>
+  <text x="522" y="699" font-size="15" class="mono weight green">unit_price_krw</text>
+  <text x="878" y="699" font-size="14" class="green weight" text-anchor="end">현재 포장당 단가</text>
+  <path d="M521 711H879" class="rule"/>
+  <text x="522" y="733" font-size="15" class="mono">sales_paused</text>
+  <text x="878" y="733" font-size="14" class="muted" text-anchor="end">판매 일시 중지 여부</text>
+  <text x="522" y="797" font-size="13" class="muted">제품과 공급처의 조합은 UNIQUE입니다.</text>
+  <rect x="962" y="469" width="390" height="342" rx="14" class="card"/>
+  <path d="M976 469H1338Q1352 469 1352 483V533H962V483Q962 469 976 469Z" fill="#18533d"/>
+  <text x="979" y="491" font-size="14" class="pale">약국 주문 · 당시 단가와 총액</text>
+  <text x="979" y="517" font-size="22" class="mono white weight">orders</text>
+  <text x="979" y="563" font-size="15" class="mono">id</text>
+  <text x="1335" y="563" font-size="14" class="muted" text-anchor="end">PK · 주문 ID</text>
+  <path d="M978 575H1336" class="rule"/>
+  <text x="979" y="597" font-size="15" class="mono">offer_id</text>
+  <text x="1335" y="597" font-size="14" class="muted" text-anchor="end">FK · 판매 항목</text>
+  <path d="M978 609H1336" class="rule"/>
+  <text x="979" y="631" font-size="15" class="mono">pharmacy_member_id</text>
+  <text x="1335" y="631" font-size="14" class="muted" text-anchor="end">FK · 약국 회원 선택값</text>
+  <path d="M978 643H1336" class="rule"/>
+  <text x="979" y="665" font-size="15" class="mono">&quot;requestKey&quot;</text>
+  <text x="1335" y="665" font-size="14" class="muted" text-anchor="end">UNIQUE · 중복 요청 방지</text>
+  <path d="M978 677H1336" class="rule"/>
+  <text x="979" y="699" font-size="15" class="mono">document</text>
+  <text x="1335" y="699" font-size="14" class="muted" text-anchor="end">JSONB · 수량과 당시 금액</text>
+  <rect x="970" y="711" width="374" height="33" rx="6" fill="#e4f2e8"/>
+  <text x="979" y="733" font-size="15" class="mono weight green">unit_price_krw</text>
+  <text x="1335" y="733" font-size="14" class="green weight" text-anchor="end">당시 단가 · 생성 열</text>
+  <rect x="970" y="745" width="374" height="33" rx="6" fill="#e4f2e8"/>
+  <text x="979" y="767" font-size="15" class="mono weight green">total_amount_krw</text>
+  <text x="1335" y="767" font-size="14" class="green weight" text-anchor="end">당시 총액 · 생성 열</text>
+  <text x="979" y="797" font-size="13" class="muted">가격 제약 · 당시 단가 × 주문 수량 = 당시 총액</text>
+  <rect x="48" y="882" width="390" height="203" rx="14" class="card"/>
+  <path d="M62 882H424Q438 882 438 896V946H48V896Q48 882 62 882Z" fill="#244638"/>
+  <text x="65" y="904" font-size="14" class="pale">약국 입고 재고</text>
+  <text x="65" y="930" font-size="22" class="mono white weight">pharmacy_inventory</text>
+  <text x="65" y="976" font-size="15" class="mono">member_id</text>
+  <text x="421" y="976" font-size="14" class="muted" text-anchor="end">PK + FK · 회원</text>
+  <path d="M64 988H422" class="rule"/>
+  <text x="65" y="1010" font-size="15" class="mono">product_id</text>
+  <text x="421" y="1010" font-size="14" class="muted" text-anchor="end">PK + FK · 제품</text>
+  <path d="M64 1022H422" class="rule"/>
+  <text x="65" y="1044" font-size="15" class="mono">stock</text>
+  <text x="421" y="1044" font-size="14" class="muted" text-anchor="end">현재 약국 재고</text>
+  <text x="65" y="1071" font-size="13" class="muted">주문 도착 확인 후 약국 재고에 반영합니다.</text>
+  <rect x="962" y="882" width="390" height="203" rx="14" class="card"/>
+  <path d="M976 882H1338Q1352 882 1352 896V946H962V896Q962 882 976 882Z" fill="#244638"/>
+  <text x="979" y="904" font-size="14" class="pale">회원</text>
+  <text x="979" y="930" font-size="22" class="mono white weight">members</text>
+  <text x="979" y="976" font-size="15" class="mono">id</text>
+  <text x="1335" y="976" font-size="14" class="muted" text-anchor="end">PK · 회원 ID</text>
+  <path d="M978 988H1336" class="rule"/>
+  <text x="979" y="1010" font-size="15" class="mono">email</text>
+  <text x="1335" y="1010" font-size="14" class="muted" text-anchor="end">UNIQUE · 로그인 이메일</text>
+  <path d="M978 1022H1336" class="rule"/>
+  <text x="979" y="1044" font-size="15" class="mono">pharmacy_name</text>
+  <text x="1335" y="1044" font-size="14" class="muted" text-anchor="end">약국명</text>
+  <text x="979" y="1071" font-size="13" class="muted">미연결 주문은 약국 회원 키가 비어 있을 수 있습니다.</text>
+  <rect x="505" y="882" width="390" height="203" rx="14" fill="#f7faf6" stroke="#91a99c" stroke-width="1.3" stroke-dasharray="7 5"/>
+  <text x="523" y="909" font-size="14" class="green weight">설계 중</text>
+  <text x="523" y="946" font-size="26" class="weight">가격 변경 이력</text>
+  <text x="523" y="979" font-size="15" class="muted">판매 항목, 변경 전·후 단가와 시각을 기록합니다.</text>
+  <text x="523" y="1006" font-size="15" class="muted">현재 단가 갱신과 같은 트랜잭션에서 저장합니다.</text>
+  <text x="523" y="1053" font-size="13" class="muted">현행 PostgreSQL 마이그레이션에는 미포함</text>
+  <rect x="48" y="1138" width="1304" height="62" rx="12" fill="#e3f1e7"/>
+  <text x="67" y="1176" font-size="16" class="green weight">주문 당시</text>
+  <text x="167" y="1176" font-size="22" class="weight">5,000원 × 3포장 = 15,000원</text>
+  <text x="560" y="1176" font-size="17" class="muted">판매가가 6,000원으로 바뀐 뒤에도 기존 주문 총액은 15,000원입니다.</text>
+  <text x="49" y="1229" font-size="13" class="muted">이 그림은 발주, 공급처 재고와 약국 입고에 관련된 테이블과 열을 발췌했습니다.</text>
+</svg>

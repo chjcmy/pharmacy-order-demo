@@ -1,3 +1,4 @@
+import { SettledOrderTestController } from "./support/settled-order-test.controller";
 import "reflect-metadata";
 import { test } from "node:test";
 import assert from "node:assert/strict";
@@ -9,12 +10,13 @@ import { NestFactory } from "@nestjs/core";
 import OpenAI from "openai";
 import { SqliteTestStore as Store } from "./support/sqlite-test-store";
 import { ORDERS_USE_CASES } from "../src/orders/application/orders.service";
-import { INVENTORY_USE_CASES } from "../src/inventory/application/inventory-use-cases";
-import { OpenAiAnalysisModel } from "../src/analysis/infrastructure/openai-analysis-model";
-import { AnalysisService } from "../src/analysis/application/analysis.service";
-import { OrdersController } from "../src/orders/presentation/orders.controller";
-import { InventoryController } from "../src/inventory/presentation/inventory.controller";
-import { AnalysisController } from "../src/analysis/presentation/analysis.controller";
+import { INVENTORY_USE_CASES } from "../src/inventory/supplier-inventory/application/inventory-use-cases";
+import { OpenAiAnalysisModel } from "../src/analysis/order-analysis/integrations/openai-analysis-model";
+import { AnalysisService } from "../src/analysis/order-analysis/application/analysis.service";
+import { MembersService } from "../src/members/application/members.service";
+import { OrdersController } from "../src/orders/order-placement/presentation/orders.controller";
+import { InventoryController } from "../src/inventory/supplier-inventory/presentation/inventory.controller";
+import { AnalysisController } from "../src/analysis/order-analysis/presentation/analysis.controller";
 
 function withStore(run: (s: Store) => void) {
   const s = new Store(":memory:");
@@ -116,7 +118,7 @@ test("규칙 기반 설명은 과거 2개와 현재 7개를 구분하며 쓰기 
   try {
     const o = create(s);
     s.setDemoStock("item-001", 7);
-    const result = await new AnalysisService(s).analyze(o.id);
+    const result = await new AnalysisService(s).analyze(o.id, "test-pharmacy");
     assert.equal(result.mode, "demo");
     assert.match(result.summary, /당시.*2개/);
     assert.match(result.summary, /현재.*7개/);
@@ -139,7 +141,7 @@ test("분석 이후 재고 감소 시 재발주는 최신 재고 기준으로 �
   try {
     const o = create(s);
     s.setDemoStock("item-001", 7);
-    await new AnalysisService(s).analyze(o.id);
+    await new AnalysisService(s).analyze(o.id, "test-pharmacy");
     s.setDemoStock("item-001", 1);
     const retry = s.createOrder(
       { itemId: o.itemId, quantity: 3, parentOrderId: o.id },
@@ -199,7 +201,7 @@ test("AI 모드는 두 조회 도구의 실제 DB 결과를 모델에 반환", a
         },
       },
     } as unknown as OpenAI;
-    const result = await new AnalysisService(s, new OpenAiAnalysisModel(client)).analyze(o.id);
+    const result = await new AnalysisService(s, new OpenAiAnalysisModel(client)).analyze(o.id, "test-pharmacy");
     assert.equal(result.mode, "ai");
     assert.equal(round, 3);
     assert.equal(result.toolTrace.length, 2);
@@ -242,7 +244,7 @@ test("AI 실패·미조회 답변·쓰기 도구·과도한 반복은 실패로 
     ]) {
       const client = { responses: { create: produce } } as unknown as OpenAI;
       await assert.rejects(
-        () => new AnalysisService(s, new OpenAiAnalysisModel(client)).analyze(o.id),
+        () => new AnalysisService(s, new OpenAiAnalysisModel(client)).analyze(o.id, "test-pharmacy"),
         /AI 분석을 완료하지 못했습니다/,
       );
     }
@@ -258,11 +260,15 @@ test("HTTP 통합: 유효성 검사, 멱등 처리, 재고 변경, 분석, 동�
   const app = await NestFactory.create(
     {
       module: class TestApp {},
-      controllers: [OrdersController, InventoryController, AnalysisController],
+      controllers: [SettledOrderTestController, OrdersController, InventoryController, AnalysisController],
       providers: [
         { provide: ORDERS_USE_CASES, useValue: s },
         { provide: INVENTORY_USE_CASES, useValue: s },
         { provide: AnalysisService, useValue: new AnalysisService(s) },
+        {
+          provide: MembersService,
+          useValue: { pharmacyId: (token: string) => token },
+        },
       ],
     },
     { logger: false },
@@ -270,26 +276,29 @@ test("HTTP 통합: 유효성 검사, 멱등 처리, 재고 변경, 분석, 동�
   await app.listen(0, "127.0.0.1");
   try {
     const url = await app.getUrl();
-    const post = (path: string, body?: unknown, key: string = randomUUID()) =>
+    const pharmacyA = { Authorization: `Bearer ${"a".repeat(43)}` };
+    const pharmacyB = { Authorization: `Bearer ${"b".repeat(43)}` };
+    const post = (path: string, body?: unknown, key: string = randomUUID(), session: Record<string, string> = pharmacyA) =>
       fetch(`${url}${path}`, {
         method: "POST",
-        headers: { "Content-Type": "application/json", "idempotency-key": key },
+        headers: { "Content-Type": "application/json", "idempotency-key": key, ...session },
         body: body === undefined ? undefined : JSON.stringify(body),
       });
+    assert.equal((await post("/orders", { itemId: "item-001", quantity: 1 })).status, 404);
     for (const body of [
       { itemId: "item-001", quantity: "3" },
       { itemId: "item-001", quantity: 0 },
       { itemId: "item-001", quantity: 3, stock: 100 },
     ])
-      assert.equal((await post("/orders", body)).status, 400);
+      assert.equal((await post("/test-settled-orders", body)).status, 400);
     assert.equal(
-      (await post("/orders", { itemId: "item-001", quantity: 3 }, "bad-key"))
+      (await post("/test-settled-orders", { itemId: "item-001", quantity: 3 }, "bad-key"))
         .status,
       400,
     );
     const key = randomUUID();
     const result = await post(
-      "/orders",
+      "/test-settled-orders",
       { itemId: "item-001", quantity: 3 },
       key,
     );
@@ -297,11 +306,11 @@ test("HTTP 통합: 유효성 검사, 멱등 처리, 재고 변경, 분석, 동�
     const o = (await result.json()) as { id: string; status: string };
     assert.equal(o.status, "FAILED");
     const duplicate = (await (
-      await post("/orders", { itemId: "item-001", quantity: 3 }, key)
+      await post("/test-settled-orders", { itemId: "item-001", quantity: 3 }, key)
     ).json()) as { id: string };
     assert.equal(duplicate.id, o.id);
     assert.equal(
-      (await post("/orders", { itemId: "item-001", quantity: 2 }, key)).status,
+      (await post("/test-settled-orders", { itemId: "item-001", quantity: 2 }, key)).status,
       409,
     );
     await post("/demo/inventory/item-001", { stock: 7 });
@@ -312,14 +321,35 @@ test("HTTP 통합: 유효성 검사, 멱등 처리, 재고 변경, 분석, 동�
     await post("/demo/inventory/item-001", { stock: 2 });
     const results = await Promise.all(
       Array.from({ length: 5 }, () =>
-        post("/orders", { itemId: "item-001", quantity: 1 }).then(
+        post("/test-settled-orders", { itemId: "item-001", quantity: 1 }).then(
           (r) => r.json() as Promise<{ status: string }>,
         ),
       ),
     );
     assert.equal(results.filter((r) => r.status === "ACCEPTED").length, 2);
     assert.equal(s.inventory("item-001").stock, 0);
-    assert.equal((await fetch(`${url}/orders/missing`)).status, 404);
+    const getOrders = async (headers: Record<string, string>) => {
+      const response = await fetch(`${url}/orders`, { headers });
+      assert.equal(response.status, 200);
+      assert.equal(response.headers.get("cache-control"), "no-store");
+      return (await response.json()) as { id: string }[];
+    };
+    const other = await post("/test-settled-orders", { itemId: "item-002", quantity: 1 }, randomUUID(), pharmacyB);
+    assert.equal(other.status, 201);
+    const otherOrder = (await other.json()) as { id: string };
+    assert.equal((await getOrders(pharmacyA)).some(({ id }) => id === o.id), true);
+    assert.equal((await getOrders(pharmacyA)).some(({ id }) => id === otherOrder.id), false);
+    assert.deepEqual((await getOrders(pharmacyB)).map(({ id }) => id), [otherOrder.id]);
+    assert.equal((await fetch(`${url}/orders`)).status, 401);
+    assert.equal((await post("/test-settled-orders", { itemId: "item-002", quantity: 1 }, randomUUID(), {})).status, 401);
+    assert.equal((await fetch(`${url}/orders/${o.id}`)).status, 401);
+    assert.equal((await fetch(`${url}/orders/${o.id}`, { headers: pharmacyA })).status, 200);
+    assert.equal((await fetch(`${url}/orders/${o.id}`, { headers: pharmacyB })).status, 404);
+    assert.equal((await fetch(`${url}/orders/${o.id}/supplier-offers`, { headers: pharmacyB })).status, 404);
+    assert.equal((await post(`/orders/${o.id}/analysis`, undefined, randomUUID(), pharmacyB)).status, 404);
+    assert.equal((await post("/test-settled-orders", {
+      itemId: "item-001", quantity: 1, parentOrderId: o.id,
+    }, randomUUID(), pharmacyB)).status, 404);
   } finally {
     await app.close();
     s.close();

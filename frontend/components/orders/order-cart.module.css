@@ -1,0 +1,149 @@
+.cart {
+  box-sizing: border-box;
+  min-inline-size: 0;
+  padding: clamp(16px, 4vw, 22px);
+  scroll-margin-block-start: 20px;
+}
+
+.header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.header h2 {
+  flex: 1;
+  min-inline-size: 0;
+  margin: 0;
+  font-size: 16px;
+  line-height: 1.35;
+}
+
+.icon {
+  display: grid;
+  flex: none;
+  width: 38px;
+  height: 38px;
+  place-items: center;
+  border-radius: 10px;
+  background: var(--green-light);
+  color: var(--green-dark);
+}
+
+.count {
+  flex: none;
+  border-radius: 999px;
+  padding: 3px 8px;
+  background: var(--bg);
+  color: #4f6358;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.empty {
+  margin: 16px 0 0;
+  padding: 15px 12px;
+  border: 1px dashed var(--line);
+  border-radius: 8px;
+  color: #52645b;
+  text-align: center;
+}
+
+.suppliers {
+  display: grid;
+  margin-block-start: 16px;
+}
+
+.supplier {
+  border-top: 1px solid var(--line);
+  padding-block: 13px;
+}
+
+.supplier h3 {
+  margin: 0 0 8px;
+  font-size: 13px;
+  color: var(--green-dark);
+  overflow-wrap: anywhere;
+}
+
+.supplier ul {
+  display: grid;
+  gap: 10px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.line {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  gap: 8px;
+}
+
+.product {
+  display: grid;
+  gap: 2px;
+  min-inline-size: 0;
+  overflow-wrap: anywhere;
+}
+
+.product strong {
+  font-size: 13px;
+  line-height: 1.5;
+}
+
+.product span {
+  color: #52645b;
+  font-size: 12px;
+}
+
+.remove {
+  flex: none;
+  min-width: 36px;
+  min-height: 36px;
+  border: 0;
+  background: transparent;
+  color: #52645b;
+}
+
+.remove:hover {
+  background: var(--red-bg);
+  color: var(--red);
+}
+
+.subtotal, .total {
+  display: flex;
+  align-items: baseline;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 4px 10px;
+  font-variant-numeric: tabular-nums;
+}
+
+.subtotal {
+  margin-block-start: 10px;
+  color: #52645b;
+  font-size: 12px;
+}
+
+.subtotal strong {
+  color: var(--ink);
+}
+
+.total {
+  border-radius: 10px;
+  padding: 11px 12px;
+  color: var(--green-dark);
+  background: var(--green-light);
+}
+
+.total strong:last-child {
+  font-size: 19px;
+}
+
+.footer p {
+  margin: 8px 0 0;
+  color: #52645b;
+  font-size: 11px;
+}

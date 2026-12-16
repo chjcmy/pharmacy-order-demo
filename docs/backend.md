@@ -7,6 +7,7 @@ NestJS는 발주 가능 여부를 판정하고 PostgreSQL에 주문을 기록합
 ```mermaid
 flowchart LR
     WEB["Next.js"] --> APP["NestJS HTTP API"]
+    APP --> C["catalog · 의약품 카탈로그"]
     APP --> O["orders · 발주"]
     APP --> I["inventory · 공급처 재고"]
     APP --> A["analysis · 원인 설명"]
@@ -15,20 +16,31 @@ flowchart LR
     A -->|"현재 재고 조회"| I
     O -->|"같은 트랜잭션에서 재고 잠금과 차감"| I
     O --> PG[("PostgreSQL")]
+    C --> PG
     I --> PG
     M --> PG
     A -.->|"AI 모드에서만"| MODEL["OpenAI"]
 ```
 
-| 모듈 | 책임 |
+| 모듈 | 기능 폴더 |
 | --- | --- |
-| `catalog` | 품목·포장 규격·공급처의 마이그레이션과 식약처 공급부족 조회를 담당합니다. |
-| `orders` | 발주·재발주 규칙, 주문 저장과 조회, 공급처 비교를 담당합니다. |
-| `inventory` | 공급처별 재고 조회, 행 잠금·차감, 가상 재고 설정을 담당합니다. |
-| `analysis` | 과거 판정과 현재 재고를 읽어 실패 원인 및 다음 조치를 설명합니다. |
-| `members` | 약국 회원가입, 로그인·내 정보 조회·로그아웃을 처리합니다. |
+| `catalog` | 의약품 검색 `drug-product-search`, 공급부족 조회 `supply-shortages`, 관심 품목 `product-interest`, 품목 등록 요청 `product-registration-requests` |
+| `orders` | 발주 `order-placement`, 취소·출고·도착·회송 `order-lifecycle`, 반품 `order-returns`, 약국 재고 `pharmacy-inventory` |
+| `inventory` | 제약사 판매 품목·사진 `company-offers`, 단가 `company-offer-prices`, 재고·판매 상태 `company-offer-stock`, 공급처 재고 `supplier-inventory` |
+| `analysis` | 주문 원인 분석 `order-analysis` |
+| `members` | 로그인·세션 `member-auth`, 가입·서류 `pharmacy-signup`, 약국 검색·좌표 `pharmacy-search`, 관리자 현황 `admin-overview` |
 
-기능별로 HTTP 진입점은 `presentation/`, 처리 순서는 `application/`, 판정 규칙은 `domain/`, DB와 모델 연동은 `infrastructure/`에 둡니다. [app.module.ts](../backend/src/app.module.ts)가 기능을 조립하고 `database/`가 공통 연결과 트랜잭션, 마이그레이션을 제공합니다.
+모듈 안에 기능 폴더를 먼저 두고, 그 안에 필요한 계층을 둡니다. HTTP 진입점과 DTO는 `presentation/`, 유스케이스는 `application/`, 판정 규칙은 `domain/`, TypeORM 저장소와 엔티티는 `persistence/`, 외부 서비스 연동 코드는 `integrations/`에 둡니다. 컨트롤러는 요청을 검증하고 애플리케이션 서비스나 유스케이스에 전달합니다. 애플리케이션 계층이 저장소 호출과 처리 순서를 맡습니다. DB 마이그레이션은 `database/migrations/`에서 관리합니다. 예를 들어 단가 수정의 진입점은 [CompanyOfferPricesController](../backend/src/inventory/company-offer-prices/presentation/company-offer-prices.controller.ts)에 있습니다. 이 컨트롤러는 제약사 인증과 입력 검증을 처리한 뒤 [CompanyOfferPriceService](../backend/src/inventory/company-offer-prices/application/company-offer-price.service.ts)에 단가 수정을 넘깁니다.
+
+여러 기능이 사용하는 서비스와 PostgreSQL 저장소는 해당 모듈에서 공유합니다. 여러 기능에서 사용하는 응답 타입처럼 공통으로 쓰는 코드는 모듈의 `shared/`에서 관리합니다. [app.module.ts](../backend/src/app.module.ts)가 최상위 모듈을 조립하고, [DataSource](../backend/src/database/data-source.ts)가 마이그레이션을 등록합니다.
+
+HTTP 요청 DTO는 엔드포인트별 Zod 검증 또는 클래스 기반 `ValidationPipe`를 사용합니다. 파일 업로드와 이미지 조회는 스트림 등 각 엔드포인트에 맞는 전송 방식을 사용합니다.
+
+## PostgreSQL과 TypeORM
+
+[DataSource](../backend/src/database/data-source.ts)가 연결을 관리하고, 기능별 엔티티는 기존 테이블의 컬럼을 매핑합니다. 일반 조회와 저장에는 Repository와 QueryBuilder를 사용합니다. 발주 재고의 `FOR UPDATE OF` 잠금, 요청 키 잠금, 여러 행을 한 번에 처리하는 일부 쿼리는 PostgreSQL SQL을 TypeORM의 `QueryRunner`로 실행합니다. 트랜잭션 안에서는 같은 실행기와 그 실행기에 연결된 Repository를 사용합니다.
+
+서버 시작과 `db:migrate`는 같은 TypeORM 연결로 [TypeORM 초기 마이그레이션](../backend/src/database/migrations/initial-pharmacy-schema.ts)부터 적용합니다. `typeorm_migrations`에서 적용 이력을 확인하며, 스키마 자동 동기화는 꺼져 있습니다.
 
 ## 발주 처리
 
@@ -58,19 +70,54 @@ sequenceDiagram
 
 같은 요청 키에 내용이 다르면 `409`입니다. 재고 부족은 주문 기록 생성이 완료된 업무 결과이므로 `201`과 `status: FAILED`를 반환합니다. 원주문이 실패했고 판매 항목의 품목 ID가 같으면 다른 공급처로 재발주할 수 있습니다.
 
+### 발주 취소와 배송 중 회송
+
+**결정** · 약국이 수량이나 품목을 잘못 주문했을 때, 공급처가 이미 접수했더라도 약국 도착 전에는 취소 사유를 제출할 수 있습니다. 백엔드는 택배사 인계 기록을 기준으로 취소와 회송을 나눕니다.
+
+**결정** · 제약사가 접수한 발주를 공급할 수 없으면 출고 대기 상태에서 사유를 입력해 취소합니다. 주문 상세에서 약국이 제약사 취소 사유를 확인할 수 있습니다.
+
+```mermaid
+flowchart TD
+    A["약국이 도착 전 발주 취소 신청"] --> B{"택배사 인계 기록"}
+    B -->|인계 전| C["취소 완료 · 공급처 재고 복구"]
+    B -->|인계 후| D["회송 요청 · 환불 흐름 시작"]
+    D --> E["공급처가 택배사의 회송 접수 확인"]
+    E --> F["택배사가 공급처로 회송"]
+    F --> G["공급처 도착 확인 · 환불 처리 대기"]
+```
+
+취소, 택배사 인계, 약국 도착 처리는 같은 주문 행에 잠금을 걸어 순서를 확정합니다. 택배사 인계 전 취소는 주문 상태 저장과 공급처 재고 복구를 한 트랜잭션에서 처리합니다. 이미 처리된 취소 요청에는 같은 주문을 반환합니다. 회송된 상품의 판매 재고 복구는 상품 상태 확인이 필요하므로 자동으로 처리하지 않습니다.
+
+취소 신청, 택배사 인계, 회송 처리는 `OrderLifecycleController → OrdersUseCases → OrdersService` 순으로 실행합니다. [OrdersService](../backend/src/orders/application/orders.service.ts)가 주문 상태와 다음 전이를 결정하고, [PostgresOrderRepository](../backend/src/orders/persistence/postgres-order.repository.ts)가 같은 트랜잭션에서 주문과 판매 항목을 잠그고 변경 사항을 저장합니다.
+
+기존 주문의 `shippedAt`은 택배사 인계 기록으로 해석합니다. 공급처가 실제 회송 접수와 도착을 확인한 뒤 화면에 기록합니다. 택배사 API 호출과 결제 취소는 후속 연동 범위입니다. 약국이 도착을 확인한 주문은 방문 수거 반품으로 처리합니다.
+
+**구현 확인** · 별도 PostgreSQL 환경에서 Next.js 회원 API와 NestJS를 통해 인계 전 취소, 동시 취소의 재고 단일 복구, 취소와 인계의 동시 요청, 배송 중 회송 및 공급처 도착, 도착 주문의 취소 거부를 확인했습니다.
+
 ## HTTP API
+
+[API별 처리 흐름](api/README.md)에서 Next.js 경로, 인증, 처리 순서, 응답과 저장 대상을 확인할 수 있습니다.
 
 | 기능 | 메서드와 경로 | 동작 |
 | --- | --- | --- |
 | 상태 | `GET /health` | 서버 상태와 분석 모드 |
-| 주문 조회 | `GET /orders`, `GET /orders/:id` | 최근 100건과 주문 상세 |
+| 주문 조회 | `GET /orders`, `GET /orders/:id` | 세션에 연결된 약국의 최근 100건과 주문 상세 |
 | 공급부족 조회 | `GET /catalog/shortages?itemName=...` | 식약처에 보고된 품목별 공급부족 정보 |
-| 공급처 비교 | `GET /orders/:id/supplier-offers` | 같은 품목의 공급처별 현재 재고 |
+| 관심 품목 기록 | `POST /members/pharmacy-product-interest` | 약국 세션으로 선택한 `itemCode`를 기록합니다. 같은 약국·품목·일자의 중복 기록은 건너뜁니다. |
+| 관심 품목 집계 | `GET /members/admin-product-interest?days=30` | 관리자 세션으로 기간 내 품목별 관심 약국 수를 조회합니다. |
+| 공급처 비교 | `GET /orders/:id/supplier-offers` | 본인 주문의 품목에 대한 공급처별 현재 재고 |
 | 주문 등록 | `POST /orders` | `itemId`, `quantity`, 선택적 `parentOrderId`와 UUID 요청 키 |
+| 발주 취소 신청 | `POST /members/pharmacy-cancel-order` | 본인 주문에 취소 사유를 저장하고 인계 상태에 따라 취소 또는 회송을 결정 |
+| 제약사 발주 취소 | `POST /members/company-cancel-order` | 해당 제약사의 출고 대기 주문을 취소하고 사유 저장과 재고 복구를 함께 처리 |
+| 회송 처리 | `POST /members/company-return-shipment` | 해당 공급처가 택배사 회송 접수(`dispatch`)와 공급처 도착(`receive`)을 기록 |
 | 재고 | `GET /inventory`, `POST /demo/inventory/:id` | 재고 조회와 시연용 수량 변경 |
-| 분석 | `POST /orders/:id/analysis` | 과거 판정과 현재 재고를 근거로 설명 |
+| 분석 | `POST /orders/:id/analysis` | 본인 주문의 과거 판정과 현재 재고를 근거로 설명 |
 | 회원 | `POST /members/signup`, `POST /members/login`, `GET /members/me`, `POST /members/logout` | 약국 가입과 약국·제약사 로그인 및 세션 처리 |
 | 제약사 판매 품목 | `GET /members/company-offers` | 제약사 세션으로 로그인한 회사의 판매 품목과 재고 조회 |
+
+관심 품목 API 두 개는 [ProductInterestController](../backend/src/catalog/product-interest/presentation/product-interest.controller.ts)가 처리합니다. 기존 Next.js 호출에 맞춰 `/members` 경로를 사용하고, 세션과 역할은 `MembersService`에서 확인합니다.
+
+`MembersModule`은 회원 인증과 해당 인증을 사용하는 주문·판매 품목 컨트롤러를 조립합니다. 의약품 검색·공급부족 조회·품목 관심 기록·등록 요청은 `CatalogModule`이 등록합니다.
 
 제약사 계정은 운영자가 DB의 제약사 이름과 이메일을 지정해 발급합니다. 아래 명령은 백엔드 폴더에서 실행하며 비밀번호는 표준 입력으로 받습니다.
 
@@ -88,7 +135,7 @@ printf '%s\n' "$admin_password" | npm run db:create-company-member -- '관리자
 unset admin_password
 ```
 
-회원 세션은 24시간이며, 회원 전용 API는 Bearer 토큰으로 인증합니다. 기존 시연용 주문·공급처 재고 조회 API는 공개 범위를 유지합니다.
+회원 세션은 24시간이며, 회원 전용 API는 Bearer 토큰으로 인증합니다. 발주 생성과 주문 조회는 약국 계정 세션이 필요합니다. 목록과 상세, 공급처 비교, 원인 분석, 재발주의 원주문 확인에 세션의 회원 ID를 적용합니다. 세션이 없거나 만료되면 `401`, 약국 계정이 아니면 `403`, 내 약국에 속하지 않는 주문 상세를 요청하면 `404`를 반환합니다. 관리자 현황은 관리자 인증 경로에서 최근 주문을 조회합니다.
 
 ## 도착 확인과 약국 재고
 
@@ -103,7 +150,7 @@ flowchart LR
     E --> F[실물 수량 확인 후 재고 조정]
 ```
 
-**구현 확인** · 로그인한 약국이 만든 주문에 회원 ID를 저장합니다. 도착 처리는 출고된 본인 주문에만 적용하며, 서버가 주문 행을 잠근 뒤 도착 시각과 재고 증가를 같은 트랜잭션으로 저장합니다. 재요청 시 기존 도착 시각을 반환합니다. 약국 재고 조정은 화면에서 확인한 현재 수량이 DB 값과 일치할 때 적용합니다. 소유자가 기록되지 않은 기존 주문은 이력을 조회할 수 있습니다.
+**구현 확인** · 로그인한 약국이 만든 주문에 회원 ID를 저장합니다. 도착 처리는 출고된 본인 주문에만 적용하며, 서버가 주문 행을 잠근 뒤 도착 시각과 재고 증가를 같은 트랜잭션으로 저장합니다. 재요청 시 기존 도착 시각을 반환합니다. 약국 재고 조정은 화면에서 확인한 현재 수량이 DB 값과 일치할 때 적용합니다. 소유자가 기록되지 않은 기존 주문은 약국의 주문 목록과 상세에서 제외됩니다.
 
 | 요청 | 용도 |
 | --- | --- |
@@ -114,7 +161,7 @@ flowchart LR
 
 브라우저에서 주문 도착과 모바일 재고 수정을 확인했습니다. 동시 도착 처리에도 주문 수량은 한 번만 반영됐고, 출고 전 요청과 다른 약국 계정의 요청은 거절됐습니다.
 
-**구현 확인** · 출고가 끝나도 이전 주문에 약국 계정이 기록되지 않았으면 도착 처리 버튼이 표시되지 않습니다. 이 경우 상세 화면에서 계정 연결이 필요하다고 안내합니다. 이전 주문을 연결하려면 발주한 약국 계정을 먼저 확인합니다.
+**기존 주문** · 이전 주문을 약국 이력에서 보려면 발주한 약국 계정을 확인해 주문 소유자를 연결해야 합니다.
 
 **구현 확인** · 사용자가 현재 로그인한 약국에 기존 테스트 주문을 연결하기로 했습니다. `#99da92f3`을 가상 온유약국에 연결하고 주문 상세의 `도착 완료 처리` 버튼을 확인했습니다.
 
@@ -141,6 +188,16 @@ flowchart LR
 등록 완료 후 병원 수집 작업을 실행하고 수집 상태를 기록하는 방안을 제안합니다. API 장애 시 재시도할 수 있도록 병원 저장과 연결 저장은 중복 실행을 고려합니다. 초기 반경은 기존 설계안의 500m를 사용합니다. 2026-11-19 재조회는 HTTP 403으로 좌표 응답을 확인하지 못했으며, 실제 연동 시 인증 설정과 응답 필드를 다시 검증합니다. [병원정보서비스](https://www.data.go.kr/data/15001698/openapi.do)
 
 #### 재고 보충 에이전트 설계안
+
+**발주 운영에서 검토할 문제** · 발주 확정 전에 품목·함량·포장 단위·수량·공급처를 확인할 수 있어야 합니다. 현재 접수 시 공급처 재고를 차감하고, 도착 확인 시 주문 수량 전부를 약국 재고에 반영합니다. 실제 배송 수량이 다르면 부분 입고를 기록할 수 있어야 하며, 취소 시에는 출고 상태에 따라 차감한 공급처 재고를 복구할지 판단해야 합니다. 서버는 같은 요청 키로 들어온 발주를 한 번만 처리합니다. 실제 공급처 연동 전에 주문 전송·응답을 연결하고, 약국 소유자가 지정되는 인증 발주 경로의 권한을 확인합니다.
+
+**반품 신청과 방문 수거** · 약국이 도착 완료된 주문에서 반품 수량과 사유를 제출하면 `order_returns`에 기록되고 해당 공급처의 `반품 요청` 메뉴에 표시됩니다. 요청을 다시 전송해도 같은 요청 키는 한 건으로 처리하며, 누적 반품 수량은 입고 수량을 넘을 수 없습니다. 공급처는 배송사에 방문 수거를 접수한 뒤 앱에서 배송사·수거 예정일·선택 예약 번호를 등록합니다. 약국은 주문 화면에서 수거 일정을 확인합니다. 수거 완료를 확인하면 해당 수량을 약국 재고에서 한 번 차감합니다. 배송사 자동 접수와 공급처의 검수·환불은 후속 연동 범위입니다.
+
+**검토 중 · 배송사 연동** · 신청은 원주문의 공급처가 받아 반품 사유와 품목별 운송 조건을 확인합니다. 공급처가 승인하고 방문 수거를 접수하면 계약 물류사가 약국에서 물건을 받아 공급처로 운송합니다. 초기에는 공급처가 기존 물류 계약으로 접수하고 예약 번호를 앱에 기록합니다. 자동화할 때는 승인 이후 수거 예약을 전송하고 물류사에서 접수 응답을 받은 시점에 수거 접수 상태를 표시합니다. 물류사에는 수거에 필요한 정보만 전달하고 상세 반품 사유는 공급처가 확인합니다. [HMP몰 반품 약관](https://www.hmpmall.co.kr/user/joinAggrement.do) · [NHN 커머스 수거 접수 사례](https://store-help.nhn-commerce.com/app/delivery/cnplus/step3)
+
+**배송사 연동 검증 항목** · 배송사가 예약을 접수했으나 앱이 응답을 받지 못한 경우에는 결과를 확인 중으로 표시합니다. 같은 반품에 대한 기존 예약을 확인한 뒤 재접수하여 중복 방문을 방지합니다. 예약 접수, 실제 수거, 공급처 검수의 완료 시점은 각각 기록합니다.
+
+국내 사례로 HMP몰은 반품 신청과 수거 요청을 지원하고, 유팜몰은 반품 택배비와 공급사별 정책 차이를 안내합니다. 피코 약국몰은 품목 및 공급업체 정책에 따라 반품 물류를 담당하는 업체가 달라질 수 있다고 안내합니다. [HMP몰 온커넥트](https://www.hanmi.co.kr/about/news-media/press/detail-5042.hm) · [유팜몰 반품 신청 안내](https://www.upharmmall.co.kr/Mypage/myorder_return_apply.aspx) · [피코 약국몰 반품 약관](https://www.picomall.co.kr/member/join_form.do)
 
 개업 전에는 약국 위치에서 주변 병·의원과 진료과를 확인하고, 시군구의 성분별 급여 사용량과 식약처 허가 품목을 참고해 초기 발주 후보를 검토합니다. 약사가 품목·포장 단위·수량을 확인한 뒤 초기 발주를 확정합니다. 개업 후에는 해당 약국의 품목별 실제 조제 수량, 품절로 조제하지 못한 수량, 현재고를 기준으로 보충 발주를 제안합니다. 재고 판단에는 환자 식별정보 없이 품목·수량·기간별 합계를 사용합니다.
 
@@ -196,4 +253,4 @@ Pharm IT3000과 PM+20은 조제와 재고 관리 기능을 제공합니다. 대�
 
 분석은 API 키가 있으면 읽기 전용 도구 두 개로 주문 이력과 현재 재고를 조회합니다. 키가 없으면 같은 정보를 조회해 규칙 기반으로 설명합니다. 실제 모델 호출은 아직 검증하지 않았으며, 자동 테스트에서는 모의 모델로 도구 실행을 확인했습니다.
 
-주요 코드와 검증 진입점은 [발주 서비스](../backend/src/orders/application/orders.service.ts), [분석 서비스](../backend/src/analysis/application/analysis.service.ts), [회원 서비스](../backend/src/members/application/members.service.ts), [테스트](../backend/test/orders.test.ts)에 있습니다. 백엔드 폴더에서 `npm test`로 실행합니다. 테이블 관계는 [DB 문서](database.md)를 참고하세요.
+주요 코드와 검증 진입점은 [발주 서비스](../backend/src/orders/application/orders.service.ts), [분석 서비스](../backend/src/analysis/order-analysis/application/analysis.service.ts), [회원 서비스](../backend/src/members/application/members.service.ts), [테스트](../backend/test/orders.test.ts)에 있습니다. 백엔드 폴더에서 `npm test`로 실행합니다. 테이블 관계는 [DB 문서](database.md)를 참고하세요.

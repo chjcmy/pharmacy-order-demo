@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="852" height="790" viewBox="0 0 852 790" role="img" aria-labelledby="title desc">
+<title id="title">온유 결제·발주 ERD</title>
+<desc id="desc">결제와 발주 테이블이 약국 계정을 참조한다. 결제 요청의 order_id는 발주가 저장되기 전에는 비어 있다. 발주는 공급처별 판매 품목을 참조하며 그 판매 품목은 공급처와 상품을 참조한다.</desc>
+<style>
+text {font-family:"Apple SD Gothic Neo","Noto Sans KR","Malgun Gothic",sans-serif;fill:#18382f}
+.title {font-size:32px;font-weight:750}
+.subtitle {font-size:15px;fill:#47655a}
+.name {font-size:18px;font-weight:720}
+.desc {font-size:13px;fill:#47655a}
+.row {font-size:13px}
+.key {font-size:11px;fill:#176149;font-weight:720}
+.edge {fill:none;stroke:#698f81;stroke-width:1.5;stroke-linejoin:round;marker-end:url(#arrow)}
+.edge-text {font-size:11px;fill:#3e6659}
+</style>
+<defs><marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto" markerUnits="userSpaceOnUse"><path d="M1 1L7 4L1 7" fill="none" stroke="#698f81" stroke-width="1.4"/></marker></defs>
+<rect width="852" height="790" rx="18" fill="#f4f8f6"/>
+<text x="27" y="55" class="title">온유 결제·발주 ERD</text>
+<text x="27" y="83" class="subtitle">PostgreSQL에 실제 있는 관계 · 화살표는 FK에서 참조하는 테이블 방향</text>
+<path class="edge" d="M286 188H241"/>
+<path class="edge" d="M286 520H134V246"/>
+<path class="edge" d="M412 366V436"/>
+<path class="edge" d="M540 519H601"/>
+<path class="edge" d="M752 436V380"/>
+<path class="edge" d="M601 479H567V218H601"/>
+<text x="417" y="405" class="edge-text">order_id · 접수 후 연결</text>
+
+<rect x="27" y="146" width="214" height="100" rx="11" fill="#fff" stroke="#bcd1c6"/>
+<path d="M38 146H230Q241 146 241 157V204H27V157Q27 146 38 146Z" fill="#eef4f0"/>
+<text x="39" y="170" class="name">members</text><text x="39" y="192" class="desc">약국 계정</text>
+<text x="39" y="226" class="key">PK</text><text x="70" y="226" class="row">id · uuid</text>
+<rect x="286" y="146" width="254" height="220" rx="11" fill="#fff" stroke="#bcd1c6"/>
+<path d="M297 146H529Q540 146 540 157V204H286V157Q286 146 297 146Z" fill="#e8f4ed"/>
+<text x="298" y="170" class="name">order_payments</text><text x="298" y="192" class="desc">토스 결제 요청과 결과</text>
+<text x="298" y="226" class="key">PK</text><text x="329" y="226" class="row">id · uuid</text>
+<text x="298" y="250" class="key">FK</text><text x="329" y="250" class="row">member_id · uuid</text>
+<text x="298" y="274" class="key">FK</text><text x="329" y="274" class="row">order_id · text · 선택</text>
+<text x="298" y="298" class="key">UQ</text><text x="329" y="298" class="row">payment_key · text · 선택</text>
+<text x="298" y="322" class="key"></text><text x="329" y="322" class="row">amount · bigint</text>
+<text x="298" y="346" class="key"></text><text x="329" y="346" class="row">status · text</text>
+<rect x="286" y="436" width="254" height="220" rx="11" fill="#fff" stroke="#bcd1c6"/>
+<path d="M297 436H529Q540 436 540 447V494H286V447Q286 436 297 436Z" fill="#e8f4ed"/>
+<text x="298" y="460" class="name">orders</text><text x="298" y="482" class="desc">발주 기록과 당시 가격</text>
+<text x="298" y="516" class="key">PK</text><text x="329" y="516" class="row">id · text</text>
+<text x="298" y="540" class="key">FK</text><text x="329" y="540" class="row">pharmacy_member_id · uuid · 선택</text>
+<text x="298" y="564" class="key">FK</text><text x="329" y="564" class="row">offer_id · text</text>
+<text x="298" y="588" class="key"></text><text x="329" y="588" class="row">unit_price_krw · integer</text>
+<text x="298" y="612" class="key"></text><text x="329" y="612" class="row">total_amount_krw · bigint</text>
+<text x="298" y="636" class="key"></text><text x="329" y="636" class="row">document · jsonb</text>
+<rect x="601" y="436" width="225" height="196" rx="11" fill="#fff" stroke="#bcd1c6"/>
+<path d="M612 436H815Q826 436 826 447V494H601V447Q601 436 612 436Z" fill="#eef4f0"/>
+<text x="613" y="460" class="name">supplier_offers</text><text x="613" y="482" class="desc">공급처별 판매 품목</text>
+<text x="613" y="516" class="key">PK</text><text x="644" y="516" class="row">id · text</text>
+<text x="613" y="540" class="key">FK</text><text x="644" y="540" class="row">supplier_id · bigint</text>
+<text x="613" y="564" class="key">FK</text><text x="644" y="564" class="row">product_id · bigint</text>
+<text x="613" y="588" class="key"></text><text x="644" y="588" class="row">unit_price_krw · integer</text>
+<text x="613" y="612" class="key"></text><text x="644" y="612" class="row">stock · integer</text>
+<rect x="601" y="146" width="225" height="100" rx="11" fill="#fff" stroke="#bcd1c6"/>
+<path d="M612 146H815Q826 146 826 157V204H601V157Q601 146 612 146Z" fill="#eef4f0"/>
+<text x="613" y="170" class="name">products</text><text x="613" y="192" class="desc">상품과 포장 규격</text>
+<text x="613" y="226" class="key">PK</text><text x="644" y="226" class="row">id · bigint</text>
+<rect x="601" y="280" width="225" height="100" rx="11" fill="#fff" stroke="#bcd1c6"/>
+<path d="M612 280H815Q826 280 826 291V338H601V291Q601 280 612 280Z" fill="#eef4f0"/>
+<text x="613" y="304" class="name">suppliers</text><text x="613" y="326" class="desc">공급처</text>
+<text x="613" y="360" class="key">PK</text><text x="644" y="360" class="row">id · bigint</text>
+<rect x="27" y="689" width="799" height="73" rx="12" fill="#e8f4ed" stroke="#bcd1c6"/>
+<text x="43" y="718" class="name">승인된 결제와 접수된 발주가 연결되는 지점</text>
+<text x="43" y="743" class="subtitle">14,700원 결제 PAID → order_id로 발주 a76d0c02 연결 · 발주 상태 ACCEPTED</text>
+</svg>
