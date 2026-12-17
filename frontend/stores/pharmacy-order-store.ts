@@ -36,6 +36,7 @@ type PharmacyOrderStore = PharmacyOrderState & {
   setInventory: (inventory: Inventory[]) => void;
   beginInventoryRefresh: () => (inventory: Inventory[]) => void;
   updateOfferPrice: (offerId: string, unitPriceKrw: number | null) => boolean;
+  updateOfferStock: (offerId: string, availableStock: number) => boolean;
   reset: () => void;
 };
 
@@ -76,6 +77,14 @@ export function createPharmacyOrderStore() {
       pendingPrices?.set(offerId, unitPriceKrw);
       if (offer.unitPriceKrw === unitPriceKrw) return false;
       set({ inventory: inventory.map((entry) => entry === offer ? { ...entry, unitPriceKrw } : entry) });
+      return true;
+    },
+    updateOfferStock: (offerId, availableStock) => {
+      const inventory = get().inventory;
+      const offer = inventory.find((entry) => entry.id === offerId);
+      if (!offer) return false;
+      if (offer.stock === availableStock) return false;
+      set({ inventory: inventory.map((entry) => entry === offer ? { ...entry, stock:availableStock } : entry) });
       return true;
     },
     reset: () => {
