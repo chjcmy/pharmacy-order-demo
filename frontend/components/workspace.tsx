@@ -96,6 +96,7 @@ export default function Workspace({ orderId, view = "orders" }: { orderId?: stri
   const inventory = usePharmacyOrderStore((state) => state.inventory);
   const beginInventoryRefresh = usePharmacyOrderStore((state) => state.beginInventoryRefresh);
   const updateOfferPrice = usePharmacyOrderStore((state) => state.updateOfferPrice);
+  const updateOfferStock = usePharmacyOrderStore((state) => state.updateOfferStock);
   const resetPharmacyOrderStore = usePharmacyOrderStore((state) => state.reset);
   const [pharmacyInventory, setPharmacyInventory] = useState<{
     memberId: string;
@@ -224,7 +225,8 @@ export default function Workspace({ orderId, view = "orders" }: { orderId?: stri
   const receiveConfirmationPrice = useCallback((offerId: string, unitPriceKrw: number | null) => {
     if (updateOfferPrice(offerId, unitPriceKrw)) setPriceChangedOfferId(offerId);
   }, [updateOfferPrice]);
-  useOfferPriceStream(confirmationOfferId ?? "", receiveConfirmationPrice);
+
+  useOfferPriceStream(confirmationOfferId ?? "", receiveConfirmationPrice, updateOfferStock);
 
   const refresh = useCallback(async (signal?: AbortSignal) => {
     const token = generation.current;

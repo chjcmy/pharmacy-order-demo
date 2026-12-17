@@ -2,7 +2,11 @@
 
 import { useEffect } from "react";
 
-export function useOfferPriceStream(offerIdsQuery: string, onPrice: (offerId: string, price: number | null) => void) {
+export function useOfferPriceStream(
+    offerIdsQuery: string, 
+    onPrice: (offerId: string, 
+    price: number | null
+  ) => void, onStock: (offerId: string, stock: number) => void) {
   useEffect(() => {
     if (!offerIdsQuery) return;
     const offerIds = new Set(offerIdsQuery.split(","));
@@ -25,9 +29,27 @@ export function useOfferPriceStream(offerIdsQuery: string, onPrice: (offerId: st
     }
 
     stream.addEventListener("offer-price", receivePrice);
+
+    function receiveStock(event: MessageEvent<string>) {
+      let stock: unknown;
+      try {
+        stock = JSON.parse(event.data);
+      } catch {
+        return;
+      }
+      if (!stock || typeof stock !== "object" || !("offerId" in stock) || !("availableStock" in stock)) return;
+      const { offerId, availableStock } = stock;
+      if (typeof offerId !== "string" || !offerIds.has(offerId)) return;
+      if (typeof availableStock !== "number" || !Number.isSafeInteger(availableStock)) return;
+      onStock(offerId, availableStock);
+    }
+
+    stream.addEventListener("offer-stock", receiveStock);
+
     return () => {
       stream.removeEventListener("offer-price", receivePrice);
+      stream.removeEventListener("offer-stock", receiveStock);
       stream.close();
     };
-  }, [offerIdsQuery, onPrice]);
+  }, [offerIdsQuery, onPrice, onStock]);
 }

@@ -27,6 +27,7 @@ export default function DrugProductPicker({ disabled, canOrder, onOrder, trackIn
   const setSearchPage = usePharmacyOrderStore((state) => state.setSearchPage);
   const inventory = usePharmacyOrderStore((state) => state.inventory);
   const updateOfferPrice = usePharmacyOrderStore((state) => state.updateOfferPrice);
+  const updateOfferStock = usePharmacyOrderStore((state) => state.updateOfferStock);
   const [input, setInput] = useState(snapshot?.query ?? "");
   const [category, setCategory] = useState<DrugSearchCategory>(snapshot?.category ?? "productName");
   const [sourcePending, setSourcePending] = useState<"saved" | "MFDS" | null>(null);
@@ -70,7 +71,7 @@ export default function DrugProductPicker({ disabled, canOrder, onOrder, trackIn
 
   useEffect(() => () => searchRequest.current?.abort(), []);
 
-  useOfferPriceStream(subscribedOfferIds, updateOfferPrice);
+  useOfferPriceStream(subscribedOfferIds, updateOfferPrice, updateOfferStock);
 
   async function search(forceMfds: boolean) {
     if (searchRequest.current) return;
@@ -286,3 +287,5 @@ export default function DrugProductPicker({ disabled, canOrder, onOrder, trackIn
     </div>
   );
 }
+
+
