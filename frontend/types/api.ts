@@ -6,6 +6,7 @@ export type Inventory = {
   supplier: string;
   stock: number;
   unitPriceKrw?: number | null;
+  availableStock?: number | null;
   salesPaused?: boolean;
   photoVersion?: string | null;
   updatedAt: string;
