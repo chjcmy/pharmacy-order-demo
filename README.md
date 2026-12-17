@@ -181,12 +181,11 @@ npm run build
 ## CI/CD 설계안
 
 - **CI** · [검증 워크플로](.github/workflows/ci.yml)는 `main` 대상 PR과 `main`에 대한 푸시에서 GitHub Actions가 Linux·Node.js 24로 백엔드의 `npm test`와 샘플 PDF의 `npm run test:ocr`, 프런트엔드의 `npm run build`를 두 작업으로 실행하도록 구성합니다. PostgreSQL 통합 테스트를 추가할 때는 CI에서 임시 DB를 실행합니다.
-- **CD** · 시드니 리전(`ap-southeast-2`)의 EC2를 1차 배포 대상으로 사용합니다. 첫 시연 배포는 로컬에서 수동으로 실행합니다. 이후 GitHub Actions에서 검증을 통과한 커밋만 수동 승인으로 배포하고, OIDC 임시 자격 증명으로 AWS에 접근하는 방안을 검토합니다. 배포 뒤 상태와 DB 연결을 확인하고, 되돌릴 앱 버전을 기록합니다. [GitHub Actions의 AWS OIDC 설정](https://docs.github.com/en/actions/how-tos/secure-your-work/security-harden-deployments/oidc-in-aws)
-- **NAS 연결** · 시드니 EC2의 NestJS는 Tailscale 사설망을 통해 Synology NAS의 PostgreSQL(`5433`)에 있는 `약국` DB를 사용합니다. 전환 전 마이그레이션 기록 16개를 확인했습니다. NAS Redis(`6379`)는 네트워크 요청에 인증 필요(`NOAUTH`)로 응답했으며, NestJS에는 아직 연결하지 않았습니다.
+- **CD** · 첫 시연은 시드니 EC2에 수동 배포했습니다. 현재 시연 사이트는 Amplify Hosting과 시드니 ECS Fargate를 사용합니다. GitHub Actions의 OIDC 배포는 설계안입니다. [GitHub Actions의 AWS OIDC 설정](https://docs.github.com/en/actions/how-tos/secure-your-work/security-harden-deployments/oidc-in-aws)
 
 ### 클라우드 구성도
 
-현재 시연 배포는 **Amplify Hosting의 Next.js → ALB → ECS Fargate의 NestJS**로 이어집니다. 백엔드는 RDS PostgreSQL과 ElastiCache Redis를 사용합니다. [온유 시연 사이트](https://onyu-frontend.amplify.app/) · [배포 확인 기록과 워커 설계](docs/diagrams/onyu-ecs-main-worker.md)
+현재 시연 배포는 **Amplify Hosting의 Next.js → ALB → ECS Fargate의 NestJS**로 이어집니다. 백엔드는 RDS PostgreSQL과 ElastiCache Redis를 사용합니다. [온유 시연 사이트](https://onyu-frontend.amplify.app/) · [AWS 구성도](docs/aws-architecture.svg) · [배포 확인 기록과 워커 설계](docs/diagrams/onyu-ecs-main-worker.md)
 
 ### 환경 변수 관리
 
