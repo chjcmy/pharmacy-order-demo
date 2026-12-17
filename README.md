@@ -7,6 +7,9 @@
 
 **기술 스택** Next.js · NestJS · TypeScript · PostgreSQL · TypeORM · Redis · SSE
 
+> **공개 데모** https://onyu-frontend.amplify.app
+> 로그인 화면의 테스트 계정 버튼으로 약국·공급처 화면을 바로 볼 수 있습니다.
+
 ## 깊게 다룬 세 가지 문제
 
 ### 1. 결제 준비 중에 재고를 어떻게 예약할 것인가
@@ -77,7 +80,7 @@ npm run dev
 - 화면: http://127.0.0.1:3100
 - 서버 상태: http://127.0.0.1:4100/health
 - 종료: 실행한 터미널에서 `Ctrl+C`
-- DB: `192.168.0.112:5433`의 PostgreSQL 데이터베이스 `약국`
+- DB: backend/.env의 POSTGRES_* 값으로 지정한 PostgreSQL
 - 두 서버 모두 기본적으로 루프백 주소에서만 수신합니다.
 
 ### 재고 추가와 실시간 반영
@@ -183,65 +186,17 @@ npm run build
 
 ### 클라우드 구성도
 
-2026년 11월 21일 시드니에 시연용 EC2 `pharmacy-demo`(`t3.small`)를 생성했습니다. 초기에는 Next.js, NestJS와 시연용 PostgreSQL 17을 한 인스턴스에서 실행했습니다. 현재 두 앱은 EC2에서 실행되며, NestJS는 NAS 데이터베이스에 사설망으로 접속합니다. 기존 EC2 테스트 DB는 전환 전 확인용으로 보관합니다.
-
-첫 배포는 로컬 작업본을 사용했습니다. EC2에서 두 앱을 프로덕션 모드로 빌드하고 PostgreSQL 마이그레이션 16개를 적용했습니다. SSH 터널을 통해 홈 화면과 JavaScript 파일 응답, 테스트 약국 로그인, 세션을 이용한 주문 목록 조회, 로그아웃 후 기존 세션 거부를 확인했습니다.
-
-EC2 공인 IP의 3100번 포트는 배포용 Mac의 공인 IP 한 개에서만 접속할 수 있습니다. EC2의 `pharmacy-preview.socket`이 요청을 Next.js로 전달합니다. 직접 접속은 HTTP이며, 로그인 시연에는 SSH 터널을 사용합니다.
-
-배포용 Mac에서 터널이 닫혔다면 아래 명령으로 다시 연결한 뒤 `http://127.0.0.1:13100`을 엽니다.
-
-```sh
-ssh -F ~/.ssh/pharmacy-ec2-sydney/config -N -L 127.0.0.1:13100:127.0.0.1:3100 pharmacy-ec2-sydney
-```
-
-아래는 현재 NAS 연결을 바탕으로 HTTPS, S3 및 자동 배포를 추가하는 운영 구성안입니다.
-
-```mermaid
-flowchart TD
-    user["약국 · 공급처 브라우저"]
-    git["GitHub 저장소"]
-    ci["GitHub Actions<br/>백엔드 테스트 · OCR · 프런트 빌드"]
-
-    subgraph cloud["AWS 배포안"]
-        subgraph ec2["EC2 한 대"]
-            web["Next.js"]
-            api["NestJS"]
-        end
-        ssm["SSM Parameter Store<br/>DB 비밀번호 · 외부 API 키"]
-        s3[("Amazon S3 비공개 버킷<br/>가입 서류 PDF")]
-    end
-
-    vpn["사설 VPN 연결<br/>구축 예정"]
-    subgraph nas["Synology NAS · 실행 중"]
-        pg[("PostgreSQL · RDS 역할<br/>주문 · 회원 · 재고")]
-        redis[("Redis · ElastiCache 역할<br/>설치 완료 · 앱 미연결")]
-    end
-
-    user -->|HTTPS| web
-    web -->|내부 API| api
-    ssm -->|서버 시작 시 설정 로드| api
-    git --> ci
-    ci -->|OIDC 인증 후 수동 배포| ec2
-    api -->|EC2 실행 역할| s3
-    api --> vpn
-    vpn --> pg
-    vpn -. 향후 연결 .-> redis
-```
-
-AWS 배포에서 NestJS는 EC2 실행 역할로 비공개 S3 버킷에 가입 서류를 저장하고 PostgreSQL에는 객체 키를 기록합니다. PostgreSQL과 Redis는 NAS에서 운영하며, EC2는 사설 접속 주소를 사용합니다. 현재 Redis는 NAS 내부에만 바인딩되어 있어 앱에서 사용할 때 사설 경로를 추가해야 합니다. [AWS SDK 인증 체인](https://docs.aws.amazon.com/sdk-for-javascript/v3/developer-guide/setting-credentials-node.html)
-
-[AWS 관리형 배포 구성도](docs/aws-architecture.svg)에서는 같은 앱을 Amazon RDS for PostgreSQL, Amazon ElastiCache for Redis OSS, Amazon S3로 운영하는 구성을 볼 수 있습니다.
+현재 시연 배포는 **Amplify Hosting의 Next.js → ALB → ECS Fargate의 NestJS**로 이어집니다. 백엔드는 RDS PostgreSQL과 ElastiCache Redis를 사용합니다. [온유 시연 사이트](https://onyu-frontend.amplify.app/) · [배포 확인 기록과 워커 설계](docs/diagrams/onyu-ecs-main-worker.md)
 
 ### 환경 변수 관리
 
 - 로컬에서는 NestJS의 `backend/.env`와 Next.js의 `frontend/.env.local`을 사용합니다. Git에는 필요한 항목과 예시를 보여주는 각 앱의 `.env.example`을 올립니다.
 - CI에서는 샘플 PDF와 테스트용 설정으로 검증합니다. PostgreSQL 통합 테스트가 필요하면 CI에서 임시 PostgreSQL을 실행합니다.
-- 운영 배포에서는 DB 비밀번호와 외부 API 키를 배포 리전의 SSM Parameter Store에 `SecureString`으로 저장하고, EC2의 백엔드 실행 역할에 필요한 항목을 읽을 권한을 부여하는 방안을 검토합니다. GitHub Actions의 OIDC 역할은 배포에 사용합니다. Next.js의 `API_ORIGIN`은 서버용 설정이며, 같은 EC2에서 기본 포트를 사용하면 `http://127.0.0.1:4100`입니다. 주소를 변경하는 구성에서는 Next.js rewrites의 빌드 시점 설정과 회원 API의 런타임 설정을 같은 값으로 맞춥니다. [Parameter Store 암호화](https://docs.aws.amazon.com/systems-manager/latest/userguide/secure-string-parameter-kms-encryption.html)
+- 운영 배포에서는 DB 비밀번호와 외부 API 키를 배포 리전의 SSM Parameter Store에 `SecureString`으로 저장하고, 백엔드 실행 역할에 필요한 항목을 읽을 권한을 부여하는 방안을 검토합니다. GitHub Actions의 OIDC 역할은 배포에 사용합니다. Next.js의 `API_ORIGIN`은 서버용 설정이며, 같은 호스트에서 기본 포트를 사용하면 `http://127.0.0.1:4100`입니다. 주소를 변경하는 구성에서는 Next.js rewrites의 빌드 시점 설정과 회원 API의 런타임 설정을 같은 값으로 맞춥니다. [Parameter Store 암호화](https://docs.aws.amazon.com/systems-manager/latest/userguide/secure-string-parameter-kms-encryption.html)
 
 ## 범위와 한계
 
-현재는 **접속 IP를 제한한 시연용 앱**입니다. 회원가입과 로그인은 구현되어 있습니다. 약국 회원은 자신이 발주한 주문을 조회할 수 있습니다. 환경이 `production`이면 시연용 재고 변경 API는 404를 반환합니다. 발주 취소와 배송 중 회송 상태는 [백엔드 문서](docs/backend.md#발주-취소와-배송-중-회송)에 정리했습니다. 택배사·결제 실연동, 부분 발주, 공개 배포는 후속 범위입니다.
+현재는 **공개 데모용 앱**입니다. 계정은 가상이며 결제는 토스페이먼츠 테스트 결제를 사용합니다. 회원가입과 로그인은 구현되어 있습니다. 약국 회원은 자신이 발주한 주문을 조회할 수 있습니다. 환경이 `production`이면 시연용 재고 변경 API는 404를 반환합니다. 발주 취소와 배송 중 회송 상태는 [백엔드 문서](docs/backend.md#발주-취소와-배송-중-회송)에 정리했습니다. 택배사 연동과 부분 발주는 후속 범위입니다.
 
 주문 목록은 최근 100건만 반환합니다. 읽은 재고가 발주 시점에도 같다는 보장은 없으며, 최종 판정은 항상 재발주 API에서 다시 합니다.
 
