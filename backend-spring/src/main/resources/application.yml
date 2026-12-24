@@ -1,0 +1,11 @@
+server:
+  address: ${SPRING_BIND_ADDRESS:127.0.0.1}
+  port: ${SPRING_PORT:4200}
+spring:
+  datasource:
+    url: jdbc:postgresql://${POSTGRES_HOST:127.0.0.1}:${POSTGRES_PORT:5432}/${POSTGRES_DB:onyu_spring}?sslmode=${POSTGRES_SSL_MODE:disable}
+    username: ${POSTGRES_USER:onyu}
+    password: ${POSTGRES_PASSWORD:}
+  sql:
+    init:
+      mode: never

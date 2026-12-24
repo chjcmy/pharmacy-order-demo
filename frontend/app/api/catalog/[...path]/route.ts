@@ -4,7 +4,9 @@ import { type NextRequest, NextResponse } from "next/server";
 // 카탈로그 조회만 라우트 핸들러에서 백엔드로 전달한다.
 export async function GET(request: NextRequest, context: { params: Promise<{ path: string[] }> }) {
   const { path } = await context.params;
-  const origin = process.env.API_ORIGIN || "http://127.0.0.1:4100";
+  const springOrigin = path.length === 1 && path[0] === "drug-products"
+    ? process.env.ONYU_SPRING_ORIGIN : undefined;
+  const origin = springOrigin || process.env.API_ORIGIN || "http://127.0.0.1:4100";
   const url = new URL("/catalog/" + path.join("/"), origin);
   url.search = request.nextUrl.searchParams.toString();
   try {

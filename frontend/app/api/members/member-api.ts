@@ -24,7 +24,8 @@ type MemberAction = "pharmacy-order-export" | "payment-prepare" | "payment-confi
   "pharmacy-cancel-order" | "company-cancel-order" | "company-return-shipment" | "company-offer-availability" | "company-offer-stock" | "company-offer-photo" | "company-offer-price";
 
 export async function forward(action: MemberAction, init: RequestInit, query?: URLSearchParams, orderId?: string) {
-  const origin = process.env.API_ORIGIN || "http://127.0.0.1:4100";
+  const springOrigin = action === "payment-prepare" ? process.env.ONYU_SPRING_ORIGIN : undefined;
+  const origin = springOrigin || process.env.API_ORIGIN || "http://127.0.0.1:4100";
   let path = `/members/${action}`;
   if (action === "pharmacy-orders" && init.method !== "POST") {
     path = orderId ? `/orders/${orderId}` : "/orders";
